@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://baidabogdan.github.io/multiplication-trainer/kuby/ -->
+<html lang="uk" data-theme="light"><script id="datalayer-checker-script" src="chrome-extension://ffljdddodmkedhkcjhpmdajhjdbkogke/js/datalayer-checker.js"></script><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сума та різниця кубів. Тренажер, 7 клас</title>
+<meta name="claude:search" content="Тренажер з алгебри для 7 класу на формули суми та різниці кубів у стилі зошита в клітинку. Учень множить двочлен на неповний квадрат, розкладає a³ ± b³ на множники та зручно обчислює числові вирази, вводить відповідь кнопками або з клавіатури. Чотири рівні: початковий, середній, достатній, високий; після помилки показується покроковий розв'язок. Sum and difference of cubes practice, factoring worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Сума та різниця кубів. Тренажер, 7 клас_files/css2" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+sup{font-size:.62em; line-height:0}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px; margin-bottom:20px}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.btn.sm{padding:10px 18px; font-size:.95rem; box-shadow:none}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+#task{text-align:center; color:var(--muted); margin:10px 0 4px}
+#q{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ans::after{content:"|"; margin-left:2px; color:var(--muted); animation:blink 1s steps(1) infinite}
+.ans.ok::after,.ans.bad::after{content:""}
+.ph{color:var(--muted); font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+#msg{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+#sol{display:none; background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+#sol.on{display:block}
+#sol div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.letters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.letters:empty{display:none}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.k.var{min-width:64px; font-style:italic}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.pad .k sup{font-size:.6em}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.f{font:600 1.35rem/1.5 var(--body); color:var(--ink)}
+.f b{color:var(--red)}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+#hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+#hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+#hist .y{color:var(--ok-b); font-weight:600}
+#hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake,.ans::after{animation:none} .k,.chip,.btn{transition:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="https://baidabogdan.github.io/multiplication-trainer/index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Сума та різниця кубів</h1>
+  <p class="sub">Тренажер, 7 клас, алгебра. Пиши відповідь кнопками або з клавіатури: x^2 → x², Enter — перевірити.</p>
+
+  <section class="panel" aria-label="Налаштування">
+    <div class="row" id="levels" role="group" aria-label="Рівень">
+      <span class="lab">Рівень</span>
+      <button class="chip" type="button" data-l="1" aria-pressed="true">Початковий</button>
+      <button class="chip" type="button" data-l="2" aria-pressed="false">Середній</button>
+      <button class="chip" type="button" data-l="3" aria-pressed="false">Достатній</button>
+      <button class="chip" type="button" data-l="4" aria-pressed="false">Високий</button>
+    </div>
+    <div class="row" id="modes" role="group" aria-label="Тип завдань">
+      <span class="lab">Тип</span>
+      <button class="chip" type="button" data-m="mul" aria-pressed="true">Помножити</button>
+      <button class="chip" type="button" data-m="fac" aria-pressed="false">Розкласти на множники</button>
+      <button class="chip" type="button" data-m="num" aria-pressed="false">Обчислити зручно</button>
+      <button class="chip" type="button" data-m="mix" aria-pressed="false">Змішано</button>
+    </div>
+    <p class="lvex" id="lvEx">Приклади рівня: (x + 2)(x<sup>2</sup> − 2x + 4), x<sup>3</sup> − 27, (5<sup>3</sup> + 3<sup>3</sup>) : 8</p>
+  </section>
+
+  <section class="panel" aria-label="Завдання">
+    <div class="pills">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName">Початковий рівень</span>
+    </div>
+    <div id="task">Виконай множення</div>
+    <div id="q">(p&nbsp;+&nbsp;4)<wbr>(p<sup>2</sup>&nbsp;−&nbsp;4p&nbsp;+&nbsp;16)</div>
+    <div class="ans" id="ans" aria-live="polite"><span class="ph">многочлен</span></div>
+    <div id="msg">Знайди a і b</div>
+    <div id="sol" class=""><div>За формулою (a + b)(a<sup>2</sup> − ab + b<sup>2</sup>) = a<sup>3</sup> + b<sup>3</sup>, де a = b, b = 5</div>(b + 5)(b<sup>2</sup> − 5b + 25) = b<sup>3</sup> + 5<sup>3</sup> = b<sup>3</sup> + 125</div>
+    <div class="letters" id="letters"><button type="button" class="k var" data-k="p">p</button></div>
+    <div class="pad" id="pad"><button type="button" data-k="7" class="k " aria-label="7">7</button><button type="button" data-k="8" class="k " aria-label="8">8</button><button type="button" data-k="9" class="k " aria-label="9">9</button><button type="button" data-k="+" class="k op" aria-label="+">+</button><button type="button" data-k="−" class="k op" aria-label="−">−</button><button type="button" data-k="4" class="k " aria-label="4">4</button><button type="button" data-k="5" class="k " aria-label="5">5</button><button type="button" data-k="6" class="k " aria-label="6">6</button><button type="button" data-k="(" class="k op" aria-label="(">(</button><button type="button" data-k=")" class="k op" aria-label=")">)</button><button type="button" data-k="1" class="k " aria-label="1">1</button><button type="button" data-k="2" class="k " aria-label="2">2</button><button type="button" data-k="3" class="k " aria-label="3">3</button><button type="button" data-k="²" class="k op" aria-label="степінь 2">x<sup>2</sup></button><button type="button" data-k="³" class="k op" aria-label="степінь 3">x<sup>3</sup></button><button type="button" data-k="0" class="k " aria-label="0">0</button><button type="button" data-k="⁴" class="k op" aria-label="степінь 4">x<sup>4</sup></button><button type="button" data-k="⁶" class="k op" aria-label="степінь 6">x<sup>6</sup></button><button type="button" data-k="⌫" class="k op" aria-label="Стерти">⌫</button><button type="button" data-k="ОК" class="k enter" aria-label="ОК">ОК</button></div>
+    <div class="tools">
+      <button class="btn ghost sm" id="hint" type="button">Підказка</button>
+      <button class="btn ghost sm" id="show" type="button">Показати розв’язок</button>
+      <button class="btn ghost sm" id="skip" type="button">Наступне</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Формули">
+    <h2 class="part">Формули</h2>
+    <div class="f">a<sup>3</sup> + b<sup>3</sup> = (a + b)(a<sup>2</sup> <b>− ab</b> + b<sup>2</sup>)</div>
+    <div class="f">a<sup>3</sup> − b<sup>3</sup> = (a − b)(a<sup>2</sup> <b>+ ab</b> + b<sup>2</sup>)</div>
+    <p class="note">Вираз a<sup>2</sup> ± ab + b<sup>2</sup> називають <b>неповним квадратом</b>: у ньому ab без множника 2. Знак перед ab у неповному квадраті <b>протилежний</b> знаку в двочлені. Корисні куби: 2<sup>3</sup> = 8, 3<sup>3</sup> = 27, 4<sup>3</sup> = 64, 5<sup>3</sup> = 125.</p>
+  </section>
+
+  <section class="panel" aria-label="Мої успіхи" style="margin-bottom:60px">
+    <h2 class="part">Мої успіхи</h2>
+    <div class="stats">
+      <div><b id="sOk">0</b><small>правильно</small></div>
+      <div><b id="sBad">0</b><small>помилок</small></div>
+      <div><b id="sAcc">–</b><small>точність</small></div>
+      <div><b id="sBest">0</b><small>рекорд серії</small></div>
+    </div>
+    <div class="bars" id="bars"><div class="bar"><span>Початковий</span><i><i style="width:0%"></i></i><span>—</span></div><div class="bar"><span>Середній</span><i><i style="width:0%"></i></i><span>—</span></div><div class="bar"><span>Достатній</span><i><i style="width:0%"></i></i><span>—</span></div><div class="bar"><span>Високий</span><i><i style="width:0%"></i></i><span>—</span></div></div>
+    <ul id="hist"></ul>
+    <button class="link" id="reset" type="button">Скинути весь прогрес</button>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='kuby-v1';
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'mul',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- многочлени ---------- */
+const SUP={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'},UNSUP={'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6};
+const vkey=v=>Object.keys(v).filter(k=>v[k]).sort().map(k=>k+v[k]).join('');
+const P=(c,v={})=>new Map([[vkey(v),{c,v}]]);
+function add(A,B,s=1){const R=new Map();for(const [k,m] of A)R.set(k,{c:m.c,v:m.v});for(const [k,m] of B){const r=R.get(k);if(r)r.c+=s*m.c;else R.set(k,{c:s*m.c,v:m.v})}return R}
+function mul(A,B){let R=new Map();for(const a of A.values())for(const b of B.values()){const v={...a.v};for(const x in b.v)v[x]=(v[x]||0)+b.v[x];R=add(R,P(a.c*b.c,v))}return R}
+function pow(A,n){let R=P(1);for(let i=0;i<n;i++)R=mul(R,A);return R}
+const clean=A=>[...A.values()].filter(m=>m.c!==0);
+function eq(A,B){const a=clean(A),b=clean(B);if(a.length!==b.length)return false;const m=new Map(a.map(t=>[vkey(t.v),t.c]));return b.every(t=>m.get(vkey(t.v))===t.c)}
+
+function parse(src){
+  const s=src.replace(/\s+/g,'').replace(/−/g,'-').replace(/[·*]/g,'');
+  let i=0;const pk=()=>s[i]||'';
+  const fail=()=>{throw new Error('parse')};
+  function expr(){
+    let sg=1;if(pk()==='+'||pk()==='-'){sg=pk()==='-'?-1:1;i++}
+    let R=add(new Map(),term(),sg);
+    while(pk()==='+'||pk()==='-'){sg=pk()==='-'?-1:1;i++;R=add(R,term(),sg)}
+    return R;
+  }
+  function term(){let R=factor();while(/[0-9a-z(]/.test(pk()))R=mul(R,factor());return R}
+  function factor(){
+    let B;const c=pk();
+    if(/\d/.test(c)){let n='';while(/\d/.test(pk()))n+=s[i++];B=P(+n)}
+    else if(/[a-z]/.test(c)){i++;B=P(1,{[c]:1})}
+    else if(c==='('){i++;B=expr();if(pk()!==')')fail();i++}
+    else fail();
+    while(UNSUP[pk()])B=pow(B,UNSUP[s[i++]]);
+    return B;
+  }
+  if(!s)fail();
+  const R=expr();if(i<s.length)fail();return R;
+}
+function topTerms(src){const s=src.replace(/\s+/g,'').replace(/−/g,'-');let d=0,n=1;for(let i=0;i<s.length;i++){const c=s[i];if(c==='(')d++;else if(c===')')d--;else if((c==='+'||c==='-')&&d===0&&i>0)n++}return n}
+
+/* ---------- запис ---------- */
+function mono(m){
+  const a=Math.abs(m.c),ks=Object.keys(m.v).filter(k=>m.v[k]).sort();
+  const vs=ks.map(k=>k+(m.v[k]>1?SUP[m.v[k]]:'')).join('');
+  return (a===1&&vs?'':a)+vs;
+}
+function poly(list){const l=list.filter(m=>m.c!==0);if(!l.length)return '0';return l.map((m,i)=>(i?(m.c<0?' − ':' + '):(m.c<0?'−':''))+mono(m)).join('')}
+const M=(c,v={})=>({c,v});
+const times=(a,b,k=1)=>{const v={...a.v};for(const x in b.v)v[x]=(v[x]||0)+b.v[x];return{c:k*a.c*b.c,v}};
+const toP=list=>list.reduce((R,m)=>add(R,P(m.c,m.v)),new Map());
+const deg=x=>Object.values(x.v).reduce((s,e)=>s+e,0);
+const cmp=(a,b)=>{if(deg(b)!==deg(a))return deg(b)-deg(a);for(const x of 'abcdefghijklmnopqrstuvwxyz'){const d=(b.v[x]||0)-(a.v[x]||0);if(d)return d}return 0};
+const ord=list=>clean(toP(list)).sort(cmp);
+const pw=(m,k)=>({c:m.c**k,v:Object.fromEntries(Object.entries(m.v).map(([x,e])=>[x,e*k]))});
+const par=m=>{const t=mono(m);return t.length>1?'('+t+')':t};
+const neg=m=>({c:-m.c,v:m.v});
+const N=n=>String(n).replace('-','−');
+
+/* ---------- завдання ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const pickVars=()=>{const p=['x','y','a','b','m','n','c','p'].sort(()=>Math.random()-.5);return[p[0],p[1]].sort()};
+const FORM=s=>s>0?'a³ + b³ = (a + b)(a² − ab + b²)':'a³ − b³ = (a − b)(a² + ab + b²)';
+const vs=(q,us)=>us.filter(x=>x&&q.includes(x));
+
+// базова пара: a, b (додатні коефіцієнти), знак s
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function pair(L,u,w){
+  let A,B;
+  do{
+  if(L==1){A=M(1,{[u]:1});B=M(R(1,5))}
+  else if(L==2){const t=R(0,2);
+    if(t==0){A=M(R(2,4),{[u]:1});B=M(R(1,5))}
+    else if(t==1){A=M(1,{[u]:1});B=M(1,{[w]:1})}
+    else{A=M(R(1,3),{[u]:1});B=M(R(2,4),{[w]:1});if(A.c===B.c)B.c++}}
+  else{const t=R(0,2);
+    if(t==0){A=M(R(1,3),{[u]:2});B=M(R(1,4),{[w]:1})}
+    else if(t==1){A=M(R(1,3),{[u]:1,[w]:1});B=M(R(1,5))}
+    else{A=M(R(1,2),{[u]:2});B=M(R(1,3),{[w]:2})}}
+  }while(gcd(A.c,B.c)>1);
+  if(Math.random()<.3)[A,B]=[B,A];
+  return{A,B,s:Math.random()<.5?1:-1};
+}
+function basic(mode,L,u,w){
+  const {A,B,s}=pair(L,u,w),Bs=M(s*B.c,B.v);
+  const bin=poly([A,Bs]);
+  let tri=[pw(A,2),times(A,B,-s),pw(B,2)];
+  const E=[pw(A,3),M(s*B.c**3,pw(B,3).v)];
+  const triS=poly(L>=3&&Math.random()<.4?[...tri].reverse():tri);
+  const prod=L>=3&&Math.random()<.4?`(${triS})(${bin})`:`(${bin})(${triS})`;
+  const cubes=poly(E),op=s>0?'+':'−',ab=`a = ${mono(A)}, b = ${mono(B)}`;
+  const fact=`(${bin})(${poly(tri)})`;
+  if(mode==='mul')return{q:prod,E:toP(E),A,B,s,tri,vars:vs(prod,[u,w]),
+    sol:`<div>За формулою ${s>0?'(a + b)(a² − ab + b²) = a³ + b³':'(a − b)(a² + ab + b²) = a³ − b³'}, де ${ab}</div>${prod} = ${par(A)}³ ${op} ${par(B)}³ = ${cubes}`,
+    hint:`Друга дужка — неповний квадрат. Тут ${ab}, тож результат: a³ ${op} b³`};
+  return{q:cubes,E:toP(E),A,B,s,tri,fc:[2,3],vars:vs(cubes,[u,w]),
+    sol:`<div>${FORM(s)}, де ${ab}</div>${cubes} = ${par(A)}³ ${op} ${par(B)}³ = ${fact}`,
+    hint:`${mono(pw(A,3))} = ${par(A)}³, ${mono(pw(B,3))} = ${par(B)}³. Друга дужка — неповний квадрат`};
+}
+function hiMul(u,w){
+  const t=R(0,2);
+  if(t==0){const n=R(1,4),c=R(1,9),q=`(${u} + ${n})(${u}² − ${n==1?'':n}${u} + ${n*n}) − ${u}(${u}² + ${c})`,E=parse(q);
+    return{q,E,vars:[u],sol:`<div>Перший добуток — сума кубів, другий — множення одночлена на многочлен</div>${q} = ${u}³ + ${n**3} − (${u}³ + ${c}${u}) = ${poly(ord(clean(E)))}`,
+      hint:'(a + b)(a² − ab + b²) = a³ + b³. Мінус перед дужками змінює знаки'};}
+  if(t==1){const m=R(1,4),n=R(1,4),q=`(${u} − ${m})(${u}² + ${m==1?'':m}${u} + ${m*m}) − (${u} + ${n})(${u}² − ${n==1?'':n}${u} + ${n*n})`,E=parse(q);
+    return{q,E,vars:[u],sol:`<div>Перший добуток — різниця кубів, другий — сума кубів</div>${q} = ${u}³ − ${m**3} − (${u}³ + ${n**3}) = ${poly(ord(clean(E)))}`,
+      hint:'Кожен добуток згорни за формулою, потім зведи подібні'};}
+  const k=R(2,3),n=R(1,3),A=M(k,{[u]:1}),B=M(n,{[w]:1}),s=Math.random()<.5?1:-1;
+  const bin=poly([A,M(s*n,B.v)]),tri=poly([pw(A,2),times(A,B,-s),pw(B,2)]),Bc=mono(pw(B,3));
+  const q=`(${bin})(${tri}) ${s>0?'−':'+'} ${Bc}`,E=parse(q);
+  return{q,E,vars:[u,w],sol:`<div>Добуток згорни за формулою ${s>0?'суми':'різниці'} кубів</div>${q} = ${mono(pw(A,3))} ${s>0?'+':'−'} ${Bc} ${s>0?'−':'+'} ${Bc} = ${poly(ord(clean(E)))}`,
+    hint:'(a ± b)(a² ∓ ab + b²) = a³ ± b³, далі зведи подібні'};
+}
+function hiFac(u,w){
+  if(Math.random()<.5){
+    const n=R(1,4),s=Math.random()<.5?1:-1,k=pick([2,3,5,u]);
+    const A=M(1,{[u]:1}),B=M(n),K=typeof k==='number'?M(k):M(1,{[k]:1});
+    const E=[times(K,pw(A,3)),times(K,M(s*n**3))],q=poly(ord(E));
+    const tri=poly([pw(A,2),times(A,B,-s),pw(B,2)]),bin=poly([A,M(s*n)]);
+    return{q,E:toP(E),fc:[2,3],vars:[u],sol:`<div>Спершу винеси спільний множник ${mono(K)}, потім застосуй формулу ${s>0?'суми':'різниці'} кубів</div>${q} = ${mono(K)}(${poly([pw(A,3),M(s*n**3)])}) = ${mono(K)}(${bin})(${tri})`,
+      hint:`Винеси за дужки ${mono(K)}`};
+  }
+  const s=Math.random()<.5?1:-1;let p,n;do{p=R(-3,3);n=R(1,3)}while(!p||p+s*n===0);
+  const X=[M(1,{[u]:1}),M(p)],xp=poly(X),f1=poly([M(1,{[u]:1}),M(p+s*n)]);
+  // (x+p)² − s·n(x+p) + n²
+  const f2=ord([M(1,{[u]:2}),M(2*p,{[u]:1}),M(p*p),M(-s*n,{[u]:1}),M(-s*n*p),M(n*n)]);
+  const q=`(${xp})³ ${s>0?'+':'−'} ${n**3}`,E=parse(q);
+  return{q,E,fc:[2,f2.length].sort(),vars:[u],sol:`<div>Тут a = ${xp}, b = ${n}: ${FORM(s)}</div>${q} = (${xp} ${s>0?'+':'−'} ${n})((${xp})² ${s>0?'−':'+'} ${n==1?'':n}(${xp}) + ${n*n}) = (${f1})(${poly(f2)})`,
+    hint:`Сприймай (${xp}) як a, а ${n**3} = ${n}³. Потім спрости вирази в дужках`};
+}
+function genNum(L){
+  if(L==1){let a=R(3,9),b=R(2,a-1);const s=Math.random()<.5?1:-1;
+    const res=s>0?a*a-a*b+b*b:a*a+a*b+b*b,d=s>0?a+b:a-b,op=s>0?'+':'−';
+    return{q:`(${a}³ ${op} ${b}³) : ${d}`,res,sol:`<div>Розклади ділене: ${FORM(s)}, і скороти на ${d}</div>(${a}³ ${op} ${b}³) : ${d} = ${a}² ${s>0?'−':'+'} ${a}·${b} + ${b}² = ${a*a} ${s>0?'−':'+'} ${a*b} + ${b*b} = ${res}`,
+      hint:`${a}³ ${op} ${b}³ = (${a} ${op} ${b})(${a}² ${s>0?'−':'+'} ${a}·${b} + ${b}²)`};}
+  if(L==2){const a=R(11,25),b=R(3,a-2),s=Math.random()<.5?1:-1,op=s>0?'+':'−',res=s>0?a+b:a-b;
+    return{q:`(${a}³ ${op} ${b}³) : (${a}² ${s>0?'−':'+'} ${a}·${b} + ${b}²)`,res,sol:`<div>Ділене — ${s>0?'сума':'різниця'} кубів: ${FORM(s)}</div>(${a} ${op} ${b})(${a}² ${s>0?'−':'+'} ${a}·${b} + ${b}²) : (${a}² ${s>0?'−':'+'} ${a}·${b} + ${b}²) = ${a} ${op} ${b} = ${res}`,
+      hint:'Дільник — неповний квадрат. Розклади ділене за формулою і скороти'};}
+  const s=Math.random()<.5?1:-1,k=L==3?1:3;
+  let a,b;
+  if(s>0){const t=L==3?pick([20,30,40,50]):pick([50,100,200]);b=R(Math.ceil(t/2)-15>1?Math.ceil(t/2)-15:2,Math.floor(t/2)-1);a=t-b}
+  else{const t=L==3?pick([3,5,7,10]):pick([10,20,30]);b=R(11,40);a=b+t}
+  const d=s>0?a+b:a-b,res=s>0?(L==3?(a-b)**2:(a+b)**2):(L==3?(a+b)**2:(a-b)**2);
+  const tail=L==3?(s>0?` − ${a}·${b}`:` + ${a}·${b}`):(s>0?` + 3·${a}·${b}`:` − 3·${a}·${b}`);
+  const tri=`${a}² ${s>0?'−':'+'} ${a}·${b} + ${b}²`,sq=L==3?`(${a} ${s>0?'−':'+'} ${b})²`:`(${a} ${s>0?'+':'−'} ${b})²`;
+  return{q:`(${a}³ ${s>0?'+':'−'} ${b}³) : ${d}${tail}`,res,
+    sol:`<div>Поділи суму (різницю) кубів на ${s>0?'суму':'різницю'} основ — лишиться неповний квадрат, далі доповни його до повного</div>${tri}${tail} = ${sq} = ${res}`,
+    hint:`(${a}³ ${s>0?'+':'−'} ${b}³) : ${d} = ${tri}`};
+}
+function gen(level){
+  const mode=st.mode==='mix'?pick(['mul','fac','num']):st.mode;
+  if(mode==='num')return{mode,vars:[],...genNum(level)};
+  const [u,w]=pickVars();
+  if(level==4&&Math.random()<.6)return{mode,...(mode==='mul'?hiMul(u,w):hiFac(u,w))};
+  return{mode,...basic(mode,level,u,w)};
+}
+
+/* ---------- стан і інтерфейс ---------- */
+let tmr,cur,input='',ok=0,bad=0,streak=0,locked=false,helped=false;
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const EX={1:'(x + 2)(x² − 2x + 4), x³ − 27, (5³ + 3³) : 8',2:'(2a − 3)(4a² + 6a + 9), 8x³ + y³, (17³ − 9³) : (17² + 17·9 + 9²)',3:'(x² + 2y)(x⁴ − 2x²y + 4y²), 27a³b³ − 8, (34³ + 16³) : 50 − 34·16',4:'(a − 1)(a² + a + 1) − (a + 1)(a² − a + 1), 2x³ − 16, (x + 1)³ − 8'};
+const TASK={mul:'Виконай множення',fac:'Розклади на множники',num:'Обчисли зручним способом'};
+
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* показник степеня — справжнім верхнім індексом, щоб усі цифри виглядали однаково */
+const sup=s=>s.replace(/[²³⁴⁵⁶]/g,c=>'<sup>'+UNSUP[c]+'</sup>');
+const rich=s=>sup(esc(s));
+const say=t=>{$('msg').innerHTML=rich(t)};
+
+const KEYS=['7','8','9','+','−','4','5','6','(',')','1','2','3','²','³','0','⁴','⁶','⌫','ОК'];
+const SUPKEY={'²':2,'³':3,'⁴':4,'⁶':6};
+$('pad').innerHTML=KEYS.map(k=>{const p=SUPKEY[k];
+  return `<button type="button" data-k="${k}" class="k ${k==='ОК'?'enter':/[0-9]/.test(k)?'':'op'}" aria-label="${k==='⌫'?'Стерти':p?'степінь '+p:k}">${p?`x<sup>${p}</sup>`:k}</button>`}).join('');
+const onKey=e=>{const b=e.target.closest('button');if(!b||!b.dataset.k)return;press(b.dataset.k);if(e.detail)b.blur()};
+$('pad').addEventListener('click',onKey);
+$('letters').addEventListener('click',onKey);
+let caret=false;
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Enter'&&e.target.closest('a,#theme,.chip,.tools button,#reset'))return;
+  if(caret&&/^[23456]$/.test(k)){press(SUP[k]);caret=false;e.preventDefault();return}
+  caret=false;
+  if(k==='^'){caret=true;e.preventDefault();return}
+  if(/^[0-9a-z+()²³⁴⁵⁶]$/.test(k))press(k);
+  else if(k==='-'||k==='−')press('−');
+  else if(k==='Backspace')press('⌫');
+  else if(k==='Enter')press('ОК');
+  else return;
+  e.preventDefault();
+});
+
+function press(k){
+  if(locked){if(k==='ОК')next();return}
+  if(k==='⌫')input=input.slice(0,-1);
+  else if(k==='ОК')return check();
+  else if(input.length<60)input+=k;
+  draw();
+}
+const prettify=s=>s.replace(/\+/g,' + ').replace(/−/g,' − ').replace(/^ − /,'−').replace(/\( − /g,'(−');
+// перенесення рядка лише після знаків верхнього рівня або між дужками
+const qWrap=t=>{let d=0,o='';for(let i=0;i<t.length;i++){const c=t[i];if(c==='(')d++;if(c===')')d--;o+=c===' '?(d||/[=+−:·]/.test(t[i+1]||'')?' ':' '):c}return sup(esc(o).replace(/\)\(/g,')<wbr>('))};
+function draw(){
+  const a=$('ans');a.className='ans';
+  a.innerHTML=input?qWrap(prettify(input)):'<span class="ph">'+({mul:'многочлен',fac:'( … )( … )',num:'число'}[cur.mode])+'</span>';
+}
+
+function next(){
+  clearTimeout(tmr);cur=gen(st.level);input='';locked=false;helped=false;
+  $('task').textContent=TASK[cur.mode];
+  $('q').innerHTML=qWrap(cur.q);
+  $('letters').innerHTML=cur.vars.map(v=>`<button type="button" class="k var" data-k="${v}">${v}</button>`).join('');
+  say({mul:'Знайди a і b',fac:'Чиї це куби?',num:'Без калькулятора!'}[cur.mode]);
+  $('sol').className='';$('lvName').textContent=LV[st.level]+' рівень';
+  draw();
+}
+const showSol=()=>{$('sol').innerHTML=sup(cur.sol);$('sol').className='on'};
+function check(){
+  if(!input)return;
+  const a=$('ans');let Pp;
+  const s=input.replace(/−/g,'-');
+  let right;
+  if(cur.mode==='num'){
+    if(!/^-?\d+$/.test(s)){say('Запиши відповідь одним числом');return}
+    right=+s===cur.res;
+  }else{
+    try{Pp=parse(input)}catch(e){say('Не можу прочитати запис — перевір дужки і знаки');return}
+    if(cur.mode==='mul'){
+      if(s.includes('(')){say('Виконай множення — у відповіді не має бути дужок');return}
+      if(eq(Pp,cur.E)&&topTerms(input)>clean(cur.E).length){say('Майже! Зведи подібні доданки');return}
+    }else{
+      if(!/^-?[^()+\-]*(\([^()]+\))+$/.test(s)){say('Запиши відповідь як добуток: ( … )( … )');return}
+      const fs=(s.match(/\([^()]+\)/g)||[]).map(f=>topTerms(f.slice(1,-1))).filter(n=>n>1).sort();
+      if(eq(Pp,cur.E)&&fs.join()!==cur.fc.join()){say('Правильно, але розклади до кінця: має бути двочлен і неповний квадрат');return}
+    }
+    right=eq(Pp,cur.E);
+  }
+  const L=st.lv[st.level];
+  if(right){
+    a.className='ans ok';
+    if(!helped){ok++;streak++;L.ok++;if(streak>st.best)st.best=streak}
+    say(helped?'Правильно! Наступне — вже без підказки':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(streak>=5&&streak%5===0?` Серія ${streak}!`:''));
+    log(true);locked=true;tmr=setTimeout(next,1100);
+  }else{
+    a.className='ans bad';void a.offsetWidth;a.classList.add('shake');
+    if(!helped){bad++;streak=0;L.bad++}
+    say(diagnose(Pp,s));
+    showSol();
+    log(false);locked=true;
+  }
+  save();stats();
+}
+function diagnose(Pp,s){
+  const gen='Не зовсім. Подивись розв’язок і натисни Enter / ОК';
+  if(cur.mode==='num')return gen;
+  if(!cur.A)return gen;
+  const {A,B}=cur,sg=cur.s,a3=pw(A,3),b3=pw(B,3);
+  if(cur.mode==='mul'){
+    if(eq(Pp,toP([a3,M(-sg*b3.c,b3.v)])))return 'Знак між кубами такий самий, як у першій дужці (двочлені)';
+    if(clean(Pp).length>2)return 'Середні доданки мають взаємно знищитися — залишаються лише a³ і b³';
+    return gen;
+  }
+  // розкладання: шукаємо тричлен у відповіді
+  for(const f of s.match(/\([^()]+\)/g)||[]){
+    if(topTerms(f.slice(1,-1))!==3)continue;let T;try{T=parse(f)}catch(e){continue}
+    if(eq(T,toP([pw(A,2),times(A,B,-2*sg),pw(B,2)]))||eq(T,toP([pw(A,2),times(A,B,2*sg),pw(B,2)])))return 'У другій дужці — неповний квадрат: a² ∓ ab + b², без множника 2';
+    if(eq(T,toP([pw(A,2),times(A,B,sg),pw(B,2)])))return 'У неповному квадраті знак перед ab протилежний знаку в першій дужці';
+  }
+  return gen;
+}
+function log(y){st.hist.unshift({y,t:cur.q});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+  $('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${rich(h.t)}</span></li>`).join('');
+}
+function setGroup(id,attr,val){for(const b of $(id).querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+const lvInfo=()=>{$('lvEx').innerHTML='Приклади рівня: '+rich(EX[st.level])};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.level=+b.dataset.l;save();setGroup('levels','l',st.level);lvInfo();streak=0;stats();next();if(e.detail)b.blur()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.mode=b.dataset.m;save();setGroup('modes','m',st.mode);next();if(e.detail)b.blur()});
+$('hint').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;say(cur.hint)};
+$('show').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;if(streak){streak=0;stats()}showSol();say('Розбери розв’язок і спробуй записати відповідь сам')};
+$('skip').onclick=e=>{if(e.detail)e.currentTarget.blur();next()};
+$('reset').onclick=e=>{
+  const b=e.target;if(e.detail)b.blur();
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+
+/* тема */
+const root=document.documentElement;
+function setTheme(t,saveIt){
+  root.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Світла тема':'Темна тема';
+  if(saveIt){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+
+setGroup('levels','l',st.level);setGroup('modes','m',st.mode);lvInfo();stats();next();
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Повні квадратні рівняння. Тренажер, 8 клас</title>
+<meta name="claude:search" content="Тренажер з алгебри для 8 класу: повні квадратні рівняння ax² + bx + c = 0, дискримінант і формула коренів, ірраціональні корені виду 2 ± √3, теорема Вієта та обернена до неї, рівняння, що зводяться до квадратних, рівняння з дробовими коефіцієнтами. Зошит у клітинку, чотири рівні; після помилки показується покроковий розвʼязок. Quadratic formula and Vieta theorem worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+sup{font-size:.62em; line-height:0}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px; margin-bottom:20px}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.btn.sm{padding:10px 18px; font-size:.95rem; box-shadow:none}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+#task{text-align:center; color:var(--muted); margin:10px 0 4px}
+#q{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ans::after{content:"|"; margin-left:2px; color:var(--muted); animation:blink 1s steps(1) infinite}
+.ans.ok::after,.ans.bad::after{content:""}
+.ph{color:var(--muted); font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+#msg{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+#sol{display:none; background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+#sol.on{display:block}
+#sol div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.letters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.letters:empty{display:none}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.k.var{min-width:64px; font-style:italic}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.pad .k sup{font-size:.6em}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.f{font:600 1.35rem/1.5 var(--body); color:var(--ink)}
+.f b{color:var(--red)}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+#hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+#hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+#hist .y{color:var(--ok-b); font-weight:600}
+#hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake,.ans::after{animation:none} .k,.chip,.btn{transition:none}}
+[hidden]{display:none!important}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.15}
+.fr>b{font-weight:inherit; min-width:1ch; text-align:center; padding:0 .25em; white-space:nowrap}
+.fr>i{display:block; align-self:stretch; height:2px; background:currentColor; margin:2px 0}
+#q .fr,.ans .fr{font-size:.8em}
+#sol .fr,#msg .fr,#hist .fr,#task .fr{font-size:.9em}
+.lvex .fr,.note .fr,.f .fr{font-size:.85em}
+.rad{border-top:2px solid currentColor; padding:0 .08em; margin-left:.02em}
+sub{font-size:.62em; line-height:0}
+.pad{grid-template-columns:repeat(6,minmax(0,1fr)); max-width:480px}
+.k.w2{grid-column:span 2; font-size:1rem}
+.k.w3{grid-column:span 3}
+#sol .ln{margin:3px 0}
+#task{font-size:1.05rem}
+.f{font:500 1.05rem/1.8 var(--body); margin-bottom:4px}
+.f b{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Повні квадратні рівняння</h1>
+  <p class="sub">Тренажер, 8 клас, алгебра. Формула коренів і теорема Вієта. Корені записуй через «;» (наприклад 3; −1/2) або зі знаком ±: 2 ± √3, (3 ± √6)/3. Корінь — кнопкою √ або клавішею v, знак ± — кнопкою або набери «+−». Enter — перевірити.</p>
+
+  <section class="panel" aria-label="Налаштування">
+    <div class="row" id="levels" role="group" aria-label="Рівень">
+      <span class="lab">Рівень</span>
+      <button class="chip" type="button" data-l="1">Початковий</button>
+      <button class="chip" type="button" data-l="2">Середній</button>
+      <button class="chip" type="button" data-l="3">Достатній</button>
+      <button class="chip" type="button" data-l="4">Високий</button>
+    </div>
+    <div class="row" id="modes" role="group" aria-label="Тип завдань">
+      <span class="lab">Тип</span>
+      <button class="chip" type="button" data-m="solve">Формула коренів</button>
+      <button class="chip" type="button" data-m="viet">Теорема Вієта</button>
+      <button class="chip" type="button" data-m="red">Спершу спростити</button>
+      <button class="chip" type="button" data-m="mix">Змішано</button>
+    </div>
+    <p class="lvex" id="lvEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Завдання">
+    <div class="pills">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName">Початковий рівень</span>
+    </div>
+    <div id="task">Розв’яжи рівняння</div>
+    <div id="q"></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+    <div id="msg"></div>
+    <div id="sol"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button class="btn ghost sm" id="hint" type="button">Підказка</button>
+      <button class="btn ghost sm" id="show" type="button">Показати розв’язок</button>
+      <button class="btn ghost sm" id="skip" type="button">Наступне</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Правила">
+    <h2 class="part">Правила</h2>
+    <div class="f">Дискримінант: <b>D = b² − 4ac</b>.</div>
+    <div class="f">D &gt; 0: два корені <b>x<sub>1,2</sub> = <span class="fr"><b>−b ± √D</b><i></i><b>2a</b></span></b>; &nbsp;D = 0: один корінь <b>x = <span class="fr"><b>−b</b><i></i><b>2a</b></span></b>; &nbsp;D &lt; 0: <b>коренів немає</b>.</div>
+    <div class="f">Теорема Вієта: <b>x<sub>1</sub> + x<sub>2</sub> = −<span class="fr"><b>b</b><i></i><b>a</b></span></b>, &nbsp;<b>x<sub>1</sub>·x<sub>2</sub> = <span class="fr"><b>c</b><i></i><b>a</b></span></b>. Для x² + px + q = 0: x<sub>1</sub> + x<sub>2</sub> = −p, x<sub>1</sub>·x<sub>2</sub> = q.</div>
+    <p class="note">Ірраціональні корені спрощуй: √<span class="rad">12</span> = 2√<span class="rad">3</span>, а спільний множник чисельника і знаменника скорочуй: <span class="fr"><b>4 ± 2√<span class="rad">3</span></b><i></i><b>2</b></span> = 2 ± √<span class="rad">3</span>. Рівняння з дробовими коефіцієнтами спершу помнож на спільний знаменник.</p>
+  </section>
+
+  <section class="panel" aria-label="Мої успіхи" style="margin-bottom:60px">
+    <h2 class="part">Мої успіхи</h2>
+    <div class="stats">
+      <div><b id="sOk">0</b><small>правильно</small></div>
+      <div><b id="sBad">0</b><small>помилок</small></div>
+      <div><b id="sAcc">–</b><small>точність</small></div>
+      <div><b id="sBest">0</b><small>рекорд серії</small></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <ul id="hist"></ul>
+    <button class="link" id="reset" type="button">Скинути весь прогрес</button>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='povni-v1';
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'solve',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- числа виду p + q·√r (p, q — раціональні, r — без квадратних множників) ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return[n/g,d/g]};
+const qa=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),qm=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),qn=a=>[-a[0],a[1]];
+const qinv=a=>{if(!a[0])throw new Error('div0');return Q(a[1],a[0])};
+const Z=[0,1];
+const sqf=n=>{let k=1,s=n;for(let p=2;p*p<=s;p++)while(s%(p*p)===0){s/=p*p;k*=p}return[k,s]};
+function V(p,q=Z,r=1){ // нормалізація
+  if(q[0]&&r!==1){const [k,s]=sqf(r);q=qm(q,[k,1]);r=s}
+  if(r===1){p=qa(p,q);q=Z}
+  if(!q[0])r=1;
+  return{p,q,r};
+}
+const vR=n=>V(Q(n));
+const vAdd=(A,B,s=1)=>{const q=s>0?B.q:qn(B.q);if(A.q[0]&&B.q[0]&&A.r!==B.r)throw new Error('mix');return V(qa(A.p,s>0?B.p:qn(B.p)),qa(A.q,q),A.q[0]?A.r:B.r)};
+function vMul(A,B){
+  if(!A.q[0])return V(qm(A.p,B.p),qm(A.p,B.q),B.r);
+  if(!B.q[0])return V(qm(A.p,B.p),qm(A.q,B.p),A.r);
+  if(A.r===B.r)return V(qa(qm(A.p,B.p),qm(qm(A.q,B.q),[A.r,1])),qa(qm(A.p,B.q),qm(A.q,B.p)),A.r);
+  if(!A.p[0]&&!B.p[0])return V(Z,qm(A.q,B.q),A.r*B.r);
+  throw new Error('mix');
+}
+function vDiv(A,B){
+  if(!B.q[0])return vMul(A,V(qinv(B.p)));
+  const conj=V(B.p,qn(B.q),B.r),den=vMul(B,conj); // раціональне
+  return vMul(vMul(A,conj),V(qinv(den.p)));
+}
+const vSqrt=A=>{if(A.q[0]||A.p[0]<0)throw new Error('sqrt');return V(Z,Q(1,A.p[1]),A.p[0]*A.p[1])};
+const vEq=(A,B)=>A.p[0]===B.p[0]&&A.p[1]===B.p[1]&&A.q[0]===B.q[0]&&A.q[1]===B.q[1]&&A.r===B.r;
+const vNegR=A=>V(A.p,qn(A.q),A.r); // спряжене
+// розбір виразу: 2 + √3, (3 − √6)/3, −1/2, 2√3, √(5/4)
+function parseOne(src){
+  const s=src.replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*]/g,'·');
+  let i=0;const pk=()=>s[i]||'';const fail=()=>{throw new Error('parse')};
+  function expr(){let sg=1;if(pk()==='+'||pk()==='-'){sg=pk()==='-'?-1:1;i++}let v=term();if(sg<0)v=vMul(v,vR(-1));
+    while(pk()==='+'||pk()==='-'){const o=s[i++];v=vAdd(v,term(),o==='-'?-1:1)}return v}
+  function term(){let v=fac();for(;;){const c=pk();if(c==='/'){i++;v=vDiv(v,fac())}else if(c==='·'){i++;v=vMul(v,fac())}else if(/[\d√(]/.test(c))v=vMul(v,fac());else return v}}
+  function fac(){const c=pk();
+    if(/\d/.test(c)){let n='';while(/\d/.test(pk()))n+=s[i++];return vR(+n)}
+    if(c==='√'){i++;return vSqrt(fac())}
+    if(c==='('){i++;const v=expr();if(pk()!==')')fail();i++;return v}
+    fail()}
+  if(!s)fail();const v=expr();if(i<s.length)fail();return v;
+}
+// «±» дає два значення
+const parseV=src=>{const n=(src.match(/±/g)||[]).length;if(n>1)throw new Error('pm');return n?[parseOne(src.replace('±','+')),parseOne(src.replace('±','-'))]:[parseOne(src)]};
+
+/* ---------- запис ---------- */
+const N=n=>String(n).replace('-','−');
+const qT=q=>(q[0]<0?'−':'')+Math.abs(q[0])+(q[1]>1?'/'+q[1]:'');
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const radT=(k,r)=>(k===1?'':k)+'√'+r;
+// p ± q√r одним дробом: {num, den}
+function vParts(v){const D=lcm(v.p[1],v.q[1]);return{A:v.p[0]*D/v.p[1],B:v.q[0]*D/v.q[1],D}}
+function vT(v){
+  if(!v.q[0])return qT(v.p);
+  const {A,B,D}=vParts(v),rad=radT(Math.abs(B),v.r);
+  const num=A?`${N(A)} ${B<0?'−':'+'} ${rad}`:(B<0?'−':'')+rad;
+  return D===1?num:A?`⟦${num}¦${D}⟧`:`${B<0?'−':''}⟦${rad}¦${D}⟧`;
+}
+const pmT=v=>{ // пара спряжених коренів: 2 ± √3
+  const {A,B,D}=vParts(v),rad=radT(Math.abs(B),v.r),num=A?`${N(A)} ± ${rad}`:`±${rad}`;
+  return D===1?num:A?`⟦${num}¦${D}⟧`:`±⟦${rad}¦${D}⟧`;
+};
+const coef=(c,first,v)=>{const a=Math.abs(c),s=c<0?(first?'−':' − '):(first?'':' + ');return s+(v&&a===1?'':a)+v};
+function pfmt(cs){let o='';cs.forEach((c,i)=>{const e=2-i;if(!c)return;o+=coef(c,!o,e===0?'':e===1?'x':'x²')});return o||'0'}
+const linS=([p,q])=>{const px=(p===1?'':p===-1?'−':p)+'x';return q?`(${px} ${q>0?'+':'−'} ${Math.abs(q)})`:px};
+const prodS=([f,g])=>f[0]===g[0]&&f[1]===g[1]?(f[1]?linS(f):`(${linS(f)})`)+'²':(!f[1]?linS(f)+linS(g):!g[1]?linS(g)+linS(f):linS(f)+linS(g));
+const prodC=([f,g])=>[f[0]*g[0],f[0]*g[1]+f[1]*g[0],f[1]*g[1]];
+const sub3=(A,B)=>A.map((a,i)=>a-B[i]);
+const add3=(A,B,s=1)=>A.map((a,i)=>a+s*B[i]);
+const pb=n=>n<0?`(${N(n)})`:`${n}`;
+
+/* ---------- HTML ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=(n,d)=>`<span class="fr"><b>${n}</b><i></i><b>${d}</b></span>`;
+const fx=t=>t.replace(/⟦([^⟦⟧¦]*)¦([^⟦⟧]*)⟧/g,(_,n,d)=>F(n,d)).replace(/(\d*√\d+|\d+|x[₁₂])\/(\d+|x[₁₂])/g,(_,n,d)=>F(n,d))
+  .replace(/√(\d+)/g,'√<span class="rad">$1</span>')
+  .replace(/₁,₂/g,'<sub>1,2</sub>').replace(/[₀₁₂]/g,c=>'<sub>'+'₀₁₂'.indexOf(c)+'</sub>').replace(/²/g,'<sup>2</sup>');
+const rich=t=>fx(esc(t));
+const say=t=>{$('msg').innerHTML=rich(t)};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>R(a,b)*(Math.random()<.5?-1:1);
+const ln=l=>`<div class="ln">${l}</div>`;
+
+/* ---------- розв’язування ax² + bx + c = 0 через дискримінант ---------- */
+function solveT([a,b,c]){
+  const L=[],D=b*b-4*a*c;
+  L.push(`a = ${N(a)}, b = ${N(b)}, c = ${N(c)}`);
+  L.push(`D = b² − 4ac = ${pb(b)}² − 4·${pb(a)}·${pb(c)} = ${N(D)}`);
+  if(D<0){L.push('D &lt; 0 — рівняння не має коренів');return{roots:[],D,lines:L}}
+  const den=`2·${pb(a)}`;
+  if(D===0){const r=vR(0);const x=V(Q(-b,2*a));L.push(`D = 0 — один корінь: x = ⟦${N(-b)}¦${den}⟧ = ${vT(x)}`);return{roots:[x],D,lines:L}}
+  const [k,s]=sqf(D);
+  if(s===1){const x1=V(Q(-b+k,2*a)),x2=V(Q(-b-k,2*a));
+    L.push(`√D = ${k}, &nbsp;x₁ = ⟦${N(-b)} + ${k}¦${den}⟧ = ${vT(x1)}, &nbsp;x₂ = ⟦${N(-b)} − ${k}¦${den}⟧ = ${vT(x2)}`);
+    return{roots:[x1,x2],D,lines:L}}
+  const x1=V(Q(-b,2*a),Q(k,2*a),s),x2=vNegR(x1);
+  if(k>1)L.push(`√D = √${D} = ${radT(k,s)}`);
+  const first=a>0?`x₁,₂ = ⟦${N(-b)} ± ${radT(k,s)}¦${2*a}⟧`:`x₁,₂ = ⟦${N(b)} ± ${radT(k,s)}¦${-2*a}⟧`,fin=pmT(x1);
+  L.push(first+(first.endsWith(fin)||`x₁,₂ = ${fin}`===first?'':` = ${fin}`));
+  return{roots:[x1,x2],D,lines:L};
+}
+
+/* ---------- генерація рівнянь ---------- */
+const fac=(p,q)=>{const g=gcd(p,q)||1;return[p/g,q/g]};
+const triInt=(a,r1,r2)=>[a,-a*(r1+r2),a*r1*r2];
+const triF=(k,[p1,q1],[p2,q2])=>[k*p1*p2,-k*(p1*q2+p2*q1),k*q1*q2]; // k(p1x − q1)(p2x − q2)
+const full=T=>T[1]&&T[2];
+function genT(L){
+  for(;;){let T;const r=Math.random();
+    if(L==1){if(r<.15){const q=nz(1,7);T=triInt(1,q,q)}else T=triInt(1,nz(1,9),nz(1,9))}
+    else if(L==2){
+      if(r<.15){const a=pick([1,2,3]),b=nz(1,8),c=Math.floor(b*b/(4*a))+R(1,5);T=[a,b,c]}
+      else if(r<.45)T=triInt(pick([2,3,-1,-2]),nz(1,6),nz(1,6));
+      else T=triF(pick([1,1,-1]),fac(pick([2,3]),nz(1,5)),[1,nz(1,6)]);}
+    else if(L==3){
+      if(r<.1){const a=pick([2,3,-1]),b=nz(1,8),c=(Math.floor(b*b/(4*a))+R(1,5))*(a<0?-1:1);T=[a,b,a<0?-Math.abs(c):c]}
+      else if(r<.55){const m=nz(1,6),c=nz(1,15);T=[1,2*m,c]} // парне b: −m ± √(m² − c)
+      else if(r<.8)T=[1,nz(1,9),nz(1,12)];
+      else T=triF(1,fac(R(2,5),nz(1,7)),fac(R(1,3),nz(1,7)));}
+    else{
+      if(r<.1){const a=R(2,6),b=nz(1,9);T=[a,b,Math.floor(b*b/(4*a))+R(1,6)]}
+      else if(r<.6)T=[pick([2,3,4,5,-2,-3]),nz(1,12),nz(1,12)];
+      else T=triF(pick([1,1,-1,2]),fac(R(2,6),nz(1,7)),fac(R(2,5),nz(1,7)));}
+    if(!full(T))continue;
+    const D=T[1]**2-4*T[0]*T[2];
+    if(L<=2&&D>0&&sqf(D)[1]!==1)continue;
+    if(L==3&&D>0&&sqf(D)[1]===1&&r<.8)continue;
+    if(T.some(x=>Math.abs(x)>99))continue;
+    if(gcd(gcd(T[0],T[1]),T[2])>1&&L>=3)continue;
+    return T;
+  }
+}
+const qSolve=T=>`${pfmt(T)} = 0`;
+function taskSolve(L){
+  const T=genT(L),s=solveT(T);
+  return{task:'Розв’яжи рівняння',q:qSolve(T),T,roots:s.roots,lines:s.lines,intro:'Обчислимо дискримінант і скористаємося формулою коренів',
+    hint:'D = b² − 4ac, потім x = (−b ± √D) / 2a'};
+}
+
+/* ---------- теорема Вієта ---------- */
+function taskViet(L){
+  const t=L==1?pick(['sp','guess']):L==2?pick(['sp','sp','one']):L==3?pick(['one','one','sp','oneA']):pick(['expr','expr','oneA']);
+  if(t==='guess'){for(;;){const r1=nz(1,9),r2=nz(1,9);if(r1+r2===0)continue;const T=triInt(1,r1,r2);
+    return{task:'Знайди корені за теоремою, оберненою до теореми Вієта',q:qSolve(T),T,roots:[vR(r1),vR(r2)].filter((v,i,a)=>a.findIndex(w=>vEq(w,v))===i),
+      lines:[`x₁ + x₂ = ${N(-T[1])}, &nbsp;x₁·x₂ = ${N(T[2])}`,`Підбираємо: x₁ = ${N(r1)}, x₂ = ${N(r2)} (${N(r1)} + ${pb(r2)} = ${N(r1+r2)}, ${N(r1)}·${pb(r2)} = ${N(r1*r2)})`],
+      intro:'Для зведеного рівняння x² + px + q = 0: x₁ + x₂ = −p, x₁·x₂ = q',hint:`Шукай два числа: сума ${N(-T[1])}, добуток ${N(T[2])}`}}}
+  if(t==='sp'){for(;;){const T=L==1?[1,nz(1,12),nz(1,20)]:[pick([2,3,4,5,-2,-3]),nz(1,15),nz(1,15)];const D=T[1]**2-4*T[0]*T[2];if(D<=0)continue;
+    const a=T[0],s=Q(-T[1],a),p=Q(T[2],a);
+    return{task:'Не розв’язуючи рівняння, знайди суму і добуток його коренів',q:qSolve(T),T,ordered:1,ph:'x₁ + x₂; x₁·x₂',roots:[V(s),V(p)],
+      lines:[`D = ${pb(T[1])}² − 4·${pb(a)}·${pb(T[2])} = ${D} &gt; 0 — корені існують`,a===1?`x₁ + x₂ = −b = ${qT(s)}, &nbsp;x₁·x₂ = c = ${qT(p)}`:`x₁ + x₂ = −⟦b¦a⟧ = −⟦${N(T[1])}¦${a}⟧ = ${qT(s)}, &nbsp;x₁·x₂ = ⟦c¦a⟧ = ⟦${N(T[2])}¦${a}⟧ = ${qT(p)}`],
+      intro:'Теорема Вієта: x₁ + x₂ = −b/a, x₁·x₂ = c/a',hint:'x₁ + x₂ = −b/a, x₁·x₂ = c/a. Відповідь: спершу сума, потім добуток'}}}
+  if(t==='one'){for(;;){const r1=nz(1,9),r2=nz(1,9);if(r1+r2===0)continue;const T=triInt(1,r1,r2);
+    if(Math.random()<.5){ // невідоме p
+      return{task:`Один із коренів рівняння x₁ = ${N(r1)}. Знайди x₂ і p`,q:`x² + px ${T[2]<0?'−':'+'} ${Math.abs(T[2])} = 0`,ordered:1,ph:'x₂; p',roots:[vR(r2),vR(T[1])],
+        lines:[`x₁·x₂ = ${N(T[2])}, тому x₂ = ${N(T[2])} : ${pb(r1)} = ${N(r2)}`,`x₁ + x₂ = −p, тому p = −(${N(r1)} + ${pb(r2)}) = ${N(T[1])}`],
+        intro:'Теорема Вієта для x² + px + q = 0: x₁ + x₂ = −p, x₁·x₂ = q',hint:'Добуток коренів відомий — знайди x₂, потім p = −(x₁ + x₂)'}}
+    return{task:`Один із коренів рівняння x₁ = ${N(r1)}. Знайди x₂ і q`,q:`x² ${T[1]<0?'−':'+'} ${Math.abs(T[1])===1?'':Math.abs(T[1])}x + q = 0`,ordered:1,ph:'x₂; q',roots:[vR(r2),vR(T[2])],
+      lines:[`x₁ + x₂ = ${N(-T[1])}, тому x₂ = ${N(-T[1])} − ${pb(r1)} = ${N(r2)}`,`q = x₁·x₂ = ${N(r1)}·${pb(r2)} = ${N(T[2])}`],
+      intro:'Теорема Вієта для x² + px + q = 0: x₁ + x₂ = −p, x₁·x₂ = q',hint:'Сума коренів відома — знайди x₂, потім q = x₁·x₂'}}}
+  if(t==='oneA'){for(;;){const [p1,q1]=fac(R(2,5),nz(1,7)),r1=nz(1,5),a=p1;if(p1<2)continue;const T=triF(1,[p1,q1],[1,r1]);if(!full(T))continue;
+    const x2=V(Q(q1,p1));
+    return{task:`Один із коренів рівняння x₁ = ${N(r1)}. Знайди x₂ і c`,q:`${pfmt([T[0],T[1],0])} + c = 0`,ordered:1,ph:'x₂; c',roots:[x2,vR(T[2])],
+      lines:[`x₁ + x₂ = −⟦b¦a⟧ = ${qT(Q(-T[1],a))}, тому x₂ = ${qT(Q(-T[1],a))} − ${pb(r1)} = ${vT(x2)}`,`x₁·x₂ = ⟦c¦a⟧, тому c = a·x₁·x₂ = ${a}·${pb(r1)}·${vT(x2).startsWith('−')?'('+vT(x2)+')':vT(x2)} = ${N(T[2])}`],
+      intro:'Теорема Вієта: x₁ + x₂ = −b/a, x₁·x₂ = c/a',hint:'x₂ = −b/a − x₁, потім c = a·x₁·x₂'}}}
+  // вирази від коренів
+  for(;;){const T=Math.random()<.6?[1,nz(1,9),nz(1,12)]:[pick([2,3,4]),nz(1,9),nz(1,9)];const D=T[1]**2-4*T[0]*T[2];if(D<=0)continue;
+    const a=T[0],s=Q(-T[1],a),p=Q(T[2],a);
+    const ks=pick(['sq','inv','pr','dif','rat']);
+    const sq=qa(qm(s,s),qm(p,[-2,1]));
+    const val=ks==='sq'?sq:ks==='inv'?qm(s,qinv(p)):ks==='pr'?qm(p,s):ks==='dif'?qa(qm(s,s),qm(p,[-4,1])):qm(sq,qinv(p));
+    const what={sq:'x₁² + x₂²',inv:'1/x₁ + 1/x₂',pr:'x₁²x₂ + x₁x₂²',dif:'(x₁ − x₂)²',rat:'x₁/x₂ + x₂/x₁'}[ks];
+    const how={sq:`x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = ${pq(s)}² − 2·${pq(p)} = ${qT(val)}`,inv:`1/x₁ + 1/x₂ = ⟦x₁ + x₂¦x₁x₂⟧ = ${qT(val)}`,pr:`x₁²x₂ + x₁x₂² = x₁x₂(x₁ + x₂) = ${pq(p)}·${pq(s)} = ${qT(val)}`,
+      dif:`(x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂ = ${pq(s)}² − 4·${pq(p)} = ${qT(val)}`,rat:`x₁/x₂ + x₂/x₁ = ⟦x₁² + x₂²¦x₁x₂⟧ = ⟦(x₁ + x₂)² − 2x₁x₂¦x₁x₂⟧ = ${qT(val)}`}[ks];
+    return{task:`Не розв’язуючи рівняння, знайди ${what}`,q:qSolve(T),T,ordered:1,ph:'число',roots:[V(val)],
+      lines:[`D = ${D} &gt; 0, за теоремою Вієта x₁ + x₂ = ${qT(s)}, x₁·x₂ = ${qT(p)}`,how],intro:'Вирази шуканий вираз через x₁ + x₂ і x₁·x₂',
+      hint:{sq:'x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂',inv:'1/x₁ + 1/x₂ = (x₁ + x₂) / x₁x₂',pr:'Винеси x₁x₂ за дужки',dif:'(x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂',rat:'Зведи до спільного знаменника x₁x₂'}[ks]}}
+}
+const pq=q=>q[0]<0||q[1]>1?`(${qT(q)})`:qT(q);
+
+/* ---------- «спершу спростити» ---------- */
+function rootsT(a,L){ // b, c для заданого a
+  for(;;){let b,c;
+    if(L<=2){const r1=nz(1,7),r2=nz(1,7);b=-a*(r1+r2);c=a*r1*r2}
+    else if(Math.random()<.5){const [p,q]=fac(pick([2,3]),nz(1,5)),r=nz(1,5);if(a%p)continue;const k=a/p;b=-k*(p*r+q);c=k*q*r}
+    else{b=nz(1,10);c=nz(1,10);if(b*b-4*a*c<=0)continue}
+    if(b&&c)return[a,b,c];
+  }
+}
+function taskRed(L){
+  if(L==4&&Math.random()<.5)return taskFrac();
+  for(;;){
+    const lf=(ps,qm)=>[pick(ps),nz(1,qm)];
+    let parts;
+    if(L==1)parts=Math.random()<.5?[[1,[[1,0],[1,nz(1,9)]]]]:[[1,[[1,nz(1,6)],[1,nz(1,6)]]]];
+    else if(L==2){const f=[1,nz(1,7)];parts=Math.random()<.5?[[1,[f,f]]]:[[1,[lf([1,2],6),[1,nz(1,6)]]]]}
+    else if(L==3)parts=pick([()=>[[1,[lf([2,3],5),lf([1,2],6)]]],()=>{const f=lf([2,3],5);return[[1,[f,f]]]},()=>[[1,[lf([1],6),lf([1],6)]],[1,[[1,0],lf([1,2],5)]]]])();
+    else parts=pick([()=>{const f=lf([1,2],6);return[[1,[f,f]],[-1,[lf([1],6),lf([1],6)]]]},()=>[[1,[lf([2,3],6),lf([1,2],6)]],[-1,[[1,0],lf([1,2],6)]]]])();
+    if(parts.some(([,pq])=>pq.some(f=>f[1]&&gcd(f[0],f[1])>1)))continue;
+    const Fc=parts.reduce((A,[s,pq])=>add3(A,prodC(pq),s),[0,0,0]);const a=Fc[0];if(!a||Math.abs(a)>9)continue;
+    const T=rootsT(a,L),G=sub3(Fc,T);
+    if(G.some(x=>Math.abs(x)>60)||(!G[1]&&!G[2]&&Math.random()<.7))continue;
+    const fS=parts.map(([s,pq],i)=>(i?(s<0?' − ':' + '):(s<0?'−':''))+prodS(pq)).join('');
+    const q=`${fS} = ${pfmt(G)}`,s=solveT(T);
+    return{task:'Розв’яжи рівняння',q,T,roots:s.roots,lines:[q,`${pfmt(Fc)} = ${pfmt(G)}`,`${pfmt(T)} = 0`,...s.lines],
+      intro:'Розкриємо дужки, перенесемо всі члени в ліву частину і зведемо подібні',hint:'Розкрий дужки, перенеси все вліво і зведи подібні — вийде ax² + bx + c = 0'};
+  }
+}
+// рівняння з дробовими коефіцієнтами: A/d1 ± B/d2 = C
+function taskFrac(){
+  for(;;){
+    const [d1,d2]=pick([[2,3],[3,2],[2,4],[4,2],[3,6],[6,3],[2,6],[4,3],[3,4]]),m=lcm(d1,d2),sg=pick([1,-1]);
+    const A=[1,R(-5,5),R(-6,6)],B=[0,R(1,4),R(-6,6)],C=R(-3,3);
+    const T0=add3(add3(A.map(x=>x*m/d1),B.map(x=>x*m/d2),sg),[0,0,m*C],-1);
+    const g=gcd(gcd(T0[0],T0[1]),T0[2]);if(!g)continue;const T=T0.map(x=>x/g);
+    if(!full(T))continue;const D=T[1]**2-4*T[0]*T[2];if(D<0&&Math.random()<.8)continue;if(T.some(x=>Math.abs(x)>60))continue;
+    const q=`⟦${pfmt(A)}¦${d1}⟧ ${sg<0?'−':'+'} ⟦${pfmt(B)}¦${d2}⟧ = ${N(C)}`;
+    const s=solveT(T);
+    const pa=x=>x.includes(' ')?`(${x})`:x;
+    const step=`${m/d1===1?'':m/d1}${m/d1===1?pfmt(A):pa(pfmt(A))} ${sg<0?'−':'+'} ${m/d2===1?(sg<0?pa(pfmt(B)):pfmt(B)):(m/d2)+pa(pfmt(B))} = ${N(m*C)}`;
+    return{task:'Розв’яжи рівняння',q,T,roots:s.roots,lines:[`Помножимо обидві частини на ${m}:`,step,`${pfmt(T0)} = 0`+(g>1?`, &nbsp;поділимо на ${g}: ${pfmt(T)} = 0`:''),...s.lines],
+      intro:'Позбудемося дробів: помножимо обидві частини рівняння на спільний знаменник',hint:`Помнож обидві частини на ${m}`};
+  }
+}
+function gen(level){
+  const mode=st.mode==='mix'?pick(['solve','viet','red']):st.mode;
+  const g=mode==='solve'?taskSolve(level):mode==='viet'?taskViet(level):taskRed(level);
+  return{mode,ph:'x₁; x₂',...g};
+}
+
+/* ---------- стан і інтерфейс ---------- */
+let tmr,cur,input='',ok=0,bad=0,streak=0,locked=false,helped=false;
+const NONE='∅';
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const EX={1:'x² − 5x + 6 = 0, x² + 6x + 9 = 0, x(x + 3) = 10',2:'2x² − 5x + 2 = 0, 3x² + x + 4 = 0, (x + 2)² = 3x + 10',3:'x² − 4x + 1 = 0 → 2 ± √3, x² + px + 12 = 0, x₁ = −3',4:'3x² − 6x + 1 = 0, x₁² + x₂², ⟦x² − 1¦2⟧ − ⟦x + 1¦3⟧ = 1'};
+const KEYS=[['7'],['8'],['9'],['√'],['±'],['⌫'],['4'],['5'],['6'],['+'],['−'],['/'],['1'],['2'],['3'],['0'],['('],[')'],[';'],[NONE,'w2'],['ОК','w3']];
+$('pad').innerHTML=KEYS.map(([k,w])=>`<button type="button" data-k="${k}" class="k ${w||''} ${k==='ОК'?'enter':/^\d$/.test(k)?'':'op'}" aria-label="${k==='⌫'?'Стерти':k==='√'?'корінь':k==='±'?'плюс-мінус':k===NONE?'Коренів немає':k}">${k===NONE?'Коренів немає':k}</button>`).join('');
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.k||b.disabled)return;press(b.dataset.k);if(e.detail)b.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Enter'&&e.target.closest('a,#theme,.chip,.tools button,#reset'))return;
+  if(/^[0-9\/;()√±+]$/.test(k))press(k);
+  else if(k==='v'||k==='V'||k==='м'||k==='М')press('√');
+  else if(k==='-'||k==='−')press('−');
+  else if(k==='*')press('·');
+  else if(k==='Backspace')press('⌫');
+  else if(k==='Enter')press('ОК');
+  else return;
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')next();return}
+  if(k==='⌫')input=input===NONE?'':input.slice(0,-1);
+  else if(k==='ОК')return check();
+  else if(k===NONE){if(cur.ordered)return;input=NONE}
+  else{if(input===NONE)input='';
+    if(k==='−'&&input.endsWith('+'))input=input.slice(0,-1)+'±'; // «+−» → «±»
+    else if(input.length<40)input+=k}
+  draw();
+}
+const prettify=s=>s.replace(/;/g,'; ').replace(/([^(;\s])([+−±])/g,'$1 $2 ').replace(/\s+/g,' ').replace(/^ /,'');
+const stackIn=s=>s.replace(/\(([^()]*)\)\/(\d+)/g,'⟦$1¦$2⟧');
+function draw(){
+  const a=$('ans');a.className='ans';
+  if(input===NONE){a.innerHTML='коренів немає';return}
+  const pre=cur.ordered?'':'x = ';
+  a.innerHTML=input?rich(pre+stackIn(prettify(input))):'<span class="ph">'+rich(cur.ph)+'</span>';
+}
+function next(){
+  clearTimeout(tmr);cur=gen(st.level);input='';locked=false;helped=false;
+  $('task').innerHTML=rich(cur.task);
+  $('q').innerHTML=rich(cur.q);
+  say(cur.ordered?(cur.ph==='число'?'Запиши відповідь числом':`Запиши відповідь у порядку: ${cur.ph}`):'Корені розділяй «;» або пиши зі знаком ±');
+  $('sol').className='';$('lvName').textContent=LV[st.level]+' рівень';
+  $('pad').querySelector(`[data-k="${NONE}"]`).disabled=!!cur.ordered;
+  draw();
+}
+const showSol=()=>{$('sol').innerHTML=`<div>${fx(cur.intro)}</div>`+cur.lines.map(l=>ln(fx(l))).join('');$('sol').className='on'};
+const inSet=(S,v)=>S.some(s=>vEq(s,v));
+function check(){
+  if(!input)return;
+  const a=$('ans'),E=cur.roots;let right,msg;
+  if(input===NONE){right=!E.length;if(!right)msg=`D = ${N(cur.T[1]**2-4*cur.T[0]*cur.T[2])} ≥ 0, тож корені є`}
+  else{
+    let U=[];
+    try{for(const part of input.split(';'))if(part.trim())U.push(...parseV(part))}catch(e){say('Не можу прочитати запис. Приклади: 3; −1/2 або 2 ± √3, або (3 ± √6)/3');return}
+    if(!U.length)return;
+    if(cur.ordered){
+      right=U.length===E.length&&E.every((e,i)=>vEq(e,U[i]));
+      if(!right&&U.length===2&&E.length===2&&vEq(U[0],E[1])&&vEq(U[1],E[0])){say(`Значення правильні, але порядок такий: ${cur.ph}`);return}
+      if(!right&&U.length!==E.length){say(E.length===1?'Тут відповідь — одне число':`Потрібно ${E.length} числа: ${cur.ph}`);return}
+      if(!right&&E.length===2&&vEq(U[1],E[1])&&!vEq(U[0],E[0]))msg='Друге число правильне, перевір перше';
+      else if(!right&&E.length===2&&vEq(U[0],E[0]))msg='Перше число правильне, перевір друге';
+      else if(!right&&cur.ph==='x₁ + x₂; x₁·x₂'&&vEq(U[0],vMul(E[0],vR(-1))))msg='Сума коренів дорівнює −b/a — зі знаком мінус';
+    }else{
+      U=U.filter((u,i)=>U.findIndex(w=>vEq(w,u))===i);
+      if(!E.length){right=false;msg='D &lt; 0 — рівняння не має коренів'}
+      else if(U.every(u=>inSet(E,u))&&U.length<E.length){say('Один корінь правильний. Рівняння має два корені — запиши обидва');return}
+      else{
+        right=U.length===E.length&&E.every(e=>inSet(U,e));
+        if(!right){
+          const [A,B]=cur.T;
+          if(U.length===E.length&&E.every(e=>inSet(U,vMul(e,vR(-1)))))msg='Перевір знаки: x = (−b ± √D) / 2a — перед b стоїть мінус';
+          else if(U.length===E.length&&E.every(e=>inSet(U,vMul(e,vR(2)))))msg='У знаменнику формули — 2a, а не a';
+        }
+      }
+    }
+  }
+  const L=st.lv[st.level];
+  locked=true;
+  if(right){
+    a.className='ans ok';
+    if(!helped){ok++;streak++;L.ok++;if(streak>st.best)st.best=streak}
+    say(helped?'Правильно! Наступне — вже без підказки':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(streak>=5&&streak%5===0?` Серія ${streak}!`:''));
+    log(true);tmr=setTimeout(next,1100);
+  }else{
+    a.className='ans bad';void a.offsetWidth;a.classList.add('shake');
+    if(!helped){bad++;streak=0;L.bad++}
+    $('msg').innerHTML=fx((msg||'Не зовсім')+'. Подивись розв’язок і натисни Enter / ОК');
+    showSol();log(false);
+  }
+  save();stats();
+}
+function log(y){st.hist.unshift({y,t:cur.q});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+  $('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${rich(h.t)}</span></li>`).join('');
+}
+function setGroup(id,attr,val){for(const b of $(id).querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+const lvInfo=()=>{$('lvEx').innerHTML='Приклади рівня: '+rich(EX[st.level])};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.level=+b.dataset.l;save();setGroup('levels','l',st.level);lvInfo();streak=0;stats();next();if(e.detail)b.blur()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.mode=b.dataset.m;save();setGroup('modes','m',st.mode);next();if(e.detail)b.blur()});
+$('hint').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;say(cur.hint)};
+$('show').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;if(streak){streak=0;stats()}showSol();say('Розбери розв’язок і спробуй записати відповідь сам')};
+$('skip').onclick=e=>{if(e.detail)e.currentTarget.blur();next()};
+$('reset').onclick=e=>{
+  const b=e.target;if(e.detail)b.blur();
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+
+/* тема */
+const root=document.documentElement;
+function setTheme(t,saveIt){
+  root.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Світла тема':'Темна тема';
+  if(saveIt){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+
+setGroup('levels','l',st.level);setGroup('modes','m',st.mode);lvInfo();stats();next();
+}
+</script>
+</body>
+</html>

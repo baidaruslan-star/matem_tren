@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Функція. Графік функції. Лінійна функція. Тренажер, 7 клас</title>
+<meta name="claude:search" content="Тренажер з алгебри для 7 класу: функція, значення функції, графік функції, лінійна функція y = kx + b. Знаходження значення функції і аргументу, належність точки графіку, читання графіка, кутовий коефіцієнт k, точки перетину з осями, взаємне розміщення графіків, формула прямої за двома точками. Координатна площина, чотири рівні; після помилки показується розвʼязок. Linear function worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+sup{font-size:.62em; line-height:0}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px; margin-bottom:20px}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.btn.sm{padding:10px 18px; font-size:.95rem; box-shadow:none}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+#task{text-align:center; color:var(--muted); margin:10px 0 4px}
+#q{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ans::after{content:"|"; margin-left:2px; color:var(--muted); animation:blink 1s steps(1) infinite}
+.ans.ok::after,.ans.bad::after{content:""}
+.ph{color:var(--muted); font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+#msg{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+#sol{display:none; background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+#sol.on{display:block}
+#sol>div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.letters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.letters:empty{display:none}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.k.var{min-width:64px; font-style:italic}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.pad .k sup{font-size:.6em}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.f{font:600 1.35rem/1.5 var(--body); color:var(--ink)}
+.f b{color:var(--red)}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+#hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+#hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+#hist .y{color:var(--ok-b); font-weight:600}
+#hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake,.ans::after{animation:none} .k,.chip,.btn{transition:none}}
+[hidden]{display:none!important}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.15}
+.fr>b{font-weight:inherit; min-width:1ch; text-align:center; padding:0 .12em}
+.fr>i{display:block; align-self:stretch; height:2px; background:currentColor; margin:2px 0}
+#q .fr{font-size:.85em}
+#sol .fr,#msg .fr,#hist .fr{font-size:.95em}
+.lvex .fr,.note .fr{font-size:.85em}
+.fr>b{padding:0 .25em}
+.qbox{display:inline-block; min-width:1.4em; border:2px dashed var(--line); border-radius:8px; color:var(--muted); margin:0 .2em}
+.ans{display:flex; align-items:center; justify-content:center; gap:.3em; flex-wrap:wrap}
+.ans .eqs{color:var(--muted); margin-right:.2em}
+.fld{font:inherit; color:var(--ink); background:var(--card); border:2px dashed var(--line); border-radius:8px; min-width:2.4em; min-height:1.35em; padding:0 .25em; cursor:pointer; line-height:1.2}
+.fr .fld{min-width:2.4em}
+.fld.act{border-style:solid; border-color:var(--ink); box-shadow:0 0 0 3px var(--grid)}
+.ans.ok .fld,.ans.bad .fld{border-style:solid; background:transparent}
+.pad.cmp{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:360px}
+.pad.cmp .k{font-size:2rem; min-height:64px}
+.k.wide{grid-column:span 2}
+.f{font:500 1.05rem/1.5 var(--body); margin-bottom:4px}
+.f b{font-weight:600}
+.ans .ph{font-size:.7em}
+#q.words{font:500 clamp(1.05rem,3.4vw,1.35rem)/1.55 var(--body); text-align:center; max-width:640px; margin:0 auto}
+#q .gw{display:block; font:500 clamp(1rem,3.2vw,1.2rem)/1.45 var(--body); color:var(--text); margin-bottom:8px}
+#q i,#sol i,#msg i,.lvex i,.f i,.pad i,#hist i{font-family:Georgia,"Times New Roman",serif; font-style:italic}
+.plane{display:block; width:min(330px,88vw); height:auto; margin:4px auto 2px; background:var(--card); border:1.5px solid var(--line); border-radius:8px}
+.plane .g{stroke:var(--grid); stroke-width:1}
+.plane .ax{stroke:var(--text); stroke-width:1.6; fill:none}
+.plane .arw{fill:var(--text)}
+.plane .l1{stroke:var(--red); stroke-width:2.6}
+.plane .l2{stroke:var(--ink); stroke-width:2.6}
+.plane text{fill:var(--muted); font:13px var(--body)}
+.plane .lab{fill:var(--text); font:italic 15px Georgia,serif}
+.plane .pt{fill:var(--ink)}
+.plane .lt1{fill:var(--red); font:italic 600 14px Georgia,serif}
+.plane .lt2{fill:var(--ink); font:italic 600 14px Georgia,serif}
+.pad.ch{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:520px}
+.pad.ch .k{font-size:1.15rem; min-height:58px; padding:6px 10px; line-height:1.3}
+.pad.ch.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k.all{grid-column:1/-1}
+.k.half{grid-column:span 2}
+.k.rest{grid-column:span 3}
+.ans .eqs i{color:var(--ink)}
+#sol .ln{margin:3px 0}
+#sol .nt{color:var(--muted); font-size:.95rem}
+.ans .pre{color:var(--muted); margin-right:.25em}
+.frx{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.2}
+.frx>span{padding:0 .25em}
+.frx>i.bar{display:block; align-self:stretch; height:2px; background:currentColor; margin:2px 0}
+#q .frx{font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Функція. Лінійна функція</h1>
+  <p class="sub">Тренажер, 7 клас, алгебра. Значення функції, графік функції, лінійна функція <i>y</i> = <i>kx</i> + <i>b</i>. Числа вводь з клавіатури або кнопками: «−» — мінус, «/» — дріб (1/2), «,» — десятковий дріб. Enter — перевірити.</p>
+
+  <section class="panel" aria-label="Налаштування">
+    <div class="row" id="levels" role="group" aria-label="Рівень">
+      <span class="lab">Рівень</span>
+      <button class="chip" type="button" data-l="1">Початковий</button>
+      <button class="chip" type="button" data-l="2">Середній</button>
+      <button class="chip" type="button" data-l="3">Достатній</button>
+      <button class="chip" type="button" data-l="4">Високий</button>
+    </div>
+    <div class="row" id="modes" role="group" aria-label="Тип завдань">
+      <span class="lab">Тип</span>
+      <button class="chip" type="button" data-m="val">Значення функції</button>
+      <button class="chip" type="button" data-m="graph">Читаємо графік</button>
+      <button class="chip" type="button" data-m="lin">Лінійна функція</button>
+      <button class="chip" type="button" data-m="all">Змішано</button>
+    </div>
+    <p class="lvex" id="lvEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Завдання">
+    <div class="pills">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName">Початковий рівень</span>
+    </div>
+    <div id="task">Обчисли</div>
+    <div id="q"></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+    <div id="msg"></div>
+    <div id="sol"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button class="btn ghost sm" id="hint" type="button">Підказка</button>
+      <button class="btn ghost sm" id="show" type="button">Показати розв’язок</button>
+      <button class="btn ghost sm" id="skip" type="button">Наступне</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Правила">
+    <h2 class="part">Правила</h2>
+    <div class="f"><b>Функція</b> — правило, за яким кожному значенню аргументу <i>x</i> відповідає <b>одне</b> значення <i>y</i>. Щоб знайти значення функції, підстав <i>x</i> у формулу. Точка <i>A</i>(<i>x</i>; <i>y</i>) належить графіку, якщо її координати перетворюють формулу на правильну рівність.</div>
+    <div class="f"><b>Лінійна функція</b>: <i>y</i> = <i>kx</i> + <i>b</i>, її графік — пряма. Якщо <i>k</i> &gt; 0, функція зростає; якщо <i>k</i> &lt; 0 — спадає; якщо <i>k</i> = 0, пряма паралельна осі <i>x</i>. Число <i>b</i> — ордината точки перетину з віссю <i>y</i>: (0; <i>b</i>).</div>
+    <div class="f">Перетин з віссю <i>x</i>: <i>y</i> = 0, розв’язуємо <i>kx</i> + <i>b</i> = 0. Кутовий коефіцієнт за двома точками: <i>k</i> = (<i>y</i>₂ − <i>y</i>₁) : (<i>x</i>₂ − <i>x</i>₁). Графіки <i>y</i> = <i>k</i>₁<i>x</i> + <i>b</i>₁ і <i>y</i> = <i>k</i>₂<i>x</i> + <i>b</i>₂ паралельні, якщо <i>k</i>₁ = <i>k</i>₂ і <i>b</i>₁ ≠ <i>b</i>₂; якщо <i>k</i>₁ ≠ <i>k</i>₂ — перетинаються.</div>
+    <p class="note">Координати точки записують так: спершу абсциса <i>x</i>, потім ордината <i>y</i>. Щоб знайти точку перетину двох прямих, прирівняй праві частини формул.</p>
+  </section>
+
+  <section class="panel" aria-label="Мої успіхи" style="margin-bottom:60px">
+    <h2 class="part">Мої успіхи</h2>
+    <div class="stats">
+      <div><b id="sOk">0</b><small>правильно</small></div>
+      <div><b id="sBad">0</b><small>помилок</small></div>
+      <div><b id="sAcc">–</b><small>точність</small></div>
+      <div><b id="sBest">0</b><small>рекорд серії</small></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <ul id="hist"></ul>
+    <button class="link" id="reset" type="button">Скинути весь прогрес</button>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='funktsiia-v1';
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'val',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const RN=(a,b)=>{for(;;){const v=R(a,b);if(v)return v}};   // ненульове
+
+/* ---------- раціональні числа ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}};
+const qa=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d), qs=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d), qm=(a,b)=>Q(a.n*b.n,a.d*b.d), qd=(a,b)=>Q(a.n*b.d,a.d*b.n);
+const qe=(a,b)=>a.n===b.n&&a.d===b.d, neg=a=>Q(-a.n,a.d), I=n=>Q(n,1), isI=a=>a.d===1, sg=a=>Math.sign(a.n);
+const M='−';
+const fq=a=>(a.n<0?M:'')+Math.abs(a.n)+(a.d>1?'/'+a.d:'');
+// десятковий запис, якщо можливо
+const fdec=a=>{let d=a.d,k=0;while(d%2===0){d/=2;k++}while(d%5===0){d/=5;k++}if(d!==1||a.d===1)return fq(a);const p=Math.max(...[2,5].map(f=>{let c=0,x=a.d;while(x%f===0){x/=f;c++}return c})),v=Math.abs(a.n)*(10**p/a.d),s=String(v).padStart(p+1,'0');return (a.n<0?M:'')+s.slice(0,-p)+','+s.slice(-p)};
+const par=a=>a.n<0||a.d>1?`(${fq(a)})`:fq(a);
+const pard=a=>a.n<0?`(${fdec(a)})`:fdec(a);
+const parse=t=>{t=t.replace(/[−–]/g,'-').replace('.',',');let m;
+  if(m=t.match(/^(-?)(\d+)$/))return Q((m[1]?-1:1)*+m[2]);
+  if(m=t.match(/^(-?)(\d+),(\d+)$/))return Q((m[1]?-1:1)*+(m[2]+m[3]),10**m[3].length);
+  if(m=t.match(/^(-?)(\d+)\/(\d+)$/))return +m[3]?Q((m[1]?-1:1)*+m[2],+m[3]):null;
+  return null};
+// формула y = kx + b
+const kx=k=>k.n===0?'':qe(k,I(1))?'x':qe(k,I(-1))?M+'x':fq(k)+'x';
+const lin=(k,b,y='y')=>{const a=kx(k);if(!a)return `${y} = ${fq(b)}`;return `${y} = ${a}`+(b.n>0?` + ${fq(b)}`:b.n<0?` ${M} ${fq(neg(b))}`:'')};
+const at=(k,b,x)=>qa(qm(k,x),b);
+const pt=(n,x,y)=>`${n}(${fq(x)}; ${fq(y)})`;
+
+/* ---------- запис ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=(n,d)=>`<span class="fr"><b>${n}</b><i></i><b>${d}</b></span>`;
+const fx=t=>t.replace(/(\d+)\/(\d+)/g,(_,n,d)=>F(n,d)).replace(/(^|[^A-Za-z_&#;<\/"=-])kx(?![A-Za-z_"=])/g,'$1<i>kx</i>').replace(/(^|[^A-Za-z_&#;<\/"=-])([xykbAB])(?![A-Za-z_"=])/g,(m,p,v)=>`${p}<i>${v}</i>`);
+const rich=t=>fx(esc(t));
+const say=t=>{$('msg').innerHTML=rich(t)};
+const FRX=(a,b)=>`<span class="frx"><span>${a}</span><i class="bar"></i><span>${b}</span></span>`;
+
+/* ---------- координатна площина ---------- */
+const RG=7,U=21,C=RG*U+12,W=2*C;
+const px=x=>C+x*U,py=y=>C-y*U;
+function plane(lines,pts=[]){
+  let s=`<svg class="plane" viewBox="0 0 ${W} ${W}" role="img" aria-label="Координатна площина з графіком">`;
+  s+=`<defs><clipPath id="cp"><rect x="${px(-RG)}" y="${py(RG)}" width="${2*RG*U}" height="${2*RG*U}"/></clipPath></defs>`;
+  for(let i=-RG;i<=RG;i++){s+=`<line class="g" x1="${px(i)}" y1="${py(-RG)}" x2="${px(i)}" y2="${py(RG)}"/><line class="g" x1="${px(-RG)}" y1="${py(i)}" x2="${px(RG)}" y2="${py(i)}"/>`}
+  s+=`<line class="ax" x1="${px(-RG)-6}" y1="${py(0)}" x2="${px(RG)+8}" y2="${py(0)}"/><line class="ax" x1="${px(0)}" y1="${py(-RG)+6}" x2="${px(0)}" y2="${py(RG)-8}"/>`;
+  s+=`<path class="arw" d="M${px(RG)+12} ${py(0)} l-9 -4 v8 z"/><path class="arw" d="M${px(0)} ${py(RG)-12} l-4 9 h8 z"/>`;
+  s+=`<text class="lab" x="${px(RG)+2}" y="${py(0)+17}">x</text><text class="lab" x="${px(0)+8}" y="${py(RG)-2}">y</text><text x="${px(0)-12}" y="${py(0)+15}">O</text>`;
+  s+=`<line class="ax" x1="${px(1)}" y1="${py(0)-3}" x2="${px(1)}" y2="${py(0)+3}"/><text x="${px(1)-3}" y="${py(0)+15}">1</text><line class="ax" x1="${px(0)-3}" y1="${py(1)}" x2="${px(0)+3}" y2="${py(1)}"/><text x="${px(0)-12}" y="${py(1)+4}">1</text>`;
+  lines.forEach(([k,b,cls,label],j)=>{const f=x=>k.n*x/k.d+b.n/b.d;s+=`<line class="${cls}" clip-path="url(#cp)" x1="${px(-RG-1)}" y1="${py(f(-RG-1))}" x2="${px(RG+1)}" y2="${py(f(RG+1))}"/>`;
+    if(label){// підпис біля краю
+      let x=j?-5.6:5.2,y=f(x);if(Math.abs(y)>6){y=Math.sign(y)*(j?5.6:6.2);x=(y-b.n/b.d)*k.d/k.n}
+      s+=`<text class="lt${j+1}" x="${px(x)+(j?-14:6)}" y="${py(y)+(k.n>0?14:-6)}">${label}</text>`}});
+  pts.forEach(([x,y,l])=>{s+=`<circle class="pt" cx="${px(x)}" cy="${py(y)}" r="4"/>`+(l?`<text class="lt2" x="${px(x)+6}" y="${py(y)-6}">${l}</text>`:'')});
+  return s+'</svg>';
+}
+// пряма з гарними цілими точками в межах площини
+const KS1=[1,2,-1,-2,3,-3].map(I),KSF=[Q(1,2),Q(-1,2),Q(1,3),Q(-1,3),Q(2,3),Q(-2,3),Q(3,2),Q(-3,2)];
+function niceLine(ks,bmin=-4,bmax=4){for(;;){const k=pick(ks),b=I(R(bmin,bmax));const xs=[];for(let x=-6;x<=6;x++){const y=at(k,b,I(x));if(isI(y)&&Math.abs(y.n)<=6)xs.push(x)}if(xs.length>=3)return{k,b,xs}}}
+
+/* ---------- конструктор завдань ---------- */
+// fields: [] — одне поле; type: 'pt' (x; y), 'kb' (k і b), 'one'
+function T(o){return Object.assign({type:'one',pre:'',alt:[]},o)}
+const steps=a=>a.map(s=>`<div class="ln">${s}</div>`).join('');
+
+/* ---------- 1. значення функції ---------- */
+function valY(k,b,x,dec){
+  const y=at(k,b,x),X=dec?pard(x):par(x),kk=qe(k,I(1))?'':qe(k,I(-1))?M:fq(k)+' · ';
+  const expr=`${kk}${X}`+(b.n>0?` + ${fq(b)}`:b.n<0?` ${M} ${fq(neg(b))}`:'');
+  return T({task:'Функцію задано формулою '+lin(k,b),q:`Знайди значення y, якщо x = ${dec?fdec(x):fq(x)}`,ans:[y],pre:'y =',dec,
+    sol:`<div>Підставимо x = ${dec?fdec(x):fq(x)} у формулу</div>${steps([`y = ${expr} = ${dec?fdec(y):fq(y)}`])}`,hint:'Підстав значення x у формулу замість x',
+    alt:[[qm(k,x).n!==0?[qs(qm(k,x),b)]:null,'Перевір знак при числі b'],[[at(neg(k),b,x)],'Перевір знак добутку: мінус на мінус дає плюс']].filter(a=>a[0])});
+}
+function valX(k,b,y){
+  const x=qd(qs(y,b),k),rhs=qs(y,b);
+  return T({task:'Функцію задано формулою '+lin(k,b),q:`При якому значенні x значення функції дорівнює ${fq(y)}?`,ans:[x],pre:'x =',
+    sol:`<div>Підставимо y = ${fq(y)} і розв’яжемо рівняння</div>${steps([`${lin(k,b,fq(y)).replace(/^(.*) = (.*)$/,'$2 = $1')}`,...(b.n?[`${kx(k)} = ${fq(y)} ${b.n<0?'+':M} ${fq(b.n<0?neg(b):b)}`]:[]),`${kx(k)} = ${fq(rhs)}`,`x = ${fq(rhs)} : ${par(k)} = ${fq(x)}`])}`,
+    hint:'Підстав y у формулу і розв’яжи рівняння',alt:[[[qd(qa(y,b),k)],'Переносячи доданок у іншу частину рівняння, зміни його знак'],[[qm(rhs,k)],`Щоб знайти x, ділимо на ${fq(k)}, а не множимо`]]});
+}
+function nonlin(){
+  const t=R(0,2);
+  if(t==0){const c=R(-9,9),x=I(RN(-6,6)),y=qa(qm(x,x),I(c));const f=`y = x²`+(c>0?` + ${c}`:c<0?` ${M} ${-c}`:'');
+    return T({task:'Функцію задано формулою '+f,q:`Знайди значення y, якщо x = ${fq(x)}`,ans:[y],pre:'y =',
+      sol:`<div>Підставимо x = ${fq(x)}. Квадрат від’ємного числа — додатне число</div>${steps([`y = ${par(x)}²${c>0?` + ${c}`:c<0?` ${M} ${-c}`:''} = ${fq(qm(x,x))}${c>0?` + ${c}`:c<0?` ${M} ${-c}`:''} = ${fq(y)}`])}`,hint:'Підстав x і піднеси до квадрата',
+      alt:[[[qa(neg(qm(x,x)),I(c))],`Квадрат від’ємного числа додатний: ${par(x)}² = ${fq(qm(x,x))}`],[[qa(qm(x,I(2)),I(c))],'x² — це x · x, а не 2x']]})}
+  if(t==1){const x=I(RN(-6,6)),a=x.n*RN(-5,5),y=Q(a,x.n);
+    return T({task:'Функцію задано формулою',qh:`<span class="gw"><i>y</i> = ${FRX(fq(I(a)),'<i>x</i>')}</span>`,q:`y = ${fq(I(a))}/x`,q2:`Знайди значення y, якщо x = ${fq(x)}`,ans:[y],pre:'y =',
+      sol:`<div>Підставимо x = ${fq(x)}</div>${steps([`y = ${fq(I(a))} : ${par(x)} = ${fq(y)}`])}`,hint:'Поділи чисельник на значення x',alt:[[[neg(y)],'Перевір знак частки']]})}
+  const k=I(RN(-4,4)),c=R(-6,6),x=I(RN(-5,5)),y=qa(qm(k,qm(x,x)),I(c));const f=`y = ${kx(k).replace('x','x²')}`+(c>0?` + ${c}`:c<0?` ${M} ${-c}`:'');
+  return T({task:'Функцію задано формулою '+f,q:`Знайди значення y, якщо x = ${fq(x)}`,ans:[y],pre:'y =',
+    sol:`<div>Підставимо x = ${fq(x)}: спершу піднесемо до квадрата, потім помножимо</div>${steps([`y = ${qe(k,I(1))?'':qe(k,I(-1))?M:fq(k)+' · '}${par(x)}²${c>0?` + ${c}`:c<0?` ${M} ${-c}`:''} = ${fq(y)}`])}`,hint:'Спершу степінь, потім множення',
+    alt:[[[qa(qm(qm(k,x),qm(k,x)),I(c))],`Квадрат стосується лише x: ${fq(k)}x² = ${fq(k)} · x²`]]});
+}
+function belongs(){
+  const k=I(RN(-4,4)),b=I(R(-8,8)),x=I(RN(-6,6)),y0=at(k,b,x),yes=Math.random()<.5,y=yes?y0:qa(y0,I(pick([1,-1,2,-2,3])*(Math.random()<.5?1:1))),r=at(k,b,x);
+  const A=pt('A',x,y);
+  return T({type:'choice',task:'Функцію задано формулою '+lin(k,b),q:`Чи належить графіку функції точка ${A}?`,choices:['Так, належить','Ні, не належить'],ans:yes?0:1,
+    sol:`<div>Підставимо x = ${fq(x)} у формулу і порівняємо результат з ординатою точки y = ${fq(y)}</div>${steps([`y = ${qe(k,I(1))?'':qe(k,I(-1))?M:fq(k)+' · '}${par(x)}`+(b.n>0?` + ${fq(b)}`:b.n<0?` ${M} ${fq(neg(b))}`:'')+` = ${fq(r)}`,yes?`${fq(r)} = ${fq(y)} — точка належить графіку`:`${fq(r)} ≠ ${fq(y)} — точка не належить графіку`])}`,
+    hint:'Підстав абсцису точки у формулу і порівняй з ординатою'});
+}
+function findB(){
+  const k=I(RN(-4,4)),b=I(R(-9,9)),x=I(RN(-5,5)),y=at(k,b,x);
+  return T({task:'Графік функції y = '+kx(k)+' + b проходить через точку '+pt('A',x,y)+'.',q:'Знайди b',ans:[b],pre:'b =',
+    sol:`<div>Координати точки A задовольняють формулу: підставимо x = ${fq(x)}, y = ${fq(y)}</div>${steps([`${fq(y)} = ${qe(k,I(1))?'':qe(k,I(-1))?M:fq(k)+' · '}${par(x)} + b`,`${fq(y)} = ${fq(qm(k,x))} + b`,`b = ${fq(y)} ${qm(k,x).n<0?'+ '+fq(neg(qm(k,x))):M+' '+fq(qm(k,x))} = ${fq(b)}`])}`,
+    hint:'Підстав координати точки у формулу',alt:[[[qa(y,qm(k,x))],'Переносячи доданок у іншу частину рівняння, зміни його знак']]});
+}
+function findK(){
+  const b=I(R(-6,6)),x=I(RN(-4,4)),k=pick([...KS1,I(4),I(-4),...KSF]);const y=at(k,b,x);if(!isI(y))return findK();
+  return T({task:`Графік функції y = kx`+(b.n>0?` + ${fq(b)}`:b.n<0?` ${M} ${fq(neg(b))}`:'')+` проходить через точку ${pt('A',x,y)}.`,q:'Знайди k',ans:[k],pre:'k =',
+    sol:`<div>Підставимо координати точки A у формулу</div>${steps([`${fq(y)} = k · ${par(x)}`+(b.n>0?` + ${fq(b)}`:b.n<0?` ${M} ${fq(neg(b))}`:''),`k · ${par(x)} = ${fq(qs(y,b))}`,`k = ${fq(qs(y,b))} : ${par(x)} = ${fq(k)}`])}`,
+    hint:'Підстав координати точки і розв’яжи рівняння відносно k',alt:[[[qd(qa(y,b),x)],'Переносячи b, зміни його знак'],[[qd(x,qs(y,b))],'Ділимо на x, а не x ділимо']]});
+}
+function domain(){
+  const c=RN(-7,7),a=RN(-9,9),num=Math.random()<.5?fq(I(a)):`<i>x</i> ${R(0,1)?'+':M} ${R(1,9)}`;
+  const den=`<i>x</i> ${c>0?M:'+'} ${Math.abs(c)}`;
+  return T({task:'Функцію задано формулою',qh:`<span class="gw"><i>y</i> = ${FRX(num,den)}</span>`,q:`y = (${num.replace(/<\/?i>/g,'')})/(x ${c>0?M:'+'} ${Math.abs(c)})`,q2:'При якому значенні x функція не визначена?',ans:[I(c)],pre:'x =',
+    sol:`<div>На нуль ділити не можна. Функція не визначена, коли знаменник дорівнює нулю</div>${steps([`x ${c>0?M:'+'} ${Math.abs(c)} = 0`,`x = ${fq(I(c))}`])}`,
+    hint:'Знаменник не може дорівнювати нулю',alt:[[[I(-c)],`Розв’яжи рівняння x ${c>0?M:'+'} ${Math.abs(c)} = 0 — перевір знак`]]});
+}
+function genVal(L){
+  const t=Math.random();
+  if(L==1)return valY(I(RN(-5,5)),I(R(-9,9)),I(R(-6,6)));
+  if(L==2)return t<.45?valX(I(RN(-5,5)),I(R(-9,9)),I(R(-12,12))):nonlin();
+  if(L==3){if(t<.35)return belongs();if(t<.7){const x=Q(2*R(-6,5)+1,2);return valY(I(RN(-6,6)),I(R(-9,9)),x,1)}
+    const k=pick(KSF);const x=I(k.d*RN(-3,3));return valY(k,I(R(-6,6)),x)}
+  return t<.3?findB():t<.6?findK():t<.85?domain():(()=>{for(;;){const k=I(RN(-5,5)),b=I(R(-9,9)),x=Q(RN(-9,9),k.n);const y=at(k,b,x);if(isI(y))return valX(k,b,y)}})();
+}
+
+/* ---------- 2. читаємо графік ---------- */
+const lineH=(L,pts,txt)=>`${plane(L,pts)}<span class="gw" style="margin-top:8px">${rich(txt)}</span>`;
+function genGraph(L){
+  const t=Math.random();
+  if(L==1){const {k,b,xs}=niceLine(KS1.slice(0,4));
+    if(t<.5){const x=I(pick(xs)),y=at(k,b,I(x.n));
+      return T({task:'На рисунку — графік функції',qh:lineH([[k,b,'l1']],[],`Знайди за графіком значення y, якщо x = ${fq(x)}`),q:`графік ${lin(k,b)}; y(${fq(x)})`,ans:[y],pre:'y =',
+        sol:`<div>Знайдемо на осі x число ${fq(x)}, піднімемося (опустимося) до графіка і подивимося, якій ординаті відповідає ця точка</div>${steps([`Точка графіка (${fq(x)}; ${fq(y)}), отже y = ${fq(y)}`,`Перевірка за формулою ${lin(k,b)}: y = ${fq(y)}`])}`,hint:'Від точки на осі x іди вертикально до графіка',alt:[[[x],'Шукаємо ординату y, а не абсцису']]})}
+    const x=I(pick(xs)),y=at(k,b,x);
+    return T({task:'На рисунку — графік функції',qh:lineH([[k,b,'l1']],[],`Знайди за графіком значення x, при якому y = ${fq(y)}`),q:`графік ${lin(k,b)}; y = ${fq(y)}`,ans:[x],pre:'x =',
+      sol:`<div>Знайдемо на осі y число ${fq(y)}, підемо горизонтально до графіка, а потім — до осі x</div>${steps([`Точка графіка (${fq(x)}; ${fq(y)}), отже x = ${fq(x)}`])}`,hint:'Від точки на осі y іди горизонтально до графіка',alt:[[[y],'Шукаємо абсцису x, а не ординату']]});}
+  if(L==2){
+    if(t<.5){const {k,b}=niceLine(KS1);return T({type:'pt',task:'На рисунку — графік лінійної функції',qh:lineH([[k,b,'l1']],[],'Знайди координати точки перетину графіка з віссю y'),q:`графік ${lin(k,b)}; перетин з віссю y`,ans:[I(0),b],
+      sol:`<div>Точка на осі y має абсцису 0. Графік перетинає вісь y у точці з ординатою ${fq(b)}</div>${steps([`(0; ${fq(b)})`,`За формулою ${lin(k,b)}: при x = 0 y = ${fq(b)}`])}`,hint:'На осі y абсциса дорівнює 0',
+      alt:[[[b,I(0)],'На осі y абсциса дорівнює 0: спершу пишемо x = 0, потім y']]})}
+    for(;;){const k=pick(KS1),x0=R(-5,5),b=qm(neg(k),I(x0));if(Math.abs(b.n)>6)continue;
+      return T({type:'pt',task:'На рисунку — графік лінійної функції',qh:lineH([[k,b,'l1']],[],'Знайди координати точки перетину графіка з віссю x'),q:`графік ${lin(k,b)}; перетин з віссю x`,ans:[I(x0),I(0)],
+        sol:`<div>Точка на осі x має ординату 0. Графік перетинає вісь x у точці з абсцисою ${x0}</div>${steps([`(${fq(I(x0))}; 0)`,`Перевірка: ${lin(k,b).replace('y = ','')} = 0 при x = ${fq(I(x0))}`])}`,hint:'На осі x ордината дорівнює 0',
+        alt:[[[I(0),I(x0)],'На осі x ордината дорівнює 0: спершу абсциса, потім 0'],[[I(0),b],'Це перетин з віссю y, а треба з віссю x']]})}}
+  if(L==3){const {k,b}=niceLine(t<.6?[...KS1,...KSF.slice(0,4)]:KS1);
+    if(t<.35){const opts=[[k,b],[neg(k),b],[k,neg(b)],[b.n?b:I(2),k]].map(([a,c])=>lin(a,c));const uniq=[...new Set(opts)];if(uniq.length<4)return genGraph(L);
+      const ord=[0,1,2,3].sort(()=>Math.random()-.5);
+      return T({type:'choice',task:'На рисунку — графік лінійної функції',qh:lineH([[k,b,'l1']],[],'Яка формула задає цю функцію?'),q:`графік ${lin(k,b)}: формула?`,choices:ord.map(i=>opts[i]),ans:ord.indexOf(0),
+        sol:`<div>За графіком: пряма перетинає вісь y у точці (0; ${fq(b)}), тому b = ${fq(b)}. Функція ${sg(k)>0?'зростає, отже k > 0':'спадає, отже k < 0'}</div>${steps([`При збільшенні x на ${k.d} y змінюється на ${fq(I(k.n))}: k = ${fq(k)}`,lin(k,b)])}`,hint:'Подивись, де пряма перетинає вісь y, і чи вона зростає'})}
+    if(t<.6){const kind=sg(k)>0?0:1;
+      return T({type:'choice',task:'На рисунку — графік лінійної функції',qh:lineH([[k,b,'l1']],[],'Ця функція зростає чи спадає?'),q:`графік ${lin(k,b)}: зростає чи спадає?`,choices:['Зростає','Спадає'],ans:kind,
+        sol:`<div>Рухаючись по графіку зліва направо (x збільшується), ми ${kind?'спускаємось — y зменшується':'піднімаємось — y збільшується'}</div>${steps([`Функція ${kind?'спадає, k < 0':'зростає, k > 0'}; тут ${lin(k,b)}`])}`,hint:'Рухайся по графіку зліва направо'})}
+    const xs=[];for(let x=-6;x<=6;x++){const y=at(k,b,I(x));if(isI(y)&&Math.abs(y.n)<=6)xs.push(x)}const x1=xs[0],x2=xs[Math.min(xs.length-1,1+R(0,1))],y1=at(k,b,I(x1)),y2=at(k,b,I(x2));
+    return T({task:'На рисунку — графік лінійної функції y = kx + b',qh:lineH([[k,b,'l1']],[[x1,y1.n,'A'],[x2,y2.n,'B']],'Знайди кутовий коефіцієнт k'),q:`графік ${lin(k,b)} через ${pt('A',I(x1),y1)}, ${pt('B',I(x2),y2)}; k = ?`,ans:[k],pre:'k =',
+      sol:`<div>Візьмемо дві точки графіка: ${pt('A',I(x1),y1)} і ${pt('B',I(x2),y2)}</div>${steps([`k = (y₂ − y₁) : (x₂ − x₁) = (${fq(y2)} − ${par(y1)}) : (${x2} − ${par(I(x1))}) = ${fq(qs(y2,y1))} : ${fq(I(x2-x1))} = ${fq(k)}`])}`,
+      hint:'k = (y₂ − y₁) : (x₂ − x₁)',alt:[[[qd(I(x2-x1),qs(y2,y1))],'k = зміна y : зміна x, а не навпаки'],[[neg(k)],'Перевір знак: якщо функція спадає, k від’ємне']]});}
+  if(t<.5){const {k,b}=niceLine([...KS1,...KSF.slice(0,4)]);
+    return T({type:'kb',task:'На рисунку — графік функції y = kx + b',qh:lineH([[k,b,'l1']],[],'Знайди k і b'),q:`графік ${lin(k,b)}; k, b?`,ans:[k,b],
+      sol:`<div>b — ордината точки перетину з віссю y: (0; ${fq(b)}), отже b = ${fq(b)}</div>${steps([`При збільшенні x на ${k.d} y змінюється на ${fq(I(k.n))}, отже k = ${fq(k)}`,`Формула: ${lin(k,b)}`])}`,
+      hint:'b — де пряма перетинає вісь y; k — на скільки змінюється y, коли x збільшується на 1',alt:[[[b,k],'Не переплутай: k — коефіцієнт при x, b — вільний член'],[[neg(k),b],'Перевір знак k']]})}
+  for(;;){const x0=R(-4,4),y0=R(-4,4),k1=pick(KS1),k2=pick(KS1);if(Math.abs(k1.n-k2.n)<2)continue;const b1=I(y0-k1.n*x0),b2=I(y0-k2.n*x0);if(Math.abs(b1.n)>8||Math.abs(b2.n)>8)continue;
+    return T({type:'pt',task:'На рисунку — графіки двох лінійних функцій',qh:lineH([[k1,b1,'l1'],[k2,b2,'l2']],[],'Знайди координати точки перетину графіків'),q:`графіки ${lin(k1,b1)} і ${lin(k2,b2)}; перетин`,ans:[I(x0),I(y0)],
+      sol:`<div>Графіки перетинаються в точці (${x0}; ${y0}) — це видно на рисунку</div>${steps([`Перевірка: ${lin(k1,b1)}: ${fq(at(k1,b1,I(x0)))} = ${y0}; ${lin(k2,b2)}: ${fq(at(k2,b2,I(x0)))} = ${y0}`])}`,
+      hint:'Знайди спільну точку прямих і її координати',alt:[[[I(y0),I(x0)],'Спершу записують абсцису x, потім ординату y']]})}
+}
+
+/* ---------- 3. лінійна функція ---------- */
+const NONLIN=['y = x² + 1','y = 5/x','y = x(x − 2)','y = 3/x − 1','y = 2x² − x','y = x³','y = 1/(x + 1)'];
+const LINS=()=>[lin(I(RN(-5,5)),I(R(-9,9))),'y = x/3 + 2','y = 7',`y = ${R(2,9)} − ${R(2,5)}x`,'y = −x',`y = 0,5x − ${R(1,9)}`];
+function genLin(L){
+  const t=Math.random();
+  if(L==1){
+    if(t<.35){const k=I(RN(-7,7)),b=I(RN(-9,9)),form=R(0,2);const f=form==0?lin(k,b):form==1?`y = ${fq(b)} ${k.n>0?'+':M} ${Math.abs(k.n)===1?'':Math.abs(k.n)}x`:lin(k,I(0));const bb=form==2?I(0):b,ask=R(0,1);
+      return T({task:'Лінійну функцію задано формулою '+f,q:ask?'Чому дорівнює коефіцієнт k?':'Чому дорівнює b?',ans:[ask?k:bb],pre:ask?'k =':'b =',
+        sol:`<div>Запишемо формулу у вигляді y = kx + b</div>${steps([`${lin(k,bb)}: k = ${fq(k)}, b = ${fq(bb)}`])}`,hint:'k — число перед x (зі своїм знаком), b — вільний член',
+        alt:[[[ask?bb:k],'Не переплутай: k — коефіцієнт при x, b — вільний член'],[[ask?neg(k):neg(bb)],'Число береться разом зі своїм знаком']].filter(a=>!qe(a[0][0],ask?k:bb))})}
+    if(t<.7){const good=pick(LINS()),bad=[...NONLIN].sort(()=>Math.random()-.5).slice(0,3),opts=[good,...bad].sort(()=>Math.random()-.5);
+      return T({type:'choice',task:'Яка з функцій є лінійною?',q:'',choices:opts,ans:opts.indexOf(good),
+        sol:`<div>Лінійна функція має вигляд y = kx + b (k і b — числа, k може дорівнювати 0). У ній немає x², x³ і x у знаменнику</div>${steps([`${good} — лінійна`])}`,hint:'Шукай формулу вигляду y = kx + b'})}
+    const k=pick([I(RN(-6,6)),I(RN(-6,6)),I(0),pick(KSF)]),b=I(R(-9,9));const ans=k.n>0?0:k.n<0?1:2;
+    return T({type:'choice',choicesClass:'c3',task:'Лінійну функцію задано формулою '+lin(k,b),q:'Ця функція зростає чи спадає?',choices:['Зростає','Спадає','Ні те, ні інше (стала)'],ans,
+      sol:`<div>Усе залежить від знака k</div>${steps([`k = ${fq(k)}: ${ans==0?'k > 0 — функція зростає':ans==1?'k < 0 — функція спадає':'k = 0 — функція стала, графік паралельний осі x'}`])}`,hint:'Подивись на знак коефіцієнта k'});}
+  if(L==2){
+    if(t<.4){const k=I(RN(-6,6)),b=I(R(-9,9));
+      return T({type:'pt',task:'Знайди координати точки перетину графіка функції '+lin(k,b)+' з віссю y',q:'',ans:[I(0),b],
+        sol:`<div>На осі y абсциса дорівнює 0. Підставимо x = 0</div>${steps([`y = ${fq(k)} · 0 ${b.n<0?M+' '+fq(neg(b)):'+ '+fq(b)} = ${fq(b)}`,`Точка (0; ${fq(b)})`])}`,hint:'Підстав x = 0',alt:[[[b,I(0)],'На осі y абсциса дорівнює 0: (0; b)']]})}
+    for(;;){const k=I(RN(-6,6)),x0=Math.random()<.75?I(R(-6,6)):Q(RN(-9,9),k.n);const b=qm(neg(k),x0);if(!isI(b)||Math.abs(b.n)>20)continue;
+      return T({type:'pt',task:'Знайди координати точки перетину графіка функції '+lin(k,b)+' з віссю x',q:'',ans:[x0,I(0)],
+        sol:`<div>На осі x ордината дорівнює 0. Розв’яжемо рівняння ${lin(k,b).replace('y = ','')} = 0</div>${steps([`${kx(k)} = ${fq(neg(b))}`,`x = ${fq(neg(b))} : ${par(k)} = ${fq(x0)}`,`Точка (${fq(x0)}; 0)`])}`,
+        hint:'Підстав y = 0 і розв’яжи рівняння',alt:[[[I(0),x0],'На осі x ордината дорівнює 0: (x; 0)'],[[I(0),b],'Це точка перетину з віссю y, а треба з віссю x'],[[qd(b,k),I(0)],'Переносячи b, зміни його знак']]})}}
+  if(L==3){
+    if(t<.45){for(;;){const x0=R(-6,6),y0=R(-9,9),k1=I(RN(-5,5)),k2=I(RN(-5,5));if(qe(k1,k2))continue;const b1=I(y0-k1.n*x0),b2=I(y0-k2.n*x0);if(Math.abs(b1.n)>15||Math.abs(b2.n)>15)continue;
+      const dk=qs(k1,k2),db=qs(b2,b1);
+      return T({type:'pt',task:`Знайди координати точки перетину графіків функцій ${lin(k1,b1)} і ${lin(k2,b2)}`,q:'',ans:[I(x0),I(y0)],
+        sol:`<div>У точці перетину значення y однакові — прирівняємо праві частини</div>${steps([`${lin(k1,b1).slice(4)} = ${lin(k2,b2).slice(4)}`,`${fq(dk)}x = ${fq(db)}`,`x = ${fq(I(x0))}`,`Підставимо x = ${x0} у першу формулу: y = ${y0}`,`Точка (${x0}; ${y0})`])}`,
+        hint:'Прирівняй праві частини формул',alt:[[[I(y0),I(x0)],'Спершу записують абсцису x, потім ординату y']]})}}
+    if(t<.75){const k=I(RN(-6,6)),b1=I(R(-9,9)),b2=I(R(-9,9));if(qe(b1,b2))return genLin(L);
+      return T({task:`Графік функції y = kx ${b2.n<0?M+' '+fq(neg(b2)):'+ '+fq(b2)} паралельний графіку функції ${lin(k,b1)}.`,q:'Знайди k',ans:[k],pre:'k =',
+        sol:`<div>Графіки лінійних функцій паралельні, якщо їхні кутові коефіцієнти рівні, а b — різні</div>${steps([`k = ${fq(k)}`])}`,hint:'У паралельних прямих однакові k',alt:[[[b1],'Шукаємо кутовий коефіцієнт k, а не b'],[[neg(k)],'У паралельних прямих k однакові — і за знаком теж']]})}
+    const k1=I(RN(-5,5)),b1=I(R(-9,9)),kind=R(0,2),k2=kind==0?I(RN(-5,5)):k1,b2=kind==2?b1:I(R(-9,9));
+    if(kind==0&&qe(k1,k2)||kind==1&&qe(b1,b2))return genLin(L);
+    const ans=qe(k1,k2)?(qe(b1,b2)?2:1):0;
+    return T({type:'choice',choicesClass:'c3',task:`Як розміщені графіки функцій ${lin(k1,b1)} і ${lin(k2,b2)}?`,q:'',choices:['Перетинаються','Паралельні','Збігаються'],ans,
+      sol:`<div>Порівняємо кутові коефіцієнти і вільні члени</div>${steps([`k₁ = ${fq(k1)}, k₂ = ${fq(k2)}; b₁ = ${fq(b1)}, b₂ = ${fq(b2)}`,ans==0?'k₁ ≠ k₂ — прямі перетинаються':ans==1?'k₁ = k₂, b₁ ≠ b₂ — прямі паралельні':'k₁ = k₂ і b₁ = b₂ — прямі збігаються'])}`,hint:'Порівняй k, а потім b'});}
+  if(t<.45){for(;;){const k=pick([...KS1,I(4),I(-4),...KSF]),b=I(R(-8,8));const x1=k.d*R(-3,2),x2=x1+k.d*R(1,3),y1=at(k,b,I(x1)),y2=at(k,b,I(x2));if(!isI(y1)||!isI(y2))continue;
+    return T({type:'kb',task:`Графік лінійної функції y = kx + b проходить через точки ${pt('A',I(x1),y1)} і ${pt('B',I(x2),y2)}.`,q:'Знайди k і b',ans:[k,b],
+      sol:`<div>Кутовий коефіцієнт — відношення зміни y до зміни x</div>${steps([`k = (${fq(y2)} − ${par(y1)}) : (${x2} − ${par(I(x1))}) = ${fq(qs(y2,y1))} : ${x2-x1} = ${fq(k)}`,`Підставимо точку A: ${fq(y1)} = ${fq(k)} · ${par(I(x1))} + b, звідки b = ${fq(b)}`,`Формула: ${lin(k,b)}`])}`,
+      hint:'Спершу k = (y₂ − y₁) : (x₂ − x₁), потім підстав точку, щоб знайти b',alt:[[[qd(I(x2-x1),qs(y2,y1)),null],'k = (y₂ − y₁) : (x₂ − x₁), а не навпаки'],[[b,k],'Не переплутай k і b']]})}}
+  if(t<.8){const k=I(RN(-5,5)),b0=I(R(-9,9)),x=I(RN(-5,5)),b=I(R(-9,9));if(qe(b,b0))return genLin(L);const y=at(k,b,x);
+    return T({type:'kb',task:`Графік лінійної функції y = kx + b паралельний графіку ${lin(k,b0)} і проходить через точку ${pt('A',x,y)}.`,q:'Знайди k і b',ans:[k,b],
+      sol:`<div>Паралельні прямі мають однаковий k, тому k = ${fq(k)}</div>${steps([`Підставимо A: ${fq(y)} = ${fq(k)} · ${par(x)} + b`,`b = ${fq(y)} ${qm(k,x).n<0?'+ '+fq(neg(qm(k,x))):M+' '+fq(qm(k,x))} = ${fq(b)}`,`Формула: ${lin(k,b)}`])}`,
+      hint:'k такий самий, як у даної прямої; b знайди, підставивши точку',alt:[[[k,b0],'b інше: пряма проходить через точку A, тож b знайди з її координат']]})}
+  for(;;){const k1=I(RN(-4,4)),k2=I(RN(-4,4));if(qe(k1,k2))continue;const b1=I(R(-6,6)),b2=I(R(-6,6));const x=qd(qs(b2,b1),qs(k1,k2));if(isI(x)||x.d>4)continue;const y=at(k1,b1,x);
+    return T({type:'pt',task:`Знайди координати точки перетину графіків функцій ${lin(k1,b1)} і ${lin(k2,b2)}`,q:'Відповідь може бути дробом: вводь його через «/»',ans:[x,y],
+      sol:`<div>Прирівняємо праві частини формул</div>${steps([`${lin(k1,b1).slice(4)} = ${lin(k2,b2).slice(4)}`,`${fq(qs(k1,k2))}x = ${fq(qs(b2,b1))}`,`x = ${fq(x)}`,`y = ${fq(y)}`,`Точка (${fq(x)}; ${fq(y)})`])}`,hint:'Прирівняй праві частини і розв’яжи рівняння',alt:[[[y,x],'Спершу записують абсцису x, потім ординату y']]})}
+}
+function gen(level){
+  const mode=st.mode==='all'?pick(['val','graph','lin']):st.mode;
+  const g=mode==='val'?genVal(level):mode==='graph'?genGraph(level):genLin(level);
+  return{mode,...g};
+}
+
+/* ---------- стан і інтерфейс ---------- */
+let tmr,cur,vals=[],idx=0,ok=0,bad=0,streak=0,locked=false,helped=false;
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const EX={1:'y = 3x − 2, x = 4; значення за графіком; k і b у формулі; яка функція лінійна',2:'3x − 2 = 10; y = x² − 5; y = 12/x; перетин з осями',3:'чи належить точка графіку; x = −1,5; k за графіком; паралельні чи перетинаються',4:'знайди b або k за точкою; область визначення; k і b за двома точками; точка перетину'};
+const nF=()=>cur.type==='pt'||cur.type==='kb'?2:1;
+function drawPad(){
+  const p=$('pad');
+  if(cur.type==='choice'){p.className='pad ch '+(cur.choicesClass||'');p.innerHTML=cur.choices.map((c,i)=>`<button type="button" class="k" data-c="${i}">${rich(c)}</button>`).join('');return}
+  p.className='pad';
+  const ks=['7','8','9','⌫','C','4','5','6',',','−','1','2','3','0','/'];
+  p.innerHTML=ks.map(k=>`<button type="button" data-k="${k}" class="k ${/^\d$/.test(k)?'':'op'}" aria-label="${k==='⌫'?'Стерти':k==='C'?'Стерти все':k===','?'Кома':k==='/'?'Дріб':k==='−'?'Мінус':k}">${k}</button>`).join('')+
+    (nF()>1?`<button type="button" data-k="▸" class="k op half" aria-label="Наступне поле">${cur.type==='pt'?'до y ▸':'до b ▸'}</button><button type="button" data-k="ОК" class="k enter rest">ОК</button>`:`<button type="button" data-k="ОК" class="k enter all">ОК</button>`);
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c!==undefined){choose(+b.dataset.c);return}if(b.dataset.k)press(b.dataset.k);if(e.detail)b.blur()});
+$('ans').addEventListener('click',e=>{const f=e.target.closest('.fld');if(!f||locked)return;idx=+f.dataset.i;draw()});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Enter'&&e.target.closest('a,#theme,.chip,.tools button,#reset,.pad.ch button'))return;
+  if(cur.type==='choice'){if(/^[1-4]$/.test(k)&&+k<=cur.choices.length){choose(+k-1);e.preventDefault()}else if(k==='Enter'&&locked){next();e.preventDefault()}return}
+  if(/^\d$/.test(k))press(k);
+  else if(k===','||k==='.'||k==='б'||k==='ю')press(',');
+  else if(k==='-'||k==='−')press('−');
+  else if(k==='/')press('/');
+  else if(k==='Backspace')press('⌫');
+  else if(k==='Delete'||k==='Escape')press('C');
+  else if(k==='Tab'||k===';'||k==='ArrowRight'||k==='ArrowLeft'){if(nF()<2)return;press('▸')}
+  else if(k==='Enter')press('ОК');
+  else return;
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')next();return}
+  let s=vals[idx];
+  if(k==='⌫')s=s.slice(0,-1);
+  else if(k==='C')s='';
+  else if(k==='▸'){idx=(idx+1)%nF();draw();return}
+  else if(k==='ОК'){if(vals.every(v=>v))return check();const e=vals.findIndex(v=>!v);if(vals[idx]&&e>=0){idx=e;draw()}return}
+  else if(k==='−'){s=s.startsWith('−')?s.slice(1):'−'+s}
+  else if(k===','){if(!/[,\/]/.test(s))s+=/\d$/.test(s)?',':'0,'}
+  else if(k==='/'){if(/\d$/.test(s)&&!/[,\/]/.test(s))s+='/'}
+  else if(s.replace('−','').length<9)s+=k;
+  vals[idx]=s;draw();
+}
+const shown=s=>s?esc(s).replace(/(\d+)\/(\d*)$/,(m,n,d)=>F(n,d||'&nbsp;')):'';
+function draw(){
+  const a=$('ans');a.className='ans';
+  if(cur.type==='choice'){a.innerHTML=cur.chosen!==undefined?rich(cur.choices[cur.chosen]):'<span class="ph">обери відповідь</span>';return}
+  const fld=i=>`<span class="fld${!locked&&i===idx?' act':''}" data-i="${i}">${shown(vals[i])||'<span class="ph">?</span>'}</span>`;
+  if(cur.type==='pt')a.innerHTML=`<span class="eqs">(</span><span class="eqs"><i>x</i> =</span>${fld(0)}<span class="eqs">;</span><span class="eqs"><i>y</i> =</span>${fld(1)}<span class="eqs">)</span>`;
+  else if(cur.type==='kb')a.innerHTML=`<span class="eqs"><i>k</i> =</span>${fld(0)}<span class="eqs">,&nbsp;</span><span class="eqs"><i>b</i> =</span>${fld(1)}`;
+  else a.innerHTML=(cur.pre?`<span class="eqs">${rich(cur.pre)}</span>`:'')+fld(0);
+}
+function next(){
+  clearTimeout(tmr);cur=gen(st.level);vals=Array(nF()).fill('');idx=0;locked=false;helped=false;
+  $('task').innerHTML=rich(cur.task);
+  const q=cur.qh?cur.qh+(cur.q2?`<span class="gw">${rich(cur.q2)}</span>`:''):rich(cur.q);
+  $('q').className=cur.qh||cur.task.length>40?'words':'';
+  $('q').innerHTML=q;
+  say(cur.type==='choice'?'Обери правильну відповідь':cur.type==='pt'?'Спершу абсциса x, потім ордината y':'');
+  $('sol').className='';$('lvName').textContent=LV[st.level]+' рівень';
+  drawPad();draw();
+}
+const showSol=()=>{$('sol').innerHTML=fx(cur.sol);$('sol').className='on'};
+function choose(i){if(locked)return;cur.chosen=i;finish(i===cur.ans,'')}
+function check(){
+  const v=vals.map(parse);
+  if(v.some(x=>!x)){say('Запиши число: ціле, десятковий дріб (2,5) або звичайний дріб через «/» (1/2)');return}
+  const right=v.every((x,i)=>qe(x,cur.ans[i]));
+  let msg='';
+  if(!right){
+    for(const [w,m] of cur.alt)if(w&&w.every((x,i)=>x===null||(x&&qe(x,v[i]))))msg=msg||m;
+    if(!msg&&v.length===1&&qe(v[0],neg(cur.ans[0])))msg='Перевір знак';
+    if(!msg&&v.length===2&&qe(v[0],cur.ans[1])&&qe(v[1],cur.ans[0]))msg=cur.type==='pt'?'Спершу записують абсцису x, потім ординату y':'Не переплутай k і b';
+    if(!msg&&v.length===2&&v.some((x,i)=>qe(x,neg(cur.ans[i]))&&x.n)&&v.every((x,i)=>qe(x,cur.ans[i])||qe(x,neg(cur.ans[i]))))msg='Перевір знаки';
+    if(!msg&&v.length===2&&qe(v[0],cur.ans[0]))msg=`${cur.type==='pt'?'Абсцису':'k'} знайдено правильно — перевір ${cur.type==='pt'?'ординату':'b'}`;
+    if(!msg&&v.length===2&&qe(v[1],cur.ans[1]))msg=`${cur.type==='pt'?'Ординату':'b'} знайдено правильно — перевір ${cur.type==='pt'?'абсцису':'k'}`;
+  }
+  finish(right,msg);
+  if(right&&vals.some(s=>/\//.test(s))&&v.some((x,i)=>{const m=vals[i].match(/^−?(\d+)\/(\d+)$/);return m&&+m[2]!==x.d}))say('Правильно! Дріб можна скоротити: '+cur.ans.map(fq).join('; '));
+}
+function finish(right,msg){
+  const a=$('ans'),L=st.lv[st.level];
+  locked=true;
+  draw();
+  if(right){
+    a.classList.add('ok');
+    if(!helped){ok++;streak++;L.ok++;if(streak>st.best)st.best=streak}
+    say(helped?'Правильно! Наступне — вже без підказки':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(!helped&&streak>=5&&streak%5===0?` Серія ${streak}!`:''));
+    log(true);tmr=setTimeout(next,1300);
+  }else{
+    a.classList.add('bad');void a.offsetWidth;a.classList.add('shake');
+    if(!helped){bad++;streak=0;L.bad++}
+    say((msg||'Не зовсім')+'. Подивись розв’язок і натисни Enter / Далі');
+    showSol();log(false);
+    if(cur.type==='choice')$('pad').innerHTML='<button type="button" class="k enter all" data-k="ОК">Далі</button>';
+  }
+  save();stats();
+}
+function log(y){const A=cur.type==='choice'?cur.choices[cur.ans]:cur.type==='pt'?`(${cur.ans.map(fq).join('; ')})`:cur.type==='kb'?`k = ${fq(cur.ans[0])}, b = ${fq(cur.ans[1])}`:fq(cur.ans[0]);
+  const t=(cur.q&&cur.q.length<70?cur.q:cur.task).replace(/\.$/,'');st.hist.unshift({y,t:(t.length>80?t.slice(0,78)+'…':t)+' → '+A});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+  $('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${rich(h.t)}</span></li>`).join('');
+}
+function setGroup(id,attr,val){for(const b of $(id).querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+const lvInfo=()=>{$('lvEx').innerHTML='Приклади рівня: '+rich(EX[st.level])};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.level=+b.dataset.l;save();setGroup('levels','l',st.level);lvInfo();streak=0;stats();next();if(e.detail)b.blur()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.mode=b.dataset.m;save();setGroup('modes','m',st.mode);next();if(e.detail)b.blur()});
+$('hint').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;say(cur.hint)};
+$('show').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;if(streak){streak=0;stats()}showSol();say('Розбери розв’язок і спробуй записати відповідь сам')};
+$('skip').onclick=e=>{if(e.detail)e.currentTarget.blur();next()};
+$('reset').onclick=e=>{
+  const b=e.target;if(e.detail)b.blur();
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+
+/* тема */
+const root=document.documentElement;
+function setTheme(t,saveIt){
+  root.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Світла тема':'Темна тема';
+  if(saveIt){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+
+setGroup('levels','l',st.level);setGroup('modes','m',st.mode);lvInfo();stats();next();
+}
+</script>
+</body>
+</html>

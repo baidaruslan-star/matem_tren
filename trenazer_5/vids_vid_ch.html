@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відсотки. Знаходження відсотка від числа. Тренажер, 5 клас</title>
+<meta name="claude:search" content="Тренажер з математики для 5 класу: відсотки. Поняття про відсоток, запис відсотків десятковим дробом і дробу у відсотках, скільки відсотків фігури зафарбовано, знаходження відсотка від числа, текстові задачі на відсотки (знижка, підвищення ціни, вклад у банку, залишок). Зошит у клітинку, чотири рівні; після помилки показується розвʼязок. Percent of a number worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+sup{font-size:.62em; line-height:0}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px; margin-bottom:20px}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.btn.sm{padding:10px 18px; font-size:.95rem; box-shadow:none}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+#task{text-align:center; color:var(--muted); margin:10px 0 4px}
+#q{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ans::after{content:"|"; margin-left:2px; color:var(--muted); animation:blink 1s steps(1) infinite}
+.ans.ok::after,.ans.bad::after{content:""}
+.ph{color:var(--muted); font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+#msg{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+#sol{display:none; background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+#sol.on{display:block}
+#sol>div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.letters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.letters:empty{display:none}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.k.var{min-width:64px; font-style:italic}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.pad .k sup{font-size:.6em}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.f{font:600 1.35rem/1.5 var(--body); color:var(--ink)}
+.f b{color:var(--red)}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+#hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+#hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+#hist .y{color:var(--ok-b); font-weight:600}
+#hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake,.ans::after{animation:none} .k,.chip,.btn{transition:none}}
+[hidden]{display:none!important}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.15}
+.fr>b{font-weight:inherit; min-width:1ch; text-align:center; padding:0 .12em}
+.fr>i{display:block; align-self:stretch; height:2px; background:currentColor; margin:2px 0}
+#q .fr{font-size:.85em}
+#sol .fr,#msg .fr,#hist .fr{font-size:.95em}
+.lvex .fr,.note .fr{font-size:.85em}
+.fr>b{padding:0 .25em}
+.qbox{display:inline-block; min-width:1.4em; border:2px dashed var(--line); border-radius:8px; color:var(--muted); margin:0 .2em}
+.ans{display:flex; align-items:center; justify-content:center; gap:.3em; flex-wrap:wrap}
+.ans .eqs{color:var(--muted); margin-right:.2em}
+.fld{font:inherit; color:var(--ink); background:var(--card); border:2px dashed var(--line); border-radius:8px; min-width:2.4em; min-height:1.35em; padding:0 .25em; cursor:pointer; line-height:1.2}
+.fr .fld{min-width:2.4em}
+.fld.act{border-style:solid; border-color:var(--ink); box-shadow:0 0 0 3px var(--grid)}
+.ans.ok .fld,.ans.bad .fld{border-style:solid; background:transparent}
+.pad.cmp{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:360px}
+.pad.cmp .k{font-size:2rem; min-height:64px}
+.k.wide{grid-column:span 2}
+.f{font:500 1.05rem/1.5 var(--body); margin-bottom:4px}
+.f b{font-weight:600}
+.ans .ph{font-size:.7em}
+#q.words{font:500 clamp(1.05rem,3.4vw,1.35rem)/1.55 var(--body); text-align:left; max-width:640px; margin:0 auto}
+#q .gw{display:block; font:500 clamp(1rem,3.2vw,1.2rem)/1.4 var(--body); color:var(--muted); margin-bottom:10px}
+.gr{display:inline-grid; gap:2px; width:min(230px,62vw); padding:3px; border:2px solid var(--ink); border-radius:4px; vertical-align:middle}
+.gr i{aspect-ratio:1; background:var(--paper); outline:1px solid var(--line)}
+.gr i.on{background:var(--ink)}
+#sol .ln{margin:3px 0}
+#sol .nt{color:var(--muted); font-size:.95rem}
+.ans .pre{color:var(--muted); margin-right:.25em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Відсотки</h1>
+  <p class="sub">Тренажер, 5 клас, математика. Поняття про відсоток, знаходження відсотка від числа, задачі на відсотки. Кому вводь кнопкою «,» або клавішею з крапкою чи комою, Enter — перевірити.</p>
+
+  <section class="panel" aria-label="Налаштування">
+    <div class="row" id="levels" role="group" aria-label="Рівень">
+      <span class="lab">Рівень</span>
+      <button class="chip" type="button" data-l="1">Початковий</button>
+      <button class="chip" type="button" data-l="2">Середній</button>
+      <button class="chip" type="button" data-l="3">Достатній</button>
+      <button class="chip" type="button" data-l="4">Високий</button>
+    </div>
+    <div class="row" id="modes" role="group" aria-label="Тип завдань">
+      <span class="lab">Тип</span>
+      <button class="chip" type="button" data-m="idea">Поняття про відсоток</button>
+      <button class="chip" type="button" data-m="find">Відсоток від числа</button>
+      <button class="chip" type="button" data-m="word">Задачі</button>
+      <button class="chip" type="button" data-m="all">Змішано</button>
+    </div>
+    <p class="lvex" id="lvEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Завдання">
+    <div class="pills">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName">Початковий рівень</span>
+    </div>
+    <div id="task">Обчисли</div>
+    <div id="q"></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+    <div id="msg"></div>
+    <div id="sol"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button class="btn ghost sm" id="hint" type="button">Підказка</button>
+      <button class="btn ghost sm" id="show" type="button">Показати розв’язок</button>
+      <button class="btn ghost sm" id="skip" type="button">Наступне</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Правила">
+    <h2 class="part">Правила</h2>
+    <div class="f"><b>Відсоток</b> — це сота частина: 1% = <span class="fr"><b>1</b><i></i><b>100</b></span> = 0,01. Ціле — це 100%.</div>
+    <div class="f">Відсотки → десятковий дріб: ділимо на 100 (кома ліворуч на 2 цифри): 37% = 0,37; &nbsp;7% = 0,07; &nbsp;120% = 1,2. Дріб → відсотки: множимо на 100: 0,45 = 45%; &nbsp;<span class="fr"><b>1</b><i></i><b>4</b></span> = <span class="fr"><b>25</b><i></i><b>100</b></span> = 25%.</div>
+    <div class="f">Щоб знайти <b>відсоток від числа</b>, запиши відсотки десятковим дробом і помнож на нього число: 30% від 120 = 120 · 0,3 = 36. Або: 1% від 120 = 1,2, тоді 30% = 1,2 · 30 = 36.</div>
+    <p class="note">Корисно пам’ятати: 50% — половина, 25% — чверть, 10% — десята частина, 20% — п’ята частина, 75% — три чверті. Знижка на 20% — нова ціна становить 80% старої; підвищення на 10% — 110%.</p>
+  </section>
+
+  <section class="panel" aria-label="Мої успіхи" style="margin-bottom:60px">
+    <h2 class="part">Мої успіхи</h2>
+    <div class="stats">
+      <div><b id="sOk">0</b><small>правильно</small></div>
+      <div><b id="sBad">0</b><small>помилок</small></div>
+      <div><b id="sAcc">–</b><small>точність</small></div>
+      <div><b id="sBest">0</b><small>рекорд серії</small></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <ul id="hist"></ul>
+    <button class="link" id="reset" type="button">Скинути весь прогрес</button>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='vidsotky-v1';
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'idea',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- десяткові числа як рядки «3,45» ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const places=t=>(String(t).split(',')[1]||'').length;
+const digs=t=>String(t).replace(',','');
+const IK=t=>({i:+digs(t),k:places(t)});
+const fromIK=(i,k)=>{if(k<=0)return String(i*10**(-k));let s=String(i).padStart(k+1,'0');const w=String(+s.slice(0,-k)),f=s.slice(-k).replace(/0+$/,'');return w+(f?','+f:'')};
+const mul=(a,b)=>{const A=IK(a),B=IK(b);return fromIK(A.i*B.i,A.k+B.k)};
+const div=(a,b)=>{const A=IK(a),B=IK(b);for(let p=0;p<10;p++){const n=A.i*10**p;if(n%B.i===0)return fromIK(n/B.i,A.k-B.k+p)}return null};
+const add=(a,b)=>{const k=Math.max(places(a),places(b)),x=+digs(padF(a,k)),y=+digs(padF(b,k));return fromIK(x+y,k)};
+const sub=(a,b)=>{const k=Math.max(places(a),places(b)),x=+digs(padF(a,k)),y=+digs(padF(b,k));return fromIK(x-y,k)};
+const padF=(t,k)=>{const [w,f='']=String(t).split(',');return k?w+','+f.padEnd(k,'0'):w};
+const norm=t=>{const x=IK(t);return fromIK(x.i,x.k)};
+const parseIn=t=>{t=String(t).replace(/\s/g,'').replace('.',',');return /^\d+(,\d+)?$/.test(t)?norm(t):null};
+const val=t=>{const x=IK(t);return x.i*10**(8-x.k)};
+const S=n=>String(n);
+const toDec=p=>mul(S(p),'0,01');          // 37 → 0,37
+const pct=(N,p)=>mul(S(N),toDec(p));        // p% від N
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+// число N (кратне step), для якого p% від N має не більше k знаків після коми
+const nice=(p,lo,hi,k=0,tries=400)=>{for(let i=0;i<tries;i++){const N=R(lo,hi);if(places(pct(N,p))<=k)return S(N)}return null};
+
+/* ---------- запис ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=(n,d)=>`<span class="fr"><b>${n}</b><i></i><b>${d}</b></span>`;
+const rich=t=>esc(t).replace(/(\d+) (\d+)\/(\d+)/g,(_,w,n,d)=>`${w}${F(n,d)}`).replace(/(\d+)\/(\d+)/g,(_,n,d)=>F(n,d));
+const fx=t=>t.replace(/(\d+) (\d+)\/(\d+)/g,(_,w,n,d)=>`${w}${F(n,d)}`).replace(/(\d+)\/(\d+)/g,(_,n,d)=>F(n,d));
+const say=t=>{$('msg').innerHTML=rich(t)};
+
+/* ---------- 1. поняття про відсоток ---------- */
+function grid(cols,rows,on,random){
+  const n=cols*rows,cells=Array(n).fill(0);
+  if(random){const idx=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,on);idx.forEach(i=>cells[i]=1)}else for(let i=0;i<on;i++)cells[i]=1;
+  return `<span class="gr" style="grid-template-columns:repeat(${cols},1fr)" role="img" aria-label="Квадрат з ${n} клітинок, зафарбовано ${on}">${cells.map(c=>`<i${c?' class="on"':''}></i>`).join('')}</span>`;
+}
+function gridTask(L){
+  if(L==1){const on=R(3,97);return{task:'Скільки відсотків квадрата зафарбовано?',qh:`<span class="gw">Квадрат поділено на 100 рівних клітинок</span>${grid(10,10,on)}`,qt:`зафарбовано ${on} клітинок зі 100`,ans:S(on),post:'%',
+    sol:`<div>Уся фігура — 100%, кожна клітинка — 1 сота частина, тобто 1%</div><div class="ln">Зафарбовано ${on} клітинок: ${on}/100 = ${on}%</div>`,hint:'Одна клітинка зі 100 — це 1%'}}
+  const [c,r]=pick([[5,4],[5,5],[5,2],[10,5],[4,5]]),n=c*r,on=R(1,n-1),each=div('100',S(n)),a=mul(S(on),each);
+  return{task:'Скільки відсотків прямокутника зафарбовано?',qh:`<span class="gw">Прямокутник поділено на ${n} рівних клітинок</span>${grid(c,r,on,1)}`,qt:`зафарбовано ${on} клітинок із ${n}`,ans:a,post:'%',
+    sol:`<div>Уся фігура — 100%. Клітинок ${n}, тому одна клітинка — 100% : ${n} = ${each}%</div><div class="ln">Зафарбовано ${on} клітинок: ${on} · ${each}% = ${a}%</div>`,hint:`Одна клітинка — це 100% : ${n}`};
+}
+function p2d(p){const d=toDec(p);return{task:'Запиши відсотки десятковим дробом',q:`${p}% = ?`,ans:d,p2d:p,
+  sol:`<div>1% = 1/100 = 0,01. Щоб записати відсотки десятковим дробом, ділимо число відсотків на 100 — переносимо кому на 2 цифри ліворуч</div><div class="ln">${p}% = ${p} : 100 = ${d}</div>`,hint:'Поділи на 100: кома ліворуч на 2 цифри'}}
+function d2p(d){const p=mul(d,'100');return{task:'Запиши у відсотках',q:`${d} = ?%`,ans:p,post:'%',d2p:d,
+  sol:`<div>Щоб записати число у відсотках, множимо його на 100 — переносимо кому на 2 цифри праворуч</div><div class="ln">${d} = ${d} · 100% = ${p}%</div>`,hint:'Помнож на 100: кома праворуч на 2 цифри'}}
+function f2p(n,d,w=0){
+  const N=w*d+n,p=div(mul(S(N),'100'),S(d)),qtxt=w?`${w} ${n}/${d}`:`${n}/${d}`;
+  let h;
+  if(100%d===0){const m=100/d;h=`<div>Зведемо дріб до знаменника 100: чисельник і знаменник помножимо на ${m}</div><div class="ln">${w?`${w} ${n}/${d} = ${N}/${d} = `:''}${N}/${d} = ${N*m}/100 = ${p}%</div>`}
+  else{const dv=div(S(N),S(d));h=`<div>Поділимо чисельник на знаменник, а потім помножимо на 100%</div><div class="ln">${w?`${w} ${n}/${d} = ${N}/${d} = `:''}${N} : ${d} = ${dv} = ${p}%</div>`}
+  return{task:'Запиши у відсотках',q:`${qtxt} = ?%`,ans:p,post:'%',
+    sol:fx(h),hint:'Зведи дріб до знаменника 100 або поділи чисельник на знаменник'};
+}
+function genIdea(L){
+  const t=Math.random();
+  if(L==1)return t<.45?gridTask(1):p2d(R(11,99));
+  if(L==2){if(t<.25)return gridTask(2);if(t<.6){const x=pick(['0,'+R(10,99),'0,'+R(1,9),'0,0'+R(1,9)]);return d2p(x)}return p2d(pick([R(1,9),100,R(10,99)]))}
+  if(L==3){if(t<.45){const [n,d]=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[3,20],[7,20],[11,20],[1,25],[4,25],[7,25],[1,50],[9,50],[13,50]]);return f2p(n,d)}
+    if(t<.75)return p2d(pick([R(101,250),R(1,9)*100,R(1,9)*10+5]));
+    return d2p(pick([R(1,3)+','+R(1,9),R(1,3)+','+R(10,99),'1','2']))}
+  if(t<.3){const [n,d]=pick([[1,8],[3,8],[5,8],[7,8],[1,40],[3,40],[1,16]]);return f2p(n,d)}
+  if(t<.5){const [w,n,d]=pick([[1,1,4],[1,1,2],[2,1,5],[1,3,4],[1,1,20],[3,1,2],[1,7,10]]);return f2p(n,d,w)}
+  if(t<.75)return p2d(pick([R(1,9)+','+R(1,9),R(10,99)+',5','0,'+R(1,9)]));
+  return d2p(pick(['0,'+R(100,999),'0,00'+R(1,9),'0,0'+R(10,99)].map(norm)));
+}
+
+/* ---------- 2. відсоток від числа ---------- */
+function findTask(N,p,{task}={}){
+  const r=pct(N,p),d=toDec(p),one=mul(S(N),'0,01');
+  const quick={'50':`50% — це половина: ${N} : 2 = ${r}`,'25':`25% — це чверть: ${N} : 4 = ${r}`,'10':`10% — це десята частина: ${N} : 10 = ${r}`,'20':`20% — це п’ята частина: ${N} : 5 = ${r}`,'100':`100% — усе число: ${r}`}[S(p)];
+  return{task:task||'Знайди відсоток від числа',q:`${p}% від ${N}`,ans:r,fd:{N,p},
+    sol:`<div>Запишемо відсотки десятковим дробом і помножимо на нього число</div><div class="ln">${p}% = ${d}; &nbsp;${N} · ${d} = ${r}</div><div class="ln nt">Інакше: 1% від ${N} — це ${N} : 100 = ${one}; ${p}% — це ${one} · ${p} = ${r}</div>`+(quick?`<div class="ln nt">${quick}</div>`:''),
+    hint:`${p}% = ${d}. Помнож число на ${d}`};
+}
+function genFind(L){
+  if(L==1){const p=pick([10,50,25,1,20,100]);const step={10:10,50:2,25:4,1:100,20:5,100:1}[p];return findTask(S(step*R(2,p===1?9:40)),p)}
+  if(L==2){for(;;){const p=pick([30,40,60,70,80,90,15,5,2,3,75,35,45]),N=nice(p,10,600,0);if(N&&+N%10===0||N&&p<10)return findTask(N,p)}}
+  if(L==3){const t=R(0,2);
+    if(t==0){for(;;){const p=R(2,99),N=nice(p,10,300,2);if(N&&places(pct(N,p))>0)return findTask(N,p)}}
+    if(t==1){const p=pick([110,120,125,150,200,250,300]),N=nice(p,4,200,1);return findTask(N,p)}
+    const p=R(5,95),N=pick(['8,4','2,5','4,8','12,6','0,6','3,2','7,5','1,8','16,4']);return findTask(N,p)}
+  const t=R(0,2);
+  if(t==0){const p=pick(['12,5','0,5','2,5','7,5','1,5','0,2','37,5','0,1']);let N;for(;;){N=S(R(4,80)*pick([4,8,10,20]));if(places(pct(N,p))<=2)break}return findTask(N,p)}
+  if(t==1){for(;;){const N=S(R(1,20)*100),p=pick([10,20,25,40,50,60,30]),q=pick([10,20,25,50,5]);const a=pct(N,p),r=pct(a,q);if(places(r)>2)continue;
+    return{task:'Обчисли',q:`${q}% від ${p}% від ${N}`,ans:r,
+      sol:`<div>Спершу знайдемо ${p}% від ${N}, потім — ${q}% від результату</div><div class="ln">1) ${N} · ${toDec(p)} = ${a}</div><div class="ln">2) ${a} · ${toDec(q)} = ${r}</div>`,hint:`Спершу знайди ${p}% від ${N}`}}}
+  for(;;){const a=S(R(2,30)*10),b=S(R(2,30)*10),p=R(1,9)*5,q=R(1,9)*5;const x=pct(a,p),y=pct(b,q);if(val(x)<=val(y))continue;const r=sub(x,y);if(places(r)>2)continue;
+    return{task:'На скільки більше?',q:`${p}% від ${a} більше, ніж ${q}% від ${b}, на ?`,ans:r,
+      sol:`<div>Знайдемо обидва числа і віднімемо</div><div class="ln">1) ${p}% від ${a}: ${a} · ${toDec(p)} = ${x}</div><div class="ln">2) ${q}% від ${b}: ${b} · ${toDec(q)} = ${y}</div><div class="ln">3) ${x} − ${y} = ${r}</div>`,hint:'Знайди обидва відсотки, потім віднімай'}}
+}
+
+/* ---------- 3. задачі ---------- */
+const T1=[
+  [(N,p)=>`У класі ${N} учнів, ${p}% з них — дівчата. Скільки дівчат у класі?`,'',[20,40],'учн'],
+  [(N,p)=>`Книжка має ${N} сторінок. Оля прочитала ${p}% книжки. Скільки сторінок прочитала Оля?`,'',[80,400],'стор'],
+  [(N,p)=>`У саду ростуть ${N} дерев, ${p}% з них — яблуні. Скільки яблунь у саду?`,'',[40,300],'дер'],
+  [(N,p)=>`Велосипед коштує ${N} грн. Під час розпродажу його ціну знизили на ${p}%. На скільки гривень знизили ціну?`,'грн',[800,6000],'грн',[10,15,20,25,30,40]],
+  [(N,p)=>`Туристи мали пройти ${N} км і вже пройшли ${p}% маршруту. Скільки кілометрів вони пройшли?`,'км',[20,120],'км'],
+  [(N,p)=>`Площа поля ${N} га, ${p}% поля засіяли пшеницею. Скільки гектарів засіяли пшеницею?`,'га',[40,500],'га'],
+  [(N,p)=>`Маса кавуна ${N} кг, а вода становить ${p}% його маси. Скільки кілограмів води в кавуні?`,'кг',[4,12],'кг',[90,92,94,95,96]],
+  [(N,p)=>`У шкільній бібліотеці ${N} книжок, ${p}% з них — підручники. Скільки підручників у бібліотеці?`,'',[200,2000],'кн'],
+];
+function word1(L){
+  for(let i=0;;i++){const [f,u,[lo,hi],,fixed]=pick(T1);
+    const p=fixed?pick(fixed):L==1?pick([10,20,25,50,30,40,60,75]):pick([15,35,45,65,85,12,5,8,24,36,95,92]);
+    const N=nice(p,lo,hi,u==='кг'||u==='км'||u==='га'?(L==1?0:1):0);if(!N)continue;
+    if(L==1&&+N%(lo>=100?10:1))continue;
+    const r=pct(N,p);
+    return{task:'Розв’яжи задачу',q:f(N,p),words:1,ans:r,post:u?' '+u:'',fd:{N,p},
+      sol:`<div>Треба знайти ${p}% від ${N}. Запишемо відсотки десятковим дробом: ${p}% = ${toDec(p)}</div><div class="ln">${N} · ${toDec(p)} = ${r}${u?' ('+u+')':''}</div><div class="ln nt">Відповідь: ${r}${u?' '+u:''}</div>`,hint:`Знайди ${p}% від ${N}`};}
+}
+function word2(){
+  const t=R(0,4);
+  const mk=(q,ans,u,steps,alt,altMsg,hint)=>({task:'Розв’яжи задачу',q,words:1,ans,post:u?' '+u:'',alt:alt?[[alt,altMsg]]:[],
+    sol:`<div>Розв’язання</div>${steps.map((s,i)=>`<div class="ln">${i+1}) ${s}</div>`).join('')}<div class="ln nt">Відповідь: ${ans}${u?' '+u:''}</div>`,hint});
+  for(;;){
+    if(t==0){const p=pick([15,25,35,40,45,60,65,75]),N=nice(p,80,480,0);if(!N)continue;const a=pct(N,p),r=sub(N,a);
+      return mk(`Книжка має ${N} сторінок. Петрик прочитав ${p}% книжки. Скільки сторінок йому залишилось прочитати?`,r,'',[`${p}% від ${N}: ${N} · ${toDec(p)} = ${a} (стор.) — прочитав`,`${N} − ${a} = ${r} (стор.) — залишилось`],a,'Це кількість прочитаних сторінок, а питають, скільки залишилось','Спершу знайди, скільки прочитано')}
+    if(t==1){const p=pick([10,15,20,25,30,40,35]),N=nice(p,100,3000,0);if(!N||+N%10)continue;const a=pct(N,p),r=sub(N,a);
+      return mk(`Куртка коштувала ${N} грн. Під час розпродажу її ціну знизили на ${p}%. Скільки тепер коштує куртка?`,r,'грн',[`${N} · ${toDec(p)} = ${a} (грн) — знижка`,`${N} − ${a} = ${r} (грн) — нова ціна`],a,'Це знижка, а питають нову ціну','Знайди знижку і відніми її від старої ціни')}
+    if(t==2){const p=pick([5,10,15,20,25,12]),N=nice(p,40,900,0);if(!N)continue;const a=pct(N,p),r=add(N,a);
+      return mk(`Квиток коштував ${N} грн. Потім його ціна зросла на ${p}%. Скільки тепер коштує квиток?`,r,'грн',[`${N} · ${toDec(p)} = ${a} (грн) — на стільки зросла ціна`,`${N} + ${a} = ${r} (грн) — нова ціна`],a,'Це підвищення ціни, а питають нову ціну','Знайди підвищення і додай його до старої ціни')}
+    if(t==3){const p=pick([5,6,8,10,12,15]),N=S(R(5,100)*100),a=pct(N,p),r=add(N,a);
+      return mk(`Мама поклала в банк ${N} грн під ${p}% річних. Скільки грошей буде на рахунку через рік?`,r,'грн',[`${N} · ${toDec(p)} = ${a} (грн) — нарахує банк за рік`,`${N} + ${a} = ${r} (грн) — буде на рахунку`],a,'Це лише нараховані відсотки, а питають, скільки буде на рахунку','Знайди, скільки нарахує банк, і додай до вкладу')}
+    const p=pick([40,45,52,48,55,60]),N=nice(p,20,36,0);if(!N)continue;const a=pct(N,p),r=sub(N,a);
+    return mk(`У класі ${N} учнів, ${p}% з них — дівчата. Скільки хлопців у класі?`,r,'',[`${N} · ${toDec(p)} = ${a} — дівчат`,`${N} − ${a} = ${r} — хлопців`],a,'Це кількість дівчат, а питають про хлопців','Спершу знайди кількість дівчат')}
+}
+function word3(){
+  const t=R(0,3);
+  const mk=(q,ans,u,steps,hint,alt)=>({task:'Розв’яжи задачу',q,words:1,ans,post:u?' '+u:'',alt:alt||[],
+    sol:`<div>Розв’язання</div>${steps.map((s,i)=>`<div class="ln">${i+1}) ${s}</div>`).join('')}<div class="ln nt">Відповідь: ${ans}${u?' '+u:''}</div>`,hint});
+  for(;;){
+    if(t==0){const p=pick([20,25,30,35,40]),q=pick([25,30,35,40,45]),N=S(R(2,20)*20);const a=pct(N,p),b=pct(N,q),r=sub(N,add(a,b));if(places(a)||places(b))continue;
+      return mk(`Туристи мали пройти ${N} км. Першого дня вони пройшли ${p}% шляху, а другого — ${q}% шляху. Скільки кілометрів їм залишилось пройти?`,r,'км',[`${N} · ${toDec(p)} = ${a} (км) — першого дня`,`${N} · ${toDec(q)} = ${b} (км) — другого дня`,`${a} + ${b} = ${add(a,b)} (км) — за два дні`,`${N} − ${add(a,b)} = ${r} (км) — залишилось`],'Знайди, скільки пройшли кожного дня',[[add(a,b),'Це шлях за два дні, а питають, скільки залишилось']])}
+    if(t==1){const p=pick([20,25,30,40,50]),q=pick([20,25,40,50,60]),N=S(R(2,20)*40);const a=pct(N,p),rest=sub(N,a),b=pct(rest,q);if(places(a)||places(b))continue;const r=add(a,b);
+      return mk(`У книжці ${N} сторінок. Першого дня Марійка прочитала ${p}% книжки, а другого — ${q}% решти. Скільки сторінок вона прочитала за два дні?`,r,'',[`${N} · ${toDec(p)} = ${a} (стор.) — першого дня`,`${N} − ${a} = ${rest} (стор.) — решта`,`${rest} · ${toDec(q)} = ${b} (стор.) — другого дня`,`${a} + ${b} = ${r} (стор.) — за два дні`],'«Решта» — це сторінки, що залишились після першого дня',[[add(a,pct(N,q)),`${q}% треба брати від решти, а не від усієї книжки`]])}
+    if(t==2){const p=pick([10,20,25,50]),N=S(R(2,40)*100);const a=pct(N,p),up=add(N,a),b=pct(up,p),r=sub(up,b);if(places(r)>2)continue;
+      return mk(`Ціна товару ${N} грн. Спочатку її підвищили на ${p}%, а потім нову ціну знизили на ${p}%. Скільки коштує товар тепер?`,r,'грн',[`${N} · ${toDec(p)} = ${a} (грн) — підвищення`,`${N} + ${a} = ${up} (грн) — ціна після підвищення`,`${up} · ${toDec(p)} = ${b} (грн) — знижка`,`${up} − ${b} = ${r} (грн) — остаточна ціна`],'Знижку рахують від нової, вже підвищеної ціни',[[N,`Ціна не повернулась до ${N} грн: знижку ${p}% рахують від більшої ціни ${up} грн`]])}
+    const p=pick([15,20,25,30,35,40,45]),N=S(R(2,30)*20);const a=pct(N,p),z=sub(N,a),r=sub(z,a);if(places(a))continue;
+    return mk(`Сплав масою ${N} г містить ${p}% міді, решта — цинк. На скільки грамів цинку в сплаві більше, ніж міді?`,r,'г',[`${N} · ${toDec(p)} = ${a} (г) — міді`,`${N} − ${a} = ${z} (г) — цинку`,`${z} − ${a} = ${r} (г) — на стільки більше`],'Знайди масу міді, потім масу цинку',[[z,'Це маса цинку, а питають, на скільки його більше, ніж міді']])}
+}
+function genWord(L){return L<=2?word1(L):L==3?word2():word3()}
+function gen(level){
+  const mode=st.mode==='all'?pick(['idea','find','word']):st.mode;
+  const g=mode==='idea'?genIdea(level):mode==='find'?genFind(level):genWord(level);
+  return{mode,...g};
+}
+
+/* ---------- стан і інтерфейс ---------- */
+let tmr,cur,input='',ok=0,bad=0,streak=0,locked=false,helped=false;
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const EX={1:'зафарбовано 37 клітинок зі 100; 45% = 0,45; 10% від 70; 50% від 36',2:'0,6 = 60%; 7% = 0,07; 30% від 120; 15% від 60',3:'3/4 = 75%; 125% = 1,25; 7% від 45; 150% від 60; знижка 20% — нова ціна',4:'3/8 = 37,5%; 12,5% від 64; 20% від 30% від 500; другого дня — 40% решти'};
+function drawPad(){
+  const p=$('pad');p.className='pad';
+  p.innerHTML=['7','8','9','0','⌫','4','5','6',',','C','1','2','3','ОК'].map(k=>`<button type="button" data-k="${k}" class="k ${k==='ОК'?'enter wide':/^\d$/.test(k)?'':'op'}" aria-label="${k==='⌫'?'Стерти':k==='C'?'Стерти все':k===','?'Кома':k}">${k}</button>`).join('');
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.k)return;press(b.dataset.k);if(e.detail)b.blur()});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Enter'&&e.target.closest('a,#theme,.chip,.tools button,#reset'))return;
+  if(/^\d$/.test(k))press(k);
+  else if(k===','||k==='.'||k==='б'||k==='ю')press(',');
+  else if(k==='Backspace')press('⌫');
+  else if(k==='Delete'||k==='Escape')press('C');
+  else if(k==='Enter')press('ОК');
+  else return;
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')next();return}
+  if(k==='⌫')input=input.slice(0,-1);
+  else if(k==='C')input='';
+  else if(k==='ОК')return check();
+  else if(k===','){if(!input.includes(','))input+=input===''?'0,':','}
+  else if(input.length<14)input+=k;
+  draw();
+}
+function draw(){
+  const a=$('ans');a.className='ans';
+  const pre=cur.words||cur.qh?'':'<span class="pre">=</span>';
+  a.innerHTML=pre+(input?esc(input):'<span class="ph">число</span>')+(cur.post?`<span class="pre">&nbsp;${esc(cur.post.trim())}</span>`:'');
+}
+function next(){
+  clearTimeout(tmr);cur=gen(st.level);input='';locked=false;helped=false;
+  $('task').textContent=cur.task;
+  $('q').className=cur.words?'words':'';
+  $('q').innerHTML=cur.qh||rich(cur.q);
+  say(cur.qh?'Ціла фігура — це 100%':cur.words?'Що треба знайти? Від якого числа беремо відсотки?':cur.fd?'Запиши відсотки десятковим дробом':'1% — це сота частина');
+  $('sol').className='';$('lvName').textContent=LV[st.level]+' рівень';
+  drawPad();draw();
+}
+const showSol=()=>{$("sol").innerHTML=fx(cur.sol);$('sol').className='on'};
+function diagnose(v){
+  for(const [x,m] of cur.alt||[])if(v===norm(x))return m;
+  const r=val(v)/val(cur.ans);
+  const p=[10,100,1000,10000].find(x=>Math.abs(r-x)<1e-9*x||Math.abs(r-1/x)<1e-9/x);
+  if(cur.p2d!==undefined&&p)return `${cur.p2d}% = ${cur.p2d}/100: ділимо на 100 — кома переноситься на 2 цифри ліворуч`;
+  if(cur.d2p!==undefined&&p)return 'Щоб записати число у відсотках, множимо його на 100: кома праворуч на 2 цифри';
+  if(cur.fd){const {N,p:pp}=cur.fd;if(v===mul(S(N),S(pp)))return `Не забудь: ${pp}% = ${toDec(pp)}, тобто треба множити на ${toDec(pp)}, а не на ${pp}`;
+    if(p)return `Перевір кому: ${pp}% = ${toDec(pp)}`;
+    if(div(S(N),S(pp))===v)return `Відсоток від числа знаходять множенням: ${N} · ${toDec(pp)}`;}
+  if(p)return 'Перевір, де стоїть кома';
+  return '';
+}
+function check(){
+  const a=$('ans');
+  if(!input)return;
+  const v=parseIn(input);
+  if(v===null){say('Запиши число, наприклад 36 або 2,5');return}
+  const right=v===cur.ans,msg=right?'':diagnose(v);
+  const L=st.lv[st.level];
+  locked=true;
+  if(right){
+    draw();a.classList.add('ok');
+    if(!helped){ok++;streak++;L.ok++;if(streak>st.best)st.best=streak}
+    if(input.includes(',')&&/0$/.test(input))say('Правильно! Нулі в кінці дробової частини можна відкинути: '+cur.ans);
+    else say(helped?'Правильно! Наступне — вже без підказки':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(!helped&&streak>=5&&streak%5===0?` Серія ${streak}!`:''));
+    log(true);tmr=setTimeout(next,1100);
+  }else{
+    draw();a.classList.add('bad');void a.offsetWidth;a.classList.add('shake');
+    if(!helped){bad++;streak=0;L.bad++}
+    say((msg||'Не зовсім')+'. Подивись розв’язок і натисни Enter / ОК');
+    showSol();log(false);
+  }
+  save();stats();
+}
+function log(y){const t=cur.qh?cur.qt+' → '+cur.ans+'%':cur.words?cur.q.replace(/^(.{0,60}).*$/,(m,a)=>m.length>60?a+'…':m)+' → '+cur.ans+(cur.post||''):cur.q.includes('?')?cur.q.replace('?',cur.ans):cur.q+' = '+cur.ans;
+  st.hist.unshift({y,t});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+  $('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${rich(h.t)}</span></li>`).join('');
+}
+function setGroup(id,attr,val){for(const b of $(id).querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+const lvInfo=()=>{$('lvEx').innerHTML='Приклади рівня: '+rich(EX[st.level])};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.level=+b.dataset.l;save();setGroup('levels','l',st.level);lvInfo();streak=0;stats();next();if(e.detail)b.blur()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.mode=b.dataset.m;save();setGroup('modes','m',st.mode);next();if(e.detail)b.blur()});
+$('hint').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;say(cur.hint)};
+$('show').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;if(streak){streak=0;stats()}showSol();say('Розбери розв’язок і спробуй записати відповідь сам')};
+$('skip').onclick=e=>{if(e.detail)e.currentTarget.blur();next()};
+$('reset').onclick=e=>{
+  const b=e.target;if(e.detail)b.blur();
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+
+/* тема */
+const root=document.documentElement;
+function setTheme(t,saveIt){
+  root.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Світла тема':'Темна тема';
+  if(saveIt){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+
+setGroup('levels','l',st.level);setGroup('modes','m',st.mode);lvInfo();stats();next();
+}
+</script>
+</body>
+</html>

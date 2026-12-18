@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відношення та пропорції. Тренажер, 6 клас</title>
+<meta name="claude:search" content="Тренажер з математики для 6 класу: відношення чисел і величин, основна властивість пропорції, знаходження невідомого члена пропорції, перевірка пропорції, задачі на прямо й обернено пропорційні величини, поділ числа в даному відношенні, масштаб. Зошит у клітинку, чотири рівні; після помилки показується розвʼязок. Ratios and proportions worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+sup{font-size:.62em; line-height:0}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px; margin-bottom:20px}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.btn.sm{padding:10px 18px; font-size:.95rem; box-shadow:none}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+#task{text-align:center; color:var(--muted); margin:10px 0 4px}
+#q{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ans::after{content:"|"; margin-left:2px; color:var(--muted); animation:blink 1s steps(1) infinite}
+.ans.ok::after,.ans.bad::after{content:""}
+.ph{color:var(--muted); font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+#msg{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+#sol{display:none; background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+#sol.on{display:block}
+#sol>div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.letters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.letters:empty{display:none}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.k.var{min-width:64px; font-style:italic}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.pad .k sup{font-size:.6em}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.f{font:600 1.35rem/1.5 var(--body); color:var(--ink)}
+.f b{color:var(--red)}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+#hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+#hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+#hist .y{color:var(--ok-b); font-weight:600}
+#hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake,.ans::after{animation:none} .k,.chip,.btn{transition:none}}
+[hidden]{display:none!important}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.15}
+.fr>b{font-weight:inherit; min-width:1ch; text-align:center; padding:0 .12em}
+.fr>i{display:block; align-self:stretch; height:2px; background:currentColor; margin:2px 0}
+#q .fr{font-size:.85em}
+#sol .fr,#msg .fr,#hist .fr{font-size:.95em}
+.lvex .fr,.note .fr{font-size:.85em}
+.fr>b{padding:0 .25em}
+.qbox{display:inline-block; min-width:1.4em; border:2px dashed var(--line); border-radius:8px; color:var(--muted); margin:0 .2em}
+.ans{display:flex; align-items:center; justify-content:center; gap:.3em; flex-wrap:wrap}
+.ans .eqs{color:var(--muted); margin-right:.2em}
+.fld{font:inherit; color:var(--ink); background:var(--card); border:2px dashed var(--line); border-radius:8px; min-width:2.4em; min-height:1.35em; padding:0 .25em; cursor:pointer; line-height:1.2}
+.fr .fld{min-width:2.4em}
+.fld.act{border-style:solid; border-color:var(--ink); box-shadow:0 0 0 3px var(--grid)}
+.ans.ok .fld,.ans.bad .fld{border-style:solid; background:transparent}
+.pad.cmp{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:360px}
+.pad.cmp .k{font-size:2rem; min-height:64px}
+.k.wide{grid-column:span 2}
+.f{font:500 1.05rem/1.5 var(--body); margin-bottom:4px}
+.f b{font-weight:600}
+.ans .ph{font-size:.7em}
+</style>
+<style>
+.vx{font-style:italic; font-weight:600}
+#sol .ln{margin:3px 0}
+#sol .ln+.ln{margin-top:6px}
+#sol .why{color:var(--muted); font-size:.95rem; margin:6px 0 2px}
+s.cx{text-decoration:line-through; text-decoration-color:var(--red); text-decoration-thickness:2px; color:var(--muted)}
+.k.next{grid-column:1/-1}
+.ans::after{content:none}
+#q.words{font:500 clamp(1.05rem,3.4vw,1.35rem)/1.55 var(--body); text-align:left; max-width:640px; margin:0 auto}
+.pad.yn{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:320px}
+.pad.yn .k{min-height:60px}
+.ans .un{color:var(--muted); margin-left:.25em; font-size:.75em}
+.ans .eqs.sm{font-size:.75em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Відношення та пропорції</h1>
+  <p class="sub">Тренажер, 6 клас, математика. Відношення чисел і величин, основна властивість пропорції, знаходження невідомого члена пропорції, задачі на пропорційні величини, поділ у даному відношенні, масштаб. Відповідь скорочуй до кінця, мішане число пиши так: ціла частина ліворуч, дріб праворуч. Між клітинками переходь стрілками, пробілом або «/», Enter — перевірити.</p>
+
+  <section class="panel" aria-label="Налаштування">
+    <div class="row" id="levels" role="group" aria-label="Рівень">
+      <span class="lab">Рівень</span>
+      <button class="chip" type="button" data-l="1">Початковий</button>
+      <button class="chip" type="button" data-l="2">Середній</button>
+      <button class="chip" type="button" data-l="3">Достатній</button>
+      <button class="chip" type="button" data-l="4">Високий</button>
+    </div>
+    <div class="row" id="modes" role="group" aria-label="Тип завдань">
+      <span class="lab">Тип</span>
+      <button class="chip" type="button" data-m="rel">Відношення</button>
+      <button class="chip" type="button" data-m="prop">Пропорції</button>
+      <button class="chip" type="button" data-m="word">Задачі</button>
+      <button class="chip" type="button" data-m="all">Змішано</button>
+    </div>
+    <p class="lvex" id="lvEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Завдання">
+    <div class="pills">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName">Початковий рівень</span>
+    </div>
+    <div id="task">Знайди відношення</div>
+    <div id="q"></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+    <div id="msg"></div>
+    <div id="sol"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button class="btn ghost sm" id="hint" type="button">Підказка</button>
+      <button class="btn ghost sm" id="show" type="button">Показати розв’язок</button>
+      <button class="btn ghost sm" id="skip" type="button">Наступне</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Правила">
+    <h2 class="part">Правила</h2>
+    <div class="f"><b>Відношення</b> двох чисел — їхня частка: <span class="fr"><b>a</b><i></i><b>b</b></span>. Воно показує, у скільки разів одне число більше за інше або яку частину одне становить від іншого. Величини спершу виражають <b>в однакових одиницях</b>.</div>
+    <div class="f"><b>Пропорція</b> — рівність двох відношень: a : b = c : d. Числа a і d — <b>крайні</b> члени, b і c — <b>середні</b>.</div>
+    <div class="f"><b>Основна властивість пропорції:</b> добуток крайніх членів дорівнює добутку середніх: a · d = b · c.</div>
+    <div class="f"><b>Невідомий крайній член</b> = добуток середніх : відомий крайній; <b>невідомий середній</b> = добуток крайніх : відомий середній.</div>
+    <div class="f"><b>Прямо пропорційні</b> величини: одна збільшується в кілька разів — і друга збільшується в стільки ж разів. <b>Обернено пропорційні</b>: одна збільшується — інша зменшується в стільки ж разів.</div>
+    <p class="note" id="ruleEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Мої успіхи" style="margin-bottom:60px">
+    <h2 class="part">Мої успіхи</h2>
+    <div class="stats">
+      <div><b id="sOk">0</b><small>правильно</small></div>
+      <div><b id="sBad">0</b><small>помилок</small></div>
+      <div><b id="sAcc">–</b><small>точність</small></div>
+      <div><b id="sBest">0</b><small>рекорд серії</small></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <ul id="hist"></ul>
+    <button class="link" id="reset" type="button">Скинути весь прогрес</button>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='proportsii-v1';
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'rel',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+if(!Array.isArray(st.hist)||st.hist.some(h=>!h||typeof h.h!=='string'))st.hist=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- запис ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=(n,d)=>`<span class="fr"><b>${n}</b><i></i><b>${d}</b></span>`;
+const MX=(w,n,d)=>n?`${w}${F(n,d)}`:`${w}`;
+const rich=t=>esc(t).replace(/(\d+) (\d+)\/(\d+)/g,(_,w,n,d)=>MX(w,n,d)).replace(/(\d+)\/(\d+)/g,(_,n,d)=>F(n,d)).replace(/\bx\b/g,'<span class="vx">x</span>');
+const say=t=>{$('msg').innerHTML=rich(t)};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const M='−',X='<span class="vx">x</span>',QB='<span class="qbox">?</span>';
+const SIGN=(a,b)=>a<b?'<':a>b?'>':'=';
+const sg=s=>s==='<'?'&lt;':s==='>'?'&gt;':s;
+
+/* ---------- числа ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const Lc=(a,b)=>a/gcd(a,b)*b;
+const pf=n=>{const r=[];for(let p=2;p*p<=n;p++)while(n%p===0){r.push(p);n/=p}if(n>1)r.push(n);return r};
+const dot=a=>a.join(' · ');
+// число {w, n, d}: значення (w·d + n)/d
+const mk=(w,n,d)=>({w,n,d});
+const NN=x=>x.w*x.d+x.n;
+const fromN=(v,d)=>mk(Math.floor(v/d),v%d,d);
+const fromQ=(p,q)=>{const g=gcd(p,q);return fromN(p/g,q/g)};
+const plus=(a,b)=>fromQ(NN(a)*b.d+NN(b)*a.d,a.d*b.d);
+const minus=(a,b)=>fromQ(NN(a)*b.d-NN(b)*a.d,a.d*b.d);
+const T=x=>x.w&&x.n?`${x.w} ${x.n}/${x.d}`:x.w?`${x.w}`:`${x.n}/${x.d}`;
+const H=x=>x.w&&x.n?MX(x.w,x.n,x.d):x.w?`${x.w}`:x.n?F(x.n,x.d):'0';
+const cop=d=>{for(;;){const n=R(1,d-1);if(gcd(n,d)===1)return n}};
+const frr=d=>mk(0,cop(d),d);
+const mixr=(d,w0,w1)=>mk(R(w0,w1),cop(d),d);
+// пара знаменників: mult — один ділиться на інший, cop — взаємно прості, com — мають спільний дільник
+function dpair(kind,max,lmax=1e9){
+  for(;;){let a,b;
+    if(kind==='mult'){a=R(2,6);b=a*R(2,3)}
+    else{a=R(2,max);b=R(2,max);if(a===b)continue;const g=gcd(a,b);
+      if(kind==='cop'&&g!==1)continue;
+      if(kind==='com'&&(g===1||a%b===0||b%a===0))continue}
+    if(b>max||Lc(a,b)>lmax)continue;
+    return Math.random()<.5?[a,b]:[b,a]}
+}
+// пояснення спільного знаменника
+function lcdWhy(ds,L){
+  const u=[...new Set(ds)].sort((a,b)=>a-b);
+  const rest=u.filter(x=>x!==L);
+  let s=u.includes(L)?`Спільний знаменник — ${L}, бо ${L} ділиться на ${rest.join(' і ')}`:`Спільний знаменник — НСК(${u.join(', ')}) = ${L}`;
+  return s+'. Додатков'+(rest.length>1?'і множники':'ий множник')+': '+rest.map(x=>`${L} : ${x} = ${L/x}`).join(', ');
+}
+
+/* ---------- додавання і віднімання ---------- */
+// два числа з однаковими знаменниками (як у 5 класі): {h, why, r}
+function two(A,op,B){
+  const d=A.d,r=fromN(op==='+'?NN(A)+NN(B):NN(A)-NN(B),d);
+  let h=`${H(A)} ${op} ${H(B)}`,why='';
+  if(!A.w&&!B.w&&A.n&&B.n){
+    const v=op==='+'?A.n+B.n:A.n-B.n;
+    h+=` = ${F(`${A.n} ${op} ${B.n}`,d)} = ${F(v,d)}`;
+    if(v>=d)h+=` = ${H(r)}`;
+    why='Чисельники '+(op==='+'?'додаємо':'віднімаємо')+', знаменник лишається той самий'+(v>=d?'. Неправильний дріб перетворюємо на мішане число':'');
+    return{h,why,r};
+  }
+  if(op==='+'){
+    const W=A.w+B.w,n=A.n+B.n,ws=[A.w,B.w].filter(v=>v),ns=[A.n,B.n].filter(v=>v);
+    const wS=ws.length>1?`(${A.w} + ${B.w})`:`${W}`,nS=ns.length>1?`(${F(A.n,d)} + ${F(B.n,d)})`:F(n,d);
+    if(ws.length>1||ns.length>1||!A.w)h+=` = ${wS} + ${nS}`;
+    if(ns.length>1&&n<d)h+=` = ${MX(W,n,d)}`;
+    else if(ns.length>1)h+=` = ${W} + ${F(n,d)}`+(n===d?` = ${W} + 1 = ${W+1}`:` = ${W} + ${MX(1,n-d,d)} = ${MX(W+1,n-d,d)}`);
+    else h+=` = ${MX(W,n,d)}`;
+    why=n>=d?'Додаємо окремо цілі й дробові частини. Дробова частина вийшла неправильним дробом — виділяємо з неї цілу частину':'Додаємо окремо цілі частини і окремо дробові частини';
+    return{h,why,r};
+  }
+  let a=A;
+  if(A.n<B.n){
+    a=mk(A.w-1,A.n+d,A.d);
+    h+=` = ${a.w?MX(a.w,a.n,d):F(a.n,d)} ${M} ${H(B)}`;
+    why=A.n?`Дробова частина зменшуваного менша, тому беремо 1 цілу: ${T(A)} = ${a.w?a.w+' ':''}${a.n}/${d}`:`Записуємо ціле число як мішане: ${A.w} = ${a.w?a.w+' ':''}${d}/${d}`;
+  }else why='Віднімаємо окремо цілі частини і окремо дробові частини';
+  if(!a.w&&!B.w){h+=` = ${F(`${a.n} ${M} ${B.n}`,d)} = ${F(a.n-B.n,d)}`;return{h,why,r}}
+  const wS=B.w?`(${a.w} ${M} ${B.w})`:`${a.w}`,nS=B.n?`(${F(a.n,d)} ${M} ${F(B.n,d)})`:a.n?F(a.n,d):'';
+  h+=` = ${wS}`+(nS?` + ${nS}`:'')+` = ${H(r)}`;
+  return{h,why,r};
+}
+// A ± B з різними знаменниками: {h, notes, fin, traps}
+function addCore(A,op,B){
+  const L=Lc(A.d,B.d),ka=L/A.d,kb=L/B.d,A2=mk(A.w,A.n*ka,L),B2=mk(B.w,B.n*kb,L);
+  const s=two(A2,op,B2),r=s.r,fin=fromQ(NN(r),L),g=r.n?gcd(r.n,L):1;
+  let h=(H(A)+H(B)===H(A2)+H(B2)?'':`${H(A)} ${op} ${H(B)} = `)+s.h;
+  if(g>1)h+=` = ${H(fin)}`;
+  const ds=[A,B].filter(x=>x.n).map(x=>x.d),notes=[];
+  if(new Set(ds).size>1)notes.push(lcdWhy(ds,L));
+  notes.push(s.why+(g>1?(r.w?'. Дробову частину скорочуємо на ':'. Дріб скорочуємо на ')+g:''));
+  // типові помилки: [чисельник, знаменник, повідомлення]
+  const t=[],cv=op==='+'?NN(A2)+NN(B2):NN(A2)-NN(B2),push=(p,q,m)=>{if(p>0&&q>0)t.push([p,q,m])};
+  if(!A.w&&!B.w){
+    push(op==='+'?A.n+B.n:A.n-B.n,op==='+'?A.d+B.d:A.d-B.d,op==='+'?'Знаменники не додають! Спершу зведи дроби до спільного знаменника':'Знаменники не віднімають! Спершу зведи дроби до спільного знаменника');
+    push(op==='+'?A.n+B.n:A.n-B.n,L,'Не забудь помножити чисельники на додаткові множники');
+    if(A.n&&B.n)push(op==='+'?A.n*kb+B.n*ka:A.n*kb-B.n*ka,L,'Переплутано додаткові множники: для кожного дробу це НСК : його знаменник');
+  }else{
+    if(op==='+'&&A2.n+B2.n>=L)push(cv-L,L,'Не забудь додати до цілих ту 1 цілу, що виділили з дробової частини');
+    if(op===M&&A2.n<B2.n){
+      push(cv+L,L,'Позичили 1 цілу — тож цілу частину зменшуваного треба зменшити на 1');
+      if(A2.n)push((A2.w-B2.w)*L+(B2.n-A2.n),L,'Від меншої дробової частини не можна відняти більшу, переставляти їх не можна. Позич 1 цілу');
+    }
+    const raw=op==='+'?A.n+B.n:A.n-B.n;
+    if(raw>=0)push((op==='+'?A.w+B.w:A.w-B.w)*L+raw,L,'Не забудь помножити чисельники на додаткові множники');
+  }
+  return{h,notes,fin,traps:t.filter(x=>x[0]*fin.d!==NN(fin)*x[1])};
+}
+
+/* ---------- множення і ділення ---------- */
+const nat=n=>mk(n,0,1);
+const isMix=x=>!!(x.w&&x.n);
+const imp=x=>x.d===1?`${NN(x)}`:F(NN(x),x.d);                       // неправильним дробом
+const impR=x=>x.d===1?F(1,NN(x)):NN(x)===1?`${x.d}`:F(x.d,NN(x));     // обернене число
+const mulQ=(a,b)=>fromQ(NN(a)*NN(b),a.d*b.d);
+const divQ=(a,b)=>fromQ(NN(a)*b.d,a.d*NN(b));
+const opQ=(a,o,b)=>o==='·'?mulQ(a,b):divQ(a,b);
+const big=x=>x.d>60||NN(x)>720;
+// добуток / частка кількох чисел: {h, notes, fin}
+function mulCore(xs,ops){
+  const join=f=>xs.map((x,i)=>(i?` ${ops[i-1]} `:'')+f(x,i)).join('');
+  let h=join(x=>H(x));const notes=[];
+  if(xs.some(isMix)){h+=' = '+join(x=>imp(x));notes.push('Мішані числа записуємо неправильними дробами')}
+  const inv=i=>i>0&&ops[i-1]===':';
+  if(ops.includes(':')){h+=' = '+xs.map((x,i)=>(i?' · ':'')+(inv(i)?impR(x):imp(x))).join('');notes.push('Ділення замінюємо множенням на число, обернене до дільника')}
+  const Nn=xs.map((x,i)=>inv(i)?x.d:NN(x));let Dd=xs.map((x,i)=>inv(i)?NN(x):x.d).filter(v=>v!==1);if(!Dd.length)Dd=[1];
+  h+=' = '+F(Nn.join(' · '),Dd.join(' · '));
+  const cut=[];let ch=true;
+  while(ch){ch=false;for(let i=0;i<Nn.length;i++)for(let j=0;j<Dd.length;j++){const g=gcd(Nn[i],Dd[j]);if(g>1){cut.push(`${Nn[i]} і ${Dd[j]} — на ${g}`);Nn[i]/=g;Dd[j]/=g;ch=true}}}
+  if(cut.length)h+=' = '+F(Nn.join(' · '),Dd.join(' · '));
+  const pn=Nn.reduce((a,b)=>a*b,1),pd=Dd.reduce((a,b)=>a*b,1);
+  if(pd===1)h+=` = ${pn}`;
+  else{if(Nn.length>1||Dd.length>1)h+=' = '+F(pn,pd);if(pn>pd)h+=' = '+H(fromN(pn,pd))}
+  notes.push('Чисельник множимо на чисельник, знаменник — на знаменник'+(cut.length?'. Спершу скорочуємо: '+cut.join(', '):'')+(pd>1&&pn>pd?'. Неправильний дріб перетворюємо на мішане число':''));
+  return{h,notes,fin:fromQ(pn,pd)};
+}
+const ADD={FL:['w','n','d'],need:'red'};
+const notesH=ns=>ns.map(t=>`<div class="why">${rich(t)}</div>`).join('');
+const keep=(t,fin)=>t.filter(x=>x[0]>0&&x[1]>0&&x[0]*fin.d!==NN(fin)*x[1]);
+
+const fmt=n=>n>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(n);
+const nN=x=>NN(x)/x.d;
+const plain=x=>x.d===1&&!x.n;   // натуральне число
+
+/* ---------- відношення ---------- */
+function relNum(a,b,form){
+  const ans=fromQ(a,b),g=gcd(a,b);
+  const qh=form==='times'?`У скільки разів ${a} більше, ніж ${b}?`:form==='part'?`Яку частину число ${a} становить від числа ${b}?`:`Знайди відношення числа ${a} до числа ${b}`;
+  const why=form==='times'?`Щоб дізнатися, у скільки разів одне число більше за інше, ділимо більше на менше`:form==='part'?`Щоб дізнатися, яку частину одне число становить від іншого, ділимо перше на друге`:`Відношення ${a} до ${b} — це частка ${a} : ${b}. Записуємо її дробом і скорочуємо на НСД(${a}, ${b}) = ${g}`;
+  let h=`${a} : ${b} = ${F(a,b)}`;if(g>1)h+=` = ${F(`${a} : ${g}`,`${b} : ${g}`)} = ${ans.d===1?NN(ans):F(a/g,b/g)}`;else if(ans.d===1)h+=` = ${NN(ans)}`;
+  return{kind:'rel',words:1,FL:['w','n','d'],need:'any',act:form==='times'?'w':'n',qh,ans,
+    traps:keep([[b,a,'Відношення першого числа до другого — це перше число, поділене на друге, а не навпаки']],ans),
+    sol:`<div class="why">${rich(why)}</div><div class="ln">${h}</div>`,
+    hint:form==='times'?`Поділи ${a} на ${b}`:`Поділи ${a} на ${b} і скороти дріб`,hh:`${a} : ${b} = ${H(ans)}`};
+}
+function relFr(A,B){
+  const c=mulCore([A,B],[':']),qh=`${H(A)} : ${H(B)}`;
+  return{kind:'relf',FL:['w','n','d'],need:'any',act:'n',qh,ans:c.fin,
+    traps:keep([[NN(A)*NN(B),A.d*B.d,'Відношення — це частка: ділене множимо на число, обернене до дільника'],[A.d*NN(B),NN(A)*B.d,'Ділене не перевертаємо — множимо його на число, обернене до дільника (другого числа)']],c.fin),
+    sol:notesH(c.notes)+`<div class="ln">${c.h}</div>`,
+    hint:'Поділи перше число на друге: помнож на число, обернене до другого',hh:`${qh} = ${H(c.fin)}`};
+}
+const UN=[['см','м',100,'1 м = 100 см'],['г','кг',1000,'1 кг = 1000 г'],['хв','год',60,'1 год = 60 хв'],['мм','см',10,'1 см = 10 мм'],['с','хв',60,'1 хв = 60 с'],['дм','м',10,'1 м = 10 дм'],['кг','ц',100,'1 ц = 100 кг']];
+function relUnit(){
+  for(;;){const[u1,u2,k,rule]=pick(UN),b=R(1,5),a=R(2,b*k*2);if(a%k===0)continue;
+    const big=b*k,ans=fromQ(a,big);if(ans.d>40||ans.d===1||NN(ans)>40)continue;
+    const first=Math.random()<.5,qh=first?`Знайди відношення ${a} ${u1} до ${b} ${u2}`:`Знайди відношення ${b} ${u2} до ${a} ${u1}`;
+    const p=first?a:big,q=first?big:a,res=fromQ(p,q),g=gcd(p,q);
+    const h=`${p} : ${q} = ${F(p,q)}`+(g>1?` = ${q/g===1?p/g:F(p/g,q/g)}`:'');
+    return{kind:'rel',words:1,FL:['w','n','d'],need:'any',act:'n',qh,ans:res,
+      traps:keep([[first?a:b,first?b:a,'Спершу вирази обидві величини в однакових одиницях'],[q,p,'Відношення першої величини до другої — це перша, поділена на другу']],res),
+      sol:`<div class="why">${rich(`Виражаємо величини в однакових одиницях: ${rule}, тому ${b} ${u2} = ${big} ${u1}`)}</div><div class="ln">${h}</div>`,
+      hint:`Переведи ${u2} у ${u1}: ${rule}`,hh:`${first?a+' '+u1:b+' '+u2} : ${first?b+' '+u2:a+' '+u1} = ${H(res)}`}}
+}
+function genRel(L){
+  const r=Math.random(),base=m=>{for(;;){const p=R(1,m),q=R(1,m);if(p!==q&&gcd(p,q)===1)return[p,q]}};
+  if(L==1){if(r<.4){const[p,q]=base(6),k=R(2,9);return relNum(p*k,q*k,'rel')}
+    if(r<.7){const b=R(2,12),k=R(2,9);return relNum(b*k,b,'times')}
+    for(;;){const[p,q]=base(9);if(p>=q)continue;const k=R(2,8);return relNum(p*k,q*k,'part')}}
+  if(L==2){if(r<.6){for(;;){const[p,q]=base(12),k=R(4,15);if(p*k<=200&&q*k<=200)return relNum(p*k,q*k,'rel')}}
+    for(;;){const[p,q]=base(15);if(p>=q)continue;const k=R(3,12);return relNum(p*k,q*k,'part')}}
+  const fx=()=>Math.random()<.25?nat(R(2,9)):frr(R(2,12));
+  if(L==3)for(;;){const A=fx(),B=fx();if(plain(A)&&plain(B))continue;if(NN(A)*B.d===NN(B)*A.d)continue;const f=divQ(A,B);if(f.d>40||NN(f)>60)continue;return relFr(A,B)}
+  if(r<.6)return relUnit();
+  for(;;){const A=Math.random()<.6?mixr(R(2,9),1,3):frr(R(2,12)),B=mixr(R(2,9),1,4);const f=divQ(A,B);if(f.d>40||NN(f)>60||NN(f)===0)continue;return relFr(A,B)}
+}
+
+/* ---------- пропорції ---------- */
+// t — чотири члени a : b = c : d, u — індекс невідомого
+function propSolve(t,u,fform){
+  const ext=u===0||u===3,o=ext?3-u:3-u; // інший член з тієї ж пари
+  const p1=ext?t[1]:t[0],p2=ext?t[2]:t[3],other=t[o];
+  const ans=divQ(mulQ(p1,p2),other);
+  const show=t.map((x,i)=>i===u?X:H(x));
+  const qh=fform?`${F(show[0],show[1])} = ${F(show[2],show[3])}`:`${show[0]} : ${show[1]} = ${show[2]} : ${show[3]}`;
+  const prod=ext?`${X} · ${H(other)} = ${H(p1)} · ${H(p2)}`:`${H(other)} · ${X} = ${H(p1)} · ${H(p2)}`;
+  let line;
+  if([p1,p2,other].every(plain)){const a=NN(p1),b=NN(p2),c=NN(other),g=gcd(a*b,c);
+    line=`${X} = ${F(`${a} · ${b}`,c)}`+(gcd(a,c)>1||gcd(b,c)>1?(()=>{let A=a,B=b,C=c,g1=gcd(A,C);A/=g1;C/=g1;const g2=gcd(B,C);B/=g2;C/=g2;return ` = ${F(`${A} · ${B}`,C)}`})():'')+` = ${H(ans)}`;}
+  else line=`${X} = `+mulCore([p1,p2,other],['·',':']).h;
+  const rule=ext?'Невідомий крайній член дорівнює добутку середніх членів, поділеному на відомий крайній член':'Невідомий середній член дорівнює добутку крайніх членів, поділеному на відомий середній член';
+  const w1=divQ(mulQ(other,p1),p2),w2=divQ(mulQ(other,p2),p1);
+  return{kind:'prop',eq:1,FL:['w','n','d'],need:'red',act:'w',qh,ans,
+    traps:keep([[NN(w1),w1.d,'Добуток крайніх членів дорівнює добутку середніх. Перевір, які члени крайні, а які середні'],[NN(w2),w2.d,'Добуток крайніх членів дорівнює добутку середніх. Перевір, які члени крайні, а які середні']],ans),
+    sol:`<div>${fform?'Пропорцію a/b = c/d можна записати як a : b = c : d. ':''}Основна властивість пропорції: добуток крайніх членів дорівнює добутку середніх</div><div class="ln">${prod}</div><div class="why">${rule}</div><div class="ln">${line}</div>`,
+    hint:'Скористайся основною властивістю пропорції: добуток крайніх членів дорівнює добутку середніх',hh:`${qh};&nbsp; ${X} = ${H(ans)}`};
+}
+function propCheck(t,fform){
+  const L=mulQ(t[0],t[3]),Rr=mulQ(t[1],t[2]),yes=NN(L)*Rr.d===NN(Rr)*L.d;
+  const s=t.map(H),qh=fform?`${F(s[0],s[1])} = ${F(s[2],s[3])}`:`${s[0]} : ${s[1]} = ${s[2]} : ${s[3]}`;
+  return{kind:'chk',qh,ans:yes?'Так':'Ні',
+    sol:`<div>Перевіряємо основну властивість: порівнюємо добуток крайніх і добуток середніх членів</div><div class="ln">${s[0]} · ${s[3]} = ${H(L)};&nbsp; ${s[1]} · ${s[2]} = ${H(Rr)}</div><div class="why">${yes?'Добутки рівні — пропорція правильна':'Добутки різні — пропорція неправильна'}</div>`,
+    hint:'Порівняй добуток крайніх членів із добутком середніх',hh:`${qh} — ${yes?'так':'ні'}`};
+}
+function genProp(L){
+  const r=Math.random(),N=n=>nat(n);
+  const intT=(m,kmax)=>{for(;;){const a=R(1,m),b=R(1,m);if(a===b)continue;const k=R(2,kmax);return[N(a),N(b),N(a*k),N(b*k)]}};
+  const shuffle4=t=>{const v=R(0,3);return v===0?t:v===1?[t[2],t[3],t[0],t[1]]:v===2?[t[1],t[0],t[3],t[2]]:[t[0],t[2],t[1],t[3]]};
+  if(L==1){
+    if(r<.3){const t=shuffle4(intT(9,6));if(Math.random()<.5){t[3]=N(NN(t[3])+pick([-1,1]))}if(NN(t[3])<1)t[3]=N(2);return propCheck(t,false)}
+    for(;;){const t=shuffle4(intT(9,6));if(t.some(x=>NN(x)>60))continue;return propSolve(t,R(0,3),false)}}
+  if(L==2){
+    if(r<.25){const t=shuffle4(intT(15,8));if(Math.random()<.5){const i=R(0,3);t[i]=N(NN(t[i])+1)}const f=Math.random()<.5;return propCheck(t,f)}
+    for(;;){const t=[0,0,0,0].map(()=>N(R(2,30))),u=R(0,3),p=propSolve(t,u,Math.random()<.5);if(p.ans.d>12||NN(p.ans)>200)continue;return p}}
+  const term=(mx)=>{const v=Math.random();return v<.3?N(R(2,12)):v<.7||!mx?frr(R(2,10)):mixr(R(2,8),1,4)};
+  if(L==3){
+    if(r<.2){for(;;){const a=term(0),b=term(0),k=pick([N(2),N(3),frr(R(2,5))]);let t=[a,b,mulQ(a,k),mulQ(b,k)];if(Math.random()<.5)t[3]=plus(t[3],frr(R(2,5)));return propCheck(shuffle4(t),false)}}
+    for(;;){const t=[term(0),term(0),term(0),term(0)],u=R(0,3);if(t.filter((x,i)=>i!==u).every(plain))continue;const p=propSolve(t,u,false);if(p.ans.d>40||NN(p.ans)>300)continue;return p}}
+  for(;;){const t=[term(1),term(1),term(1),term(1)],u=R(0,3);if(!t.some((x,i)=>i!==u&&isMix(x)))continue;const p=propSolve(t,u,false);if(p.ans.d>40||NN(p.ans)>300)continue;return p}
+}
+
+/* ---------- задачі ---------- */
+function wordTask(text,ans,unit,why,lines,traps,hint){
+  return{kind:'word',words:1,FL:['w'],need:'red',act:'w',unit,qh:text,ans:nat(ans),
+    traps:traps.filter(x=>x[0]!==ans&&x[0]>0&&Number.isFinite(x[0])).map(x=>[x[0],1,x[2]]),
+    sol:why.map(t=>`<div class="why">${rich(t)}</div>`).join('')+lines.map(l=>`<div class="ln">${l}</div>`).join(''),hint,hh:`${esc(text.length>60?text.slice(0,58)+'…':text)} <b>${fmt(ans)} ${unit}</b>`};
+}
+// прямо пропорційні
+function direct(){
+  const T=[
+    (a,b,u)=>[`${a} кг ${pick(['яблук','груш','цукерок','черешень','печива'])} коштують ${a*u} грн. Скільки коштують ${b} кг?`,'грн','кг','грн',[15,90]],
+    (a,b,u)=>[`За ${a} год автомобіль проїхав ${a*u} км. Яку відстань він проїде за ${b} год з тією самою швидкістю?`,'км','год','км',[40,90]],
+    (a,b,u)=>[`Принтер за ${a} хв друкує ${a*u} сторінок. Скільки сторінок він надрукує за ${b} хв?`,'стор.','хв','стор.',[8,30]],
+    (a,b,u)=>[`Для ${a} однакових пиріжків потрібно ${a*u} г борошна. Скільки грамів борошна потрібно для ${b} таких пиріжків?`,'г','шт.','г',[20,60]]];
+  const tp=pick(T),[lo,hi]=tp(1,1,1)[4];
+  for(;;){const a=R(2,9),b=R(2,12),u=R(lo,hi);if(a===b)continue;const[text,unit,q1,q2]=tp(a,b,u);const p=a*u,ans=b*u;
+    const wrong=a*p/b;
+    return wordTask(text,ans,unit,[`Величини прямо пропорційні: у скільки разів більше ${q1==='шт.'?'пиріжків':q1==='кг'?'кілограмів':q1==='год'?'годин':'хвилин'}, у стільки ж разів більше ${q2==='грн'?'вартість':q2==='км'?'відстань':q2==='г'?'борошна':'сторінок'}. Складаємо пропорцію`],
+      [`${a} ${q1} — ${p} ${q2}`,`${b} ${q1} — ${X} ${q2}`,`${a} : ${b} = ${p} : ${X}`,`${X} = ${F(`${b} · ${p}`,a)} = ${ans}`],
+      [[wrong,1,'Величини прямо пропорційні: одна збільшується — і друга збільшується в стільки ж разів']],'Склади пропорцію: відношення однієї величини дорівнює відношенню другої')}
+}
+// обернено пропорційні
+function inverse(){
+  const T=[
+    (n1,t1,n2)=>[`${n1} робітників виконують роботу за ${t1} днів. За скільки днів виконають цю роботу ${n2} робітників, працюючи з такою самою продуктивністю?`,'дн.','робітників','днів'],
+    (n1,t1,n2)=>[`Зі швидкістю ${n1} км/год автомобіль проходить шлях за ${t1} год. За скільки годин він пройде цей шлях зі швидкістю ${n2} км/год?`,'год','швидкість','час'],
+    (n1,t1,n2)=>[`${n1} однакових насосів викачують воду з басейну за ${t1} год. За скільки годин викачають воду ${n2} таких насосів?`,'год','насосів','годин'],
+    (n1,t1,n2)=>[`На деяку суму грошей купили ${t1} зошитів по ${n1} грн. Скільки зошитів по ${n2} грн можна купити на ці гроші?`,'шт.','ціна','кількість']];
+  const k=R(0,3),tp=T[k];
+  for(;;){let n1,n2,t1;
+    if(k===1){n1=R(4,9)*10;n2=R(4,9)*10;t1=R(2,9)}else if(k===3){n1=R(4,30);n2=R(4,30);t1=R(2,24)}else{n1=R(2,12);n2=R(2,12);t1=R(2,30)}
+    if(n1===n2||(n1*t1)%n2)continue;const ans=n1*t1/n2;if(ans<2||ans>120)continue;
+    const[text,unit,q1,q2]=tp(n1,t1,n2);
+    return wordTask(text,ans,unit,[`Величини обернено пропорційні: ${q1==='швидкість'?'швидкість':q1==='ціна'?'ціна':'кількість '+q1} збільшується в кілька разів — ${q2==='час'?'час':q2==='кількість'?'кількість зошитів':'кількість '+q2} зменшується в стільки ж разів. Відношення першої величини дорівнює оберненому відношенню другої`],
+      [`${n1} : ${n2} = ${X} : ${t1}`,`${X} = ${F(`${n1} · ${t1}`,n2)} = ${ans}`],
+      [[n2*t1/n1,1,'Величини обернено пропорційні: одна збільшується — інша зменшується в стільки ж разів']],'Визнач, прямо чи обернено пропорційні величини')}
+}
+function ratioDiv(three){
+  for(;;){
+    if(three){const ps=[R(1,5),R(2,6),R(3,8)].sort((a,b)=>a-b);if(new Set(ps).size<3)continue;const s=ps[0]+ps[1]+ps[2],u=R(2,9),N=s*u,ans=ps[2]*u;
+      return wordTask(`Периметр трикутника дорівнює ${N} см, а його сторони відносяться як ${ps.join(' : ')}. Знайди довжину найбільшої сторони.`,ans,'см',[`Периметр складається з ${ps.join(' + ')} = ${s} однакових частин`],
+        [`Одна частина: ${N} : ${s} = ${u} см`,`Найбільша сторона: ${u} · ${ps[2]} = ${ans} см`],[[u,1,'Це лише одна частина. Помнож її на кількість частин'],[ps[0]*u,1,'Потрібна найбільша сторона'],[N/3,1,'Сторони не рівні: вони відносяться як '+ps.join(' : ')]],'Знайди, скільки всього частин і скільки припадає на одну частину')}
+    const p=R(1,9),q=R(2,9);if(p===q||gcd(p,q)>1)continue;const s=p+q,u=R(2,15),N=s*u,bigger=Math.random()<.5;
+    const v=R(0,2),want=v===1?p:bigger?Math.max(p,q):Math.min(p,q),ans=want*u,other=(s-want)*u;
+    const text=v===0?`Поділи число ${N} на дві частини у відношенні ${p} : ${q}. Знайди ${bigger?'більшу':'меншу'} частину.`:
+      v===1?`Сплав містить мідь і олово у відношенні ${p} : ${q}. Скільки кілограмів міді в ${N} кг сплаву?`:
+      `Відрізок завдовжки ${N} см поділили на дві частини, довжини яких відносяться як ${p} : ${q}. Знайди довжину ${bigger?'більшої':'меншої'} частини.`;
+    const unit=v===0?'':v===1?'кг':'см';
+    return wordTask(text,ans,unit,[`Усього частин: ${p} + ${q} = ${s}`],
+      [`Одна частина: ${N} : ${s} = ${u}`,`${v===1?'Мідь':'Шукана частина'}: ${u} · ${want} = ${ans}`],
+      [[u,1,'Це лише одна частина. Помнож її на кількість частин'],[other,1,v===1?'Це маса олова, а треба мідь':'Це інша частина: перевір, більшу чи меншу треба знайти'],[N/2,1,'Частини не рівні: поділ у відношенні '+p+' : '+q]],'Знайди, скільки всього частин і скільки припадає на одну частину')}
+}
+function scale(){
+  for(;;){const M=pick([100000,200000,250000,500000,1000000]),km=M/100000;
+    if(Math.random()<.55){const c=R(2,15),ans=c*km;if(!Number.isInteger(ans))continue;
+      return wordTask(`Масштаб карти 1 : ${fmt(M)}. Відстань між містами на карті ${c} см. Яка відстань між ними на місцевості (у кілометрах)?`,ans,'км',
+        [`Масштаб 1 : ${fmt(M)} означає: 1 см на карті — ${fmt(M)} см на місцевості, тобто ${km} км (1 км = 100${'\u00a0'}000 см)`],[`${c} · ${km} = ${ans} км`],
+        [[c*M/1000,1,'1 км = 100 000 см, а не 1000 см'],[c*M/100,1,'Відповідь треба дати в кілометрах: 1 км = 1000 м'],[c*M,1,'Переведи сантиметри в кілометри: 1 км = 100 000 см']],'1 см на карті відповідає '+km+' км на місцевості')}
+    const c=R(2,15),s=c*km;if(!Number.isInteger(s))continue;
+    return wordTask(`Відстань між селами ${s} км. Якою буде ця відстань на карті з масштабом 1 : ${fmt(M)} (у сантиметрах)?`,c,'см',
+      [`1 см на карті — ${fmt(M)} см = ${km} км на місцевості`],[`${s} : ${km} = ${c} см`],
+      [[s*km,1,'Відстань на карті менша: треба ділити, а не множити']],'Дізнайся, скільки кілометрів відповідає 1 см на карті')}
+}
+function genWord(L){
+  const r=Math.random();
+  if(L==1)return direct();
+  if(L==2)return r<.4?direct():inverse();
+  if(L==3)return r<.5?ratioDiv(false):r<.75?inverse():direct();
+  return r<.4?scale():r<.7?ratioDiv(true):r<.85?ratioDiv(false):inverse();
+}
+
+const TASK={rel:'Відношення',relf:'Знайди відношення',prop:'Знайди невідомий член пропорції',chk:'Чи правильна пропорція?',word:'Розв’яжи задачу'};
+const LEAD={rel:'Відповідь — нескоротний дріб або натуральне число',relf:'Відношення — це частка: ділимо перше число на друге',prop:'Добуток крайніх членів дорівнює добутку середніх',chk:'Обери: так чи ні',word:'Склади пропорцію або знайди одну частину'};
+function gen(level){
+  const mode=st.mode==='all'?pick(['rel','prop','word']):st.mode;
+  const g=mode==='rel'?genRel(level):mode==='prop'?genProp(level):genWord(level);
+  return{mode,task:TASK[g.kind],...g};
+}
+/* ---------- стан і інтерфейс ---------- */
+let tmr,cur,ok=0,bad=0,streak=0,locked=false,helped=false,chosen='';
+let fld={w:'',n:'',d:''},act='n';
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const EX={
+  1:`відношення 12 до 18; у скільки разів 48 більше за 6; ${X} : 4 = 6 : 8; 3 кг — 84 грн, 5 кг — ? грн`,
+  2:`відношення 45 до 30; ${F(X,12)} = ${F(5,6)}; 6 робітників — 8 днів, 4 робітники — ? днів`,
+  3:`${F(2,3)} : ${F(4,5)}; ${X} : ${F(2,3)} = ${F(3,4)} : ${F(1,2)}; поділ 120 у відношенні 3 : 5`,
+  4:`40 см : 2 м; ${X} : 1${F(1,2)} = 2${F(2,3)} : 4; масштаб 1 : 200 000; сторони трикутника 3 : 4 : 5`};
+$('ruleEx').innerHTML=`Наприклад, 12 : 18 = ${F(12,18)} = ${F(2,3)};&nbsp; ${X} : 4 = 6 : 8 → ${X} · 8 = 4 · 6, ${X} = ${F('4 · 6',8)} = 3;&nbsp; поділ 40 у відношенні 3 : 5: усього 8 частин, одна частина 40 : 8 = 5, частини 15 і 25.`;
+
+function drawPad(){
+  const p=$('pad');
+  if(cur.kind==='chk'){p.className='pad yn';p.innerHTML=['Так','Ні'].map(k=>`<button type="button" class="k" data-k="${k}">${k}</button>`).join('');return}
+  p.className='pad';
+  p.innerHTML=['7','8','9','0','⌫','4','5','6','←','→','1','2','3','ОК'].map(k=>`<button type="button" data-k="${k}" class="k ${k==='ОК'?'enter wide':/^\d$/.test(k)?'':'op'}" aria-label="${k==='⌫'?'Стерти':k==='←'?'Попереднє поле':k==='→'?'Наступне поле':k}">${k}</button>`).join('');
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.k)return;press(b.dataset.k);if(e.detail)b.blur()});
+$('ans').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||locked)return;act=b.dataset.f;draw()});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Enter'&&e.target.closest('a,#theme,.chip,.tools button,#reset'))return;
+  if(cur.kind==='chk'&&/^[тТyY+]$/.test(k))press('Так');
+  else if(cur.kind==='chk'&&/^[нНnN-]$/.test(k))press('Ні');
+  else if(/^\d$/.test(k))press(k);
+  else if(k==='Backspace')press('⌫');
+  else if(k==='ArrowRight'||k==='/'||k===' '||(k==='Tab'&&!e.shiftKey))press('→');
+  else if(k==='ArrowLeft'||(k==='Tab'&&e.shiftKey))press('←');
+  else if(k==='Enter')press('ОК');
+  else return;
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')next();return}
+  if(cur.kind==='chk'){if(k==='Так'||k==='Ні'){chosen=k;check()}return}
+  const FL=cur.FL,i=FL.indexOf(act);
+  if(/^\d$/.test(k)){if(fld[act].length<4)fld[act]+=k}
+  else if(k==='⌫'){if(fld[act])fld[act]=fld[act].slice(0,-1);else if(i>0){act=FL[i-1];fld[act]=fld[act].slice(0,-1)}}
+  else if(k==='→'){if(i<FL.length-1)act=FL[i+1]}
+  else if(k==='←'){if(i>0)act=FL[i-1]}
+  else if(k==='ОК')return check();
+  else return;
+  draw();
+}
+function draw(){
+  const a=$('ans');a.className='ans';
+  if(cur.kind==='chk'){a.innerHTML=chosen?`<span>${chosen}</span>`:'<span class="ph">так чи ні?</span>';return}
+  const fx=cur.fix||{};
+  const b=f=>fx[f]!=null?`<b>${fx[f]}</b>`:`<button type="button" class="fld${!locked&&act===f?' act':''}" data-f="${f}" aria-label="${{w:'Ціла частина',n:'Чисельник',d:'Знаменник'}[f]}">${fld[f]||'&nbsp;'}</button>`;
+  a.innerHTML=(cur.kind==='word'?'<span class="eqs sm">Відповідь:</span>':cur.eq?`<span class="eqs">${X} =</span>`:'<span class="eqs">=</span>')+(cur.FL.includes('w')?b('w'):'')+(cur.FL.includes('n')?`<span class="fr">${b('n')}<i></i>${b('d')}</span>`:'')+(cur.unit?`<span class="un">${cur.unit}</span>`:'');
+}
+
+function next(){
+  clearTimeout(tmr);cur=gen(st.level);locked=false;helped=false;chosen='';
+  fld={w:'',n:'',d:''};act=cur.act||(cur.FL?cur.FL[0]:'');
+  $('task').textContent=cur.task;
+  $('q').innerHTML=cur.words?cur.qh.replace(/(\d) (?=[а-яіїєґ])/gi,'$1\u00a0'):cur.qh;$('q').className=cur.words?'words':'';
+  say(LEAD[cur.kind]);
+  $('sol').className='';$('sol').innerHTML='';$('lvName').textContent=LV[st.level]+' рівень';
+  drawPad();draw();
+}
+const showSol=()=>{$('sol').innerHTML=cur.sol;$('sol').className='on'};
+const same=(v,d,V,D)=>v*D===V*d;
+function check(){
+  const a=$('ans');let right,msg;
+  if(cur.kind==='chk'){right=chosen===cur.ans;if(!right)msg=cur.ans==='Так'?'Добутки крайніх і середніх членів рівні — пропорція правильна':'Добуток крайніх членів не дорівнює добутку середніх — пропорція неправильна'}
+  else{
+    const E=cur.ans,EN=NN(E),fx=cur.fix||{},FL=cur.FL;
+    if(!FL.some(f=>fld[f]!=='')){say('Впиши відповідь');return}
+    const nS=fx.n!=null?String(fx.n):fld.n,dS=fx.d!=null?String(fx.d):fld.d;
+    const frac=FL.some(f=>f!=='w'&&fld[f]!=='');
+    if(frac&&(!nS||!dS)){say('Заповни і чисельник, і знаменник. Ціле число пиши в ліву клітинку');act=!nS?'n':'d';draw();return}
+    const w=+fld.w||0,n=frac?+nS:0,d=frac?+dS:1;
+    if(!d){say('Знаменник не може дорівнювати нулю');return}
+    const v=w*d+n;
+    if(same(v,d,EN,E.d)){
+      if(cur.need==='red'){
+        if(n>=d&&n){say(w?'Значення правильне, але дробова частина має бути правильним дробом. Виділи з неї цілу частину':'Значення правильне, але це неправильний дріб. Виділи цілу частину');act='w';draw();return}
+      }
+      if(cur.need!=='fix'){
+        if(n&&gcd(n,d)>1){say('Значення правильне, але дріб ще можна скоротити. Скороти його до кінця');act='n';draw();return}
+      }
+      right=true;
+    }else{
+      right=false;
+      for(const[p,q,m]of cur.traps)if(same(v,d,p,q)){msg=m;break}
+      if(!msg)msg=cur.bad;
+    }
+  }
+  const L=st.lv[st.level];
+  locked=true;
+  if(right){
+    draw();a.classList.add('ok');
+    if(!helped){ok++;streak++;L.ok++;if(streak>st.best)st.best=streak}
+    say(helped?'Правильно! Наступне — вже без підказки':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(streak>=5&&streak%5===0?` Серія ${streak}!`:''));
+    log(true);tmr=setTimeout(next,1100);
+  }else{
+    draw();a.classList.add('bad');void a.offsetWidth;a.classList.add('shake');
+    if(!helped){bad++;streak=0;L.bad++}
+    say((msg||'Не зовсім')+'. Подивись розв’язок і натисни Enter / ОК');
+    showSol();log(false);
+    if(cur.kind==='chk'){$('pad').className='pad';$('pad').innerHTML='<button type="button" class="k enter next" data-k="ОК">Далі</button>'}
+  }
+  save();stats();
+}
+function log(y){st.hist.unshift({y,h:cur.hh});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+  $('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${h.h}</span></li>`).join('');
+}
+function setGroup(id,attr,val){for(const b of $(id).querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+const lvInfo=()=>{$('lvEx').innerHTML='Приклади рівня: '+EX[st.level]};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.level=+b.dataset.l;save();setGroup('levels','l',st.level);lvInfo();streak=0;stats();next();if(e.detail)b.blur()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.mode=b.dataset.m;save();setGroup('modes','m',st.mode);next();if(e.detail)b.blur()});
+$('hint').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;say(cur.hint)};
+$('show').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;if(streak){streak=0;stats()}showSol();say('Розбери розв’язок і спробуй записати відповідь самостійно')};
+$('skip').onclick=e=>{if(e.detail)e.currentTarget.blur();next()};
+$('reset').onclick=e=>{
+  const b=e.target;if(e.detail)b.blur();
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+
+/* тема */
+const root=document.documentElement;
+function setTheme(t,saveIt){
+  root.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Світла тема':'Темна тема';
+  if(saveIt){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+
+if(!['rel','prop','word','all'].includes(st.mode))st.mode='rel';
+setGroup('levels','l',st.level);setGroup('modes','m',st.mode);lvInfo();stats();next();
+}
+</script>
+</body>
+</html>

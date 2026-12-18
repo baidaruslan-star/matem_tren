@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Координатна пряма. Модуль числа. Порівняння раціональних чисел. Тренажер, 6 клас</title>
+<meta name="claude:search" content="Тренажер з математики для 6 класу: координатна пряма, координата точки, відстань між точками, протилежні числа, модуль числа, рівняння з модулем, раціональні числа, порівняння додатних і відʼємних чисел, дробів і десяткових дробів. Зошит у клітинку, чотири рівні; після помилки показується розвʼязок. Number line, absolute value and comparing rational numbers worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+sup{font-size:.62em; line-height:0}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px; margin-bottom:20px}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.btn.sm{padding:10px 18px; font-size:.95rem; box-shadow:none}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+#task{text-align:center; color:var(--muted); margin:10px 0 4px}
+#q{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ans::after{content:"|"; margin-left:2px; color:var(--muted); animation:blink 1s steps(1) infinite}
+.ans.ok::after,.ans.bad::after{content:""}
+.ph{color:var(--muted); font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+#msg{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+#sol{display:none; background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+#sol.on{display:block}
+#sol>div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.letters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.letters:empty{display:none}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.k.var{min-width:64px; font-style:italic}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.pad .k sup{font-size:.6em}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.f{font:600 1.35rem/1.5 var(--body); color:var(--ink)}
+.f b{color:var(--red)}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+#hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+#hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+#hist .y{color:var(--ok-b); font-weight:600}
+#hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake,.ans::after{animation:none} .k,.chip,.btn{transition:none}}
+[hidden]{display:none!important}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; line-height:1.15}
+.fr>b{font-weight:inherit; min-width:1ch; text-align:center; padding:0 .12em}
+.fr>i{display:block; align-self:stretch; height:2px; background:currentColor; margin:2px 0}
+#q .fr{font-size:.85em}
+#sol .fr,#msg .fr,#hist .fr{font-size:.95em}
+.lvex .fr,.note .fr{font-size:.85em}
+.fr>b{padding:0 .25em}
+.qbox{display:inline-block; min-width:1.4em; border:2px dashed var(--line); border-radius:8px; color:var(--muted); margin:0 .2em}
+.ans{display:flex; align-items:center; justify-content:center; gap:.3em; flex-wrap:wrap}
+.ans .eqs{color:var(--muted); margin-right:.2em}
+.fld{font:inherit; color:var(--ink); background:var(--card); border:2px dashed var(--line); border-radius:8px; min-width:2.4em; min-height:1.35em; padding:0 .25em; cursor:pointer; line-height:1.2}
+.fr .fld{min-width:2.4em}
+.fld.act{border-style:solid; border-color:var(--ink); box-shadow:0 0 0 3px var(--grid)}
+.ans.ok .fld,.ans.bad .fld{border-style:solid; background:transparent}
+.pad.cmp{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:360px}
+.pad.cmp .k{font-size:2rem; min-height:64px}
+.k.wide{grid-column:span 2}
+.f{font:500 1.05rem/1.5 var(--body); margin-bottom:4px}
+.f b{font-weight:600}
+.ans .ph{font-size:.7em}
+</style>
+<style>
+.vx{font-style:italic; font-weight:600}
+#sol .ln{margin:3px 0}
+#sol .ln+.ln{margin-top:6px}
+#sol .why{color:var(--muted); font-size:.95rem; margin:6px 0 2px}
+s.cx{text-decoration:line-through; text-decoration-color:var(--red); text-decoration-thickness:2px; color:var(--muted)}
+.k.next{grid-column:1/-1}
+.ans::after{content:none}
+#q.words{font:500 clamp(1.05rem,3.4vw,1.35rem)/1.55 var(--body); text-align:left; max-width:640px; margin:0 auto}
+.pad.yn{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:320px}
+.pad.yn .k{min-height:60px}
+.ans .un{color:var(--muted); margin-left:.25em; font-size:.75em}
+.ans .eqs.sm{font-size:.75em}
+.ans .sgn{margin-right:.1em}
+.pad .k[data-k="−"]{font-size:1.9rem}
+.nl{display:block; width:100%; max-width:600px; margin:4px auto 0; color:var(--ink)}
+.nl .ax{stroke:currentColor; stroke-width:2.5}
+.nl .tk{stroke:currentColor; stroke-width:1.5}
+.nl .tk.mj{stroke-width:2.5}
+.nl .ar{fill:currentColor}
+.nl .lb{font:600 24px var(--body); fill:currentColor; text-anchor:middle}
+.nl .pt{fill:var(--red)}
+.nl .pn{font:700 26px var(--display); fill:var(--red); text-anchor:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Координатна пряма. Модуль числа. Порівняння раціональних чисел</h1>
+  <p class="sub">Тренажер, 6 клас, математика. Координати точок на прямій, відстань між точками, протилежні числа, модуль числа, порівняння раціональних чисел. Знак «−» перед числом ставить кнопка «−» (або клавіша «-»). Дріб скорочуй до кінця, мішане число пиши так: ціла частина ліворуч, дріб праворуч. Між клітинками переходь стрілками, пробілом або «/», Enter — перевірити.</p>
+
+  <section class="panel" aria-label="Налаштування">
+    <div class="row" id="levels" role="group" aria-label="Рівень">
+      <span class="lab">Рівень</span>
+      <button class="chip" type="button" data-l="1">Початковий</button>
+      <button class="chip" type="button" data-l="2">Середній</button>
+      <button class="chip" type="button" data-l="3">Достатній</button>
+      <button class="chip" type="button" data-l="4">Високий</button>
+    </div>
+    <div class="row" id="modes" role="group" aria-label="Тип завдань">
+      <span class="lab">Тип</span>
+      <button class="chip" type="button" data-m="line">Координатна пряма</button>
+      <button class="chip" type="button" data-m="mod">Модуль числа</button>
+      <button class="chip" type="button" data-m="cmp">Порівняння</button>
+      <button class="chip" type="button" data-m="all">Змішано</button>
+    </div>
+    <p class="lvex" id="lvEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Завдання">
+    <div class="pills">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName">Початковий рівень</span>
+    </div>
+    <div id="task">Координатна пряма</div>
+    <div id="q"></div>
+    <div class="ans" id="ans" aria-live="polite"></div>
+    <div id="msg"></div>
+    <div id="sol"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button class="btn ghost sm" id="hint" type="button">Підказка</button>
+      <button class="btn ghost sm" id="show" type="button">Показати розв’язок</button>
+      <button class="btn ghost sm" id="skip" type="button">Наступне</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Правила">
+    <h2 class="part">Правила</h2>
+    <div class="f"><b>Координатна пряма</b> — пряма з початком відліку 0, одиничним відрізком і напрямом. Праворуч від 0 — додатні числа, ліворуч — від’ємні.</div>
+    <div class="f"><b>Протилежні числа</b> відрізняються лише знаком: 5 і −5. Число, протилежне до −a, — це a: −(−a) = a.</div>
+    <div class="f"><b>Модуль числа</b> — відстань від нуля до точки з цим числом. Модуль не буває від’ємним: |5| = 5, |−5| = 5, |0| = 0.</div>
+    <div class="f"><b>Раціональні числа</b> — цілі й дробові, додатні й від’ємні.</div>
+    <div class="f"><b>Порівняння:</b> на прямій більше число лежить праворуч. Додатне число більше за 0 і за будь-яке від’ємне. З двох від’ємних більше те, <b>модуль якого менший</b>.</div>
+    <p class="note" id="ruleEx"></p>
+  </section>
+
+  <section class="panel" aria-label="Мої успіхи" style="margin-bottom:60px">
+    <h2 class="part">Мої успіхи</h2>
+    <div class="stats">
+      <div><b id="sOk">0</b><small>правильно</small></div>
+      <div><b id="sBad">0</b><small>помилок</small></div>
+      <div><b id="sAcc">–</b><small>точність</small></div>
+      <div><b id="sBest">0</b><small>рекорд серії</small></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <ul id="hist"></ul>
+    <button class="link" id="reset" type="button">Скинути весь прогрес</button>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='ratsionalni-v1';
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'line',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+if(!Array.isArray(st.hist)||st.hist.some(h=>!h||typeof h.h!=='string'))st.hist=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- запис ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=(n,d)=>`<span class="fr"><b>${n}</b><i></i><b>${d}</b></span>`;
+const MX=(w,n,d)=>n?`${w}${F(n,d)}`:`${w}`;
+const rich=t=>esc(t).replace(/(\d+) (\d+)\/(\d+)/g,(_,w,n,d)=>MX(w,n,d)).replace(/(\d+)\/(\d+)/g,(_,n,d)=>F(n,d)).replace(/\bx\b/g,'<span class="vx">x</span>');
+const say=t=>{$('msg').innerHTML=rich(t)};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const M='−',X='<span class="vx">x</span>',QB='<span class="qbox">?</span>';
+const SIGN=(a,b)=>a<b?'<':a>b?'>':'=';
+const sg=s=>s==='<'?'&lt;':s==='>'?'&gt;':s;
+
+/* ---------- числа ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const Lc=(a,b)=>a/gcd(a,b)*b;
+const pf=n=>{const r=[];for(let p=2;p*p<=n;p++)while(n%p===0){r.push(p);n/=p}if(n>1)r.push(n);return r};
+const dot=a=>a.join(' · ');
+// число {w, n, d}: значення (w·d + n)/d
+const mk=(w,n,d)=>({w,n,d});
+const NN=x=>x.w*x.d+x.n;
+const fromN=(v,d)=>mk(Math.floor(v/d),v%d,d);
+const fromQ=(p,q)=>{const g=gcd(p,q);return fromN(p/g,q/g)};
+const plus=(a,b)=>fromQ(NN(a)*b.d+NN(b)*a.d,a.d*b.d);
+const minus=(a,b)=>fromQ(NN(a)*b.d-NN(b)*a.d,a.d*b.d);
+const T=x=>x.w&&x.n?`${x.w} ${x.n}/${x.d}`:x.w?`${x.w}`:`${x.n}/${x.d}`;
+const H=x=>x.w&&x.n?MX(x.w,x.n,x.d):x.w?`${x.w}`:x.n?F(x.n,x.d):'0';
+const cop=d=>{for(;;){const n=R(1,d-1);if(gcd(n,d)===1)return n}};
+const frr=d=>mk(0,cop(d),d);
+const mixr=(d,w0,w1)=>mk(R(w0,w1),cop(d),d);
+// пара знаменників: mult — один ділиться на інший, cop — взаємно прості, com — мають спільний дільник
+function dpair(kind,max,lmax=1e9){
+  for(;;){let a,b;
+    if(kind==='mult'){a=R(2,6);b=a*R(2,3)}
+    else{a=R(2,max);b=R(2,max);if(a===b)continue;const g=gcd(a,b);
+      if(kind==='cop'&&g!==1)continue;
+      if(kind==='com'&&(g===1||a%b===0||b%a===0))continue}
+    if(b>max||Lc(a,b)>lmax)continue;
+    return Math.random()<.5?[a,b]:[b,a]}
+}
+// пояснення спільного знаменника
+function lcdWhy(ds,L){
+  const u=[...new Set(ds)].sort((a,b)=>a-b);
+  const rest=u.filter(x=>x!==L);
+  let s=u.includes(L)?`Спільний знаменник — ${L}, бо ${L} ділиться на ${rest.join(' і ')}`:`Спільний знаменник — НСК(${u.join(', ')}) = ${L}`;
+  return s+'. Додатков'+(rest.length>1?'і множники':'ий множник')+': '+rest.map(x=>`${L} : ${x} = ${L/x}`).join(', ');
+}
+
+/* ---------- додавання і віднімання ---------- */
+// два числа з однаковими знаменниками (як у 5 класі): {h, why, r}
+function two(A,op,B){
+  const d=A.d,r=fromN(op==='+'?NN(A)+NN(B):NN(A)-NN(B),d);
+  let h=`${H(A)} ${op} ${H(B)}`,why='';
+  if(!A.w&&!B.w&&A.n&&B.n){
+    const v=op==='+'?A.n+B.n:A.n-B.n;
+    h+=` = ${F(`${A.n} ${op} ${B.n}`,d)} = ${F(v,d)}`;
+    if(v>=d)h+=` = ${H(r)}`;
+    why='Чисельники '+(op==='+'?'додаємо':'віднімаємо')+', знаменник лишається той самий'+(v>=d?'. Неправильний дріб перетворюємо на мішане число':'');
+    return{h,why,r};
+  }
+  if(op==='+'){
+    const W=A.w+B.w,n=A.n+B.n,ws=[A.w,B.w].filter(v=>v),ns=[A.n,B.n].filter(v=>v);
+    const wS=ws.length>1?`(${A.w} + ${B.w})`:`${W}`,nS=ns.length>1?`(${F(A.n,d)} + ${F(B.n,d)})`:F(n,d);
+    if(ws.length>1||ns.length>1||!A.w)h+=` = ${wS} + ${nS}`;
+    if(ns.length>1&&n<d)h+=` = ${MX(W,n,d)}`;
+    else if(ns.length>1)h+=` = ${W} + ${F(n,d)}`+(n===d?` = ${W} + 1 = ${W+1}`:` = ${W} + ${MX(1,n-d,d)} = ${MX(W+1,n-d,d)}`);
+    else h+=` = ${MX(W,n,d)}`;
+    why=n>=d?'Додаємо окремо цілі й дробові частини. Дробова частина вийшла неправильним дробом — виділяємо з неї цілу частину':'Додаємо окремо цілі частини і окремо дробові частини';
+    return{h,why,r};
+  }
+  let a=A;
+  if(A.n<B.n){
+    a=mk(A.w-1,A.n+d,A.d);
+    h+=` = ${a.w?MX(a.w,a.n,d):F(a.n,d)} ${M} ${H(B)}`;
+    why=A.n?`Дробова частина зменшуваного менша, тому беремо 1 цілу: ${T(A)} = ${a.w?a.w+' ':''}${a.n}/${d}`:`Записуємо ціле число як мішане: ${A.w} = ${a.w?a.w+' ':''}${d}/${d}`;
+  }else why='Віднімаємо окремо цілі частини і окремо дробові частини';
+  if(!a.w&&!B.w){h+=` = ${F(`${a.n} ${M} ${B.n}`,d)} = ${F(a.n-B.n,d)}`;return{h,why,r}}
+  const wS=B.w?`(${a.w} ${M} ${B.w})`:`${a.w}`,nS=B.n?`(${F(a.n,d)} ${M} ${F(B.n,d)})`:a.n?F(a.n,d):'';
+  h+=` = ${wS}`+(nS?` + ${nS}`:'')+` = ${H(r)}`;
+  return{h,why,r};
+}
+// A ± B з різними знаменниками: {h, notes, fin, traps}
+function addCore(A,op,B){
+  const L=Lc(A.d,B.d),ka=L/A.d,kb=L/B.d,A2=mk(A.w,A.n*ka,L),B2=mk(B.w,B.n*kb,L);
+  const s=two(A2,op,B2),r=s.r,fin=fromQ(NN(r),L),g=r.n?gcd(r.n,L):1;
+  let h=(H(A)+H(B)===H(A2)+H(B2)?'':`${H(A)} ${op} ${H(B)} = `)+s.h;
+  if(g>1)h+=` = ${H(fin)}`;
+  const ds=[A,B].filter(x=>x.n).map(x=>x.d),notes=[];
+  if(new Set(ds).size>1)notes.push(lcdWhy(ds,L));
+  notes.push(s.why+(g>1?(r.w?'. Дробову частину скорочуємо на ':'. Дріб скорочуємо на ')+g:''));
+  // типові помилки: [чисельник, знаменник, повідомлення]
+  const t=[],cv=op==='+'?NN(A2)+NN(B2):NN(A2)-NN(B2),push=(p,q,m)=>{if(p>0&&q>0)t.push([p,q,m])};
+  if(!A.w&&!B.w){
+    push(op==='+'?A.n+B.n:A.n-B.n,op==='+'?A.d+B.d:A.d-B.d,op==='+'?'Знаменники не додають! Спершу зведи дроби до спільного знаменника':'Знаменники не віднімають! Спершу зведи дроби до спільного знаменника');
+    push(op==='+'?A.n+B.n:A.n-B.n,L,'Не забудь помножити чисельники на додаткові множники');
+    if(A.n&&B.n)push(op==='+'?A.n*kb+B.n*ka:A.n*kb-B.n*ka,L,'Переплутано додаткові множники: для кожного дробу це НСК : його знаменник');
+  }else{
+    if(op==='+'&&A2.n+B2.n>=L)push(cv-L,L,'Не забудь додати до цілих ту 1 цілу, що виділили з дробової частини');
+    if(op===M&&A2.n<B2.n){
+      push(cv+L,L,'Позичили 1 цілу — тож цілу частину зменшуваного треба зменшити на 1');
+      if(A2.n)push((A2.w-B2.w)*L+(B2.n-A2.n),L,'Від меншої дробової частини не можна відняти більшу, переставляти їх не можна. Позич 1 цілу');
+    }
+    const raw=op==='+'?A.n+B.n:A.n-B.n;
+    if(raw>=0)push((op==='+'?A.w+B.w:A.w-B.w)*L+raw,L,'Не забудь помножити чисельники на додаткові множники');
+  }
+  return{h,notes,fin,traps:t.filter(x=>x[0]*fin.d!==NN(fin)*x[1])};
+}
+
+/* ---------- раціональні числа {p, q} ---------- */
+const Qn=(p,q=1)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;return{p:p/g,q:q/g}};
+const qadd=(a,b)=>Qn(a.p*b.q+b.p*a.q,a.q*b.q),qsub=(a,b)=>Qn(a.p*b.q-b.p*a.q,a.q*b.q);
+const qabs=a=>Qn(Math.abs(a.p),a.q),qneg=a=>Qn(-a.p,a.q);
+const qcmp=(a,b)=>Math.sign(a.p*b.q-b.p*a.q);
+const MN='−';
+// запис зі знаком: HTML і текст (для rich)
+const HQ=a=>(a.p<0?MN:'')+H(fromN(Math.abs(a.p),a.q));
+const TQ=a=>(a.p<0?MN:'')+(a.p===0?'0':T(fromN(Math.abs(a.p),a.q)));
+const neg=s=>s.p<0;
+// випадкові числа
+const rInt=(lo,hi,nz=true)=>{for(;;){const v=R(lo,hi);if(!nz||v)return Qn(v)}};
+const rFr=(dmax,wmax,sgn=-1)=>{const d=R(2,dmax),n=cop(d),w=R(0,wmax);return Qn(sgn*(w*d+n),d)};
+const rDec=(wmax,k)=>{const m=10**k;for(;;){const v=R(1,wmax*m);if(v%10)return Qn(-v,m)}};
+const decS=a=>{let k=a.q===10?1:a.q===100?2:a.q===4||a.q===20||a.q===25||a.q===50?2:a.q===2||a.q===5?1:3;const v=Math.abs(a.p)/a.q;return (a.p<0?MN:'')+v.toFixed(k).replace('.',',')};
+const isDecQ=a=>[2,4,5,10,20,25,50,100].includes(a.q);
+const ANS={FL:['w','n','d'],need:'red',signed:1};
+
+/* ---------- координатна пряма ---------- */
+function nline({from,to,k=1,pts=[],labels=[0,1]}){
+  const W=480,Ht=100,pd=26,n=(to-from)*k,st=(W-2*pd)/n,Xc=v=>+(pd+(v-from)*k*st).toFixed(2);
+  let s=`<svg class="nl" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Координатна пряма"><line x1="6" y1="52" x2="${W-8}" y2="52" class="ax"/><path d="M${W-4} 52 l-14 -6 v12z" class="ar"/>`;
+  for(let i=0;i<=n;i++){const mj=i%k===0;s+=`<line x1="${+(pd+i*st).toFixed(2)}" y1="${mj?41:46}" x2="${+(pd+i*st).toFixed(2)}" y2="${mj?63:58}" class="tk${mj?' mj':''}"/>`}
+  labels.forEach(v=>s+=`<text x="${Xc(v)}" y="90" class="lb" data-v="${v}">${v<0?MN+(-v):v}</text>`);
+  pts.forEach(([v,nm])=>s+=`<circle cx="${Xc(v)}" cy="52" r="8" class="pt"/><text x="${Xc(v)}" y="28" class="pn">${nm}</text>`);
+  return s+'<text x="'+(W-14)+'" y="82" class="lb vx">x</text></svg>';
+}
+function mk9(o){return{...ANS,act:'w',...o}}
+function lineTask(L){
+  let k=1,c,from,to;
+  let m;
+  if(L==1){c=rInt(-9,6);m=c.p}
+  else{k=pick([2,3,4,5]);for(;;){m=R(L==2?-3*k:-6*k,2*k);if(m%k){c=Qn(m,k);break}}}
+  from=Math.min(Math.floor(c.p/c.q),0)-R(1,2);to=Math.max(Math.ceil(c.p/c.q),1)+R(1,2);
+  if((to-from)*k>32)to=Math.max(Math.ceil(c.p/c.q),1)+1;
+  const nm=pick(['A','B','C','M','K','D']);
+  const svg=nline({from,to,k,pts:[[c.p/c.q,nm]]});
+  const a=qabs(c),parts=Math.abs(m);
+  const why=k===1?`Одиничний відрізок — від 0 до 1. Точка ${nm} лежить на ${parts} ${pl(parts,['одиницю','одиниці','одиниць'])} ${neg(c)?'лівіше':'правіше'} від нуля`:
+    `Одиничний відрізок поділено на ${k} рівних частин, кожна — 1/${k}. Точка ${nm} лежить на ${parts} ${pl(parts,['частину','частини','частин'])} ${neg(c)?'лівіше':'правіше'} від нуля`;
+  return mk9({kind:'pt',qh:svg,qtask:`Яку координату має точка ${nm}?`,ans:c,
+    traps:neg(c)?[[a,'Точка лежить лівіше від нуля — її координата від’ємна']]:[],
+    sol:`<div class="why">${rich(why)}${neg(c)?'. Числа ліворуч від нуля від’ємні':''}</div><div class="ln">${k>1&&(parts>k||c.q!==k)?`${neg(c)?MN:''}${F(parts,k)} = ${HQ(c)};&nbsp; `:''}${nm}(${HQ(c)})</div>`,
+    hint:k===1?'Порахуй, на скільки одиниць точка віддалена від нуля і в який бік':`Одна поділка — це 1/${k}. Порахуй поділки від нуля`,hh:`${nm}(${HQ(c)})`});
+}
+function distTask(L){
+  let a,b;
+  if(L<=2){a=rInt(-12,10);do b=rInt(-12,12);while(!qcmp(a,b))}
+  else{a=rFr(6,3,-1);b=Math.random()<.5?rFr(6,3,1):rInt(-4,5);if(!qcmp(a,b))b=qadd(b,Qn(1))}
+  const d=qabs(qsub(a,b)),[A,B]=Math.random()<.5?[a,b]:[b,a];
+  const t=[];if(neg(a)!==neg(b))t.push([qabs(qsub(qabs(a),qabs(b))),'Точки лежать по різні боки від нуля: відстань — це сума їхніх модулів']);
+  else t.push([qadd(qabs(a),qabs(b)),'Точки лежать по один бік від нуля: від більшого модуля відніми менший']);
+  const mid=neg(a)!==neg(b)?`Точки лежать по різні боки від нуля, тому відстань дорівнює сумі модулів: ${TQ(qabs(A))} + ${TQ(qabs(B))}`:`Точки лежать по один бік від нуля, тому від більшого модуля віднімаємо менший`;
+  return mk9({kind:'dist',words:1,qh:`Знайди відстань між точками A(${HQ(A)}) і B(${HQ(B)}) на координатній прямій.`,ans:d,
+    traps:t,sol:`<div class="why">${rich(mid)}</div><div class="ln">AB = |${HQ(A)} ${MN} ${neg(B)?'('+HQ(B)+')':HQ(B)}| = ${HQ(d)}</div>`,
+    hint:'Відстань між точками a і b дорівнює |a − b|',hh:`A(${HQ(A)}), B(${HQ(B)}): AB = ${HQ(d)}`});
+}
+function moveTask(L){
+  if(L<=2){const a=rInt(-9,9),n=R(2,12),left=Math.random()<.5,r=left?qsub(a,Qn(n)):qadd(a,Qn(n));
+    return mk9({kind:'move',words:1,qh:`Яке число лежить на координатній прямій на ${n} ${pl(n,['одиницю','одиниці','одиниць'])} ${left?'лівіше':'правіше'} від числа ${HQ(a)}?`,ans:r,
+      traps:[[left?qadd(a,Qn(n)):qsub(a,Qn(n)),left?'Ліворуч — у бік менших чисел: від числа віднімаємо':'Праворуч — у бік більших чисел: до числа додаємо']],
+      sol:`<div class="why">${left?'Рух ліворуч зменшує число':'Рух праворуч збільшує число'}</div><div class="ln">${HQ(a)} ${left?MN:'+'} ${n} = ${HQ(r)}</div>`,hint:left?'Ліворуч — менші числа':'Праворуч — більші числа',hh:`${HQ(a)} ${left?MN:'+'} ${n} = ${HQ(r)}`})}
+  const a=rInt(-8,8),n1=R(3,9),n2=R(5,15),r=qsub(qadd(a,Qn(n1)),Qn(n2));
+  return mk9({kind:'move',words:1,qh:`Точка A(${HQ(a)}) перемістилася на ${n1} ${pl(n1,['одиницю','одиниці','одиниць'])} праворуч, а потім на ${n2} ${pl(n2,['одиницю','одиниці','одиниць'])} ліворуч. Яка координата нового положення точки?`,ans:r,
+    traps:[[qadd(qsub(a,Qn(n1)),Qn(n2)),'Праворуч — додаємо, ліворуч — віднімаємо']],
+    sol:`<div class="why">Рух праворуч збільшує координату, ліворуч — зменшує</div><div class="ln">${HQ(a)} + ${n1} = ${HQ(qadd(a,Qn(n1)))};&nbsp; ${HQ(qadd(a,Qn(n1)))} ${MN} ${n2} = ${HQ(r)}</div>`,hint:'Праворуч — додаємо, ліворуч — віднімаємо',hh:`A(${HQ(r)})`});
+}
+function betweenTask(){
+  for(;;){const a=rFr(6,5,-1),b=Math.random()<.6?rFr(6,4,1):rFr(6,1,-1);if(qcmp(a,b)>=0)continue;
+    const lo=Math.floor(a.p/a.q)+1,hi=Math.ceil(b.p/b.q)-1,n=hi-lo+1;if(n<1)continue;
+    const list=n<=12?Array.from({length:n},(_,i)=>lo+i).map(v=>v<0?MN+(-v):v).join(', '):`${lo<0?MN+(-lo):lo}, …, ${hi<0?MN+(-hi):hi}`;
+    return mk9({kind:'betw',words:1,qh:`Скільки цілих чисел розташовано на координатній прямій між числами ${HQ(a)} і ${HQ(b)}?`,ans:Qn(n),
+      traps:[[Qn(n+1),'Порахуй ще раз: випиши всі цілі числа між даними'],[Qn(Math.abs(hi)+Math.abs(lo)),'Не забудь число 0 — воно теж ціле']].filter(x=>x[0].p!==n),
+      sol:`<div class="why">Найменше ціле число праворуч від ${rich(TQ(a))}: ${lo<0?MN+(-lo):lo}; найбільше ціле ліворуч від ${rich(TQ(b))}: ${hi<0?MN+(-hi):hi}</div><div class="ln">${list} — усього ${n}</div>`,
+      hint:'Знайди найменше і найбільше цілі числа між даними і не пропусти 0',hh:`між ${HQ(a)} і ${HQ(b)}: ${n}`})}
+}
+function midTask(){
+  const a=rInt(-15,5),b=rInt(-5,15);if(!qcmp(a,b))return midTask();
+  const m=Qn(a.p+b.p,2);
+  return mk9({kind:'mid',words:1,qh:`Знайди координату середини відрізка AB, якщо A(${HQ(a)}) і B(${HQ(b)}).`,ans:m,
+    traps:[[qabs(qsub(a,b)),'Це довжина відрізка. Середина — це півсума координат кінців']],
+    sol:`<div class="why">Координата середини відрізка дорівнює півсумі координат його кінців</div><div class="ln">${F(`${HQ(a)} + ${neg(b)?'('+HQ(b)+')':HQ(b)}`,2)} = ${F(HQ(Qn(a.p+b.p)),2)} = ${HQ(m)}</div>`,hint:'Середина відрізка — півсума координат його кінців',hh:`середина: ${HQ(m)}`});
+}
+function genLine(L){
+  const r=Math.random();
+  if(L==1)return r<.5?lineTask(1):r<.75?distTask(1):moveTask(1);
+  if(L==2)return r<.55?lineTask(2):r<.8?distTask(2):moveTask(2);
+  if(L==3)return r<.45?lineTask(3):r<.75?distTask(3):neighTask();
+  return r<.4?betweenTask():r<.6?midTask():r<.8?moveTask(4):distTask(4);
+}
+function neighTask(){
+  const a=rFr(8,6,-1),lo=Math.floor(a.p/a.q);
+  return mk9({kind:'neigh',words:1,qh:`Між якими двома сусідніми цілими числами лежить число ${HQ(a)}? Запиши менше з них.`,ans:Qn(lo),
+    traps:[[Qn(lo+1),'Це більше з двох чисел. Для від’ємних чисел менше те, що далі від нуля']],
+    sol:`<div class="why">${rich(`${TQ(a)} лежить між ${lo<0?MN+(-lo):lo} і ${lo+1<0?MN+(-(lo+1)):lo+1}`)}</div><div class="ln">${lo<0?MN+(-lo):lo} &lt; ${HQ(a)} &lt; ${lo+1<0?MN+(-(lo+1)):lo+1}</div>`,
+    hint:'Для від’ємного числа менше сусіднє ціле — далі від нуля',hh:`${lo<0?MN+(-lo):lo} &lt; ${HQ(a)} &lt; ${lo+1}`});
+}
+
+/* ---------- модуль і протилежні числа ---------- */
+function modTask(L){
+  const r=Math.random();
+  const val=x=>HQ(x),one=(qh,ans,why,line,tr,hint)=>mk9({kind:'mod',qh,ans,traps:tr,sol:`<div class="why">${rich(why)}</div><div class="ln">${line}</div>`,hint,hh:`${qh} = ${HQ(ans)}`});
+  const absT=a=>one(`|${val(a)}|`,qabs(a),neg(a)?'Модуль від’ємного числа дорівнює протилежному числу':a.p?'Модуль додатного числа дорівнює самому числу':'Модуль нуля дорівнює нулю',`|${val(a)}| = ${HQ(qabs(a))}`,neg(a)?[[a,'Модуль — це відстань від нуля, він не буває від’ємним']]:[],'Модуль — відстань від нуля до числа');
+  const oppT=a=>mk9({kind:'opp',words:1,qh:`Запиши число, протилежне до числа ${val(a)}.`,ans:qneg(a),traps:[[a,'Протилежне число має інший знак']],sol:`<div class="why">Протилежні числа відрізняються лише знаком</div><div class="ln">${MN}(${val(a)}) = ${HQ(qneg(a))}</div>`,hint:'Зміни знак числа',hh:`протилежне до ${val(a)}: ${HQ(qneg(a))}`});
+  if(L==1){if(r<.45)return absT(Math.random()<.8?rInt(-30,30):Qn(0));if(r<.75)return oppT(rInt(-25,25));
+    const a=rInt(2,20);return one(`${MN}(${MN}${a.p})`,a,'Число, протилежне до від’ємного, — додатне',`${MN}(${MN}${a.p}) = ${a.p}`,[[qneg(a),'Мінус перед дужками означає число, протилежне до числа в дужках']],'Знайди число, протилежне до числа в дужках')}
+  if(L==2){if(r<.35)return absT(rFr(9,5,Math.random()<.75?-1:1));if(r<.6)return oppT(rFr(9,4,Math.random()<.5?-1:1));
+    const a=rInt(-30,-2),b=rInt(-20,20),op=Math.random()<.5?'+':MN,v=op==='+'?qadd(qabs(a),qabs(b)):qsub(qabs(a),qabs(b));
+    return one(`|${val(a)}| ${op} |${val(b)}|`,v,'Спершу знаходимо модулі, потім виконуємо дію',`|${val(a)}| ${op} |${val(b)}| = ${qabs(a).p} ${op} ${qabs(b).p} = ${HQ(v)}`,[[op==='+'?qadd(a,b):qsub(a,b),'Спершу знайди модулі чисел: модуль не буває від’ємним']],'Обчисли кожен модуль')}
+  if(L==3){
+    if(r<.3){const b=R(2,9),k=R(2,9),a=Qn(-b*k);return one(`|${val(a)}| : |${MN}${b}|`,Qn(k),'Спершу знаходимо модулі, потім ділимо',`|${val(a)}| : |${MN}${b}| = ${b*k} : ${b} = ${k}`,[],'Обчисли кожен модуль')}
+    if(r<.55){const a=rInt(2,30);return one(`${MN}|${MN}${a.p}|`,qneg(a),'Спершу обчислюємо модуль, потім беремо протилежне число',`${MN}|${MN}${a.p}| = ${MN}${a.p}`,[[a,'Спершу модуль: |−'+a.p+'| = '+a.p+', а мінус перед ним дає −'+a.p]],'Спершу обчисли модуль')}
+    // |a| + |b| з дробами
+    for(;;){const[d1,d2]=dpair(pick(['mult','cop','com']),10,36),A=Qn(-(R(0,2)*d1+cop(d1)),d1),B=Qn(-cop(d2),d2);
+      const ma=fromN(-A.p,A.q),mb=fromN(-B.p,B.q),c=addCore(ma,'+',mb);
+      return mk9({kind:'mod',qh:`|${val(A)}| + |${val(B)}|`,ans:Qn(NN(c.fin),c.fin.d),traps:[[qadd(A,B),'Модуль не буває від’ємним: |'+TQ(A)+'| = '+TQ(qabs(A))]],
+        sol:`<div class="why">Модулі від’ємних чисел — протилежні їм числа</div><div class="ln">|${val(A)}| + |${val(B)}| = ${H(ma)} + ${H(mb)}</div>`+c.notes.map(t=>`<div class="why">${rich(t)}</div>`).join('')+`<div class="ln">${c.h}</div>`,
+        hint:'Обчисли модулі, а потім додай дроби',hh:`|${val(A)}| + |${val(B)}| = ${H(c.fin)}`})}
+  }
+  // високий: рівняння з модулем
+  if(r<.4){const a=Math.random()<.6?rInt(2,20):rFr(9,4,1),sm=Math.random()<.6;
+    return mk9({kind:'modeq',eq:1,qh:`|${X}| = ${val(a)}`,qtask:`Знайди ${sm?'менший':'більший'} корінь рівняння`,ans:sm?qneg(a):a,
+      traps:[[sm?a:qneg(a),sm?'Рівняння має два корені: '+TQ(a)+' і −'+TQ(a)+'. Менший — від’ємний':'Більший із двох коренів — додатний']],
+      sol:`<div class="why">Модуль дорівнює ${rich(TQ(a))} у двох чисел: ${rich(TQ(a))} і ${rich(MN+TQ(a))}</div><div class="ln">${X} = ${val(a)} або ${X} = ${MN}${val(a)}</div>`,hint:'Яких двох чисел модуль дорівнює правій частині?',hh:`|${X}| = ${val(a)}: ${HQ(sm?qneg(a):a)}`})}
+  if(r<.6){const v=pick([-1,0,1]),a=v<0?R(2,9):v>0?R(2,9):0;const rhs=v<0?MN+a:`${a}`,n=v<0?0:v===0?1:2;
+    return mk9({kind:'modeq',words:1,qh:`Скільки коренів має рівняння |${X}| = ${rhs}?`,ans:Qn(n),
+      traps:[[Qn(v<0?1:v===0?2:1),v<0?'Модуль не може бути від’ємним — коренів немає':v===0?'Модуль дорівнює нулю лише в числа 0':'Модуль '+a+' мають два числа: '+a+' і −'+a]],
+      sol:`<div class="why">${v<0?'Модуль числа не буває від’ємним, тому коренів немає':v===0?'Модуль дорівнює нулю лише в числа 0 — один корінь':`Модуль ${a} мають два числа: ${a} і ${MN}${a}`}</div><div class="ln">Коренів: ${n}</div>`,hint:'Модуль — відстань від нуля, він не буває від’ємним',hh:`|${X}| = ${rhs}: ${n}`})}
+  if(r<.8){const a=rFr(9,4,1);return mk9({kind:'opp',words:1,qh:`Яке від’ємне число має модуль ${val(a)}?`,ans:qneg(a),traps:[[a,'Потрібне від’ємне число']],sol:`<div class="why">Модуль ${rich(TQ(a))} мають числа ${rich(TQ(a))} і ${rich(MN+TQ(a))}; від’ємне з них — ${rich(MN+TQ(a))}</div><div class="ln">|${HQ(qneg(a))}| = ${val(a)}</div>`,hint:'Модуль — відстань від нуля, тож таких чисел два',hh:`|${HQ(qneg(a))}| = ${val(a)}`})}
+  const a=rInt(5,30),b=rInt(-20,-2),c=rInt(2,15),v=qadd(qneg(a),qsub(qabs(b),c));
+  return one(`${MN}|${MN}${a.p}| + |${val(b)}| ${MN} ${c.p}`,v,'Спершу обчислюємо модулі, потім виконуємо дії по порядку',`${MN}${a.p} + ${-b.p} ${MN} ${c.p} = ${HQ(v)}`,[[qadd(a,qsub(qabs(b),c)),'Перед першим модулем стоїть мінус: −|−'+a.p+'| = −'+a.p]],'Обчисли модулі, не загуби мінус перед першим модулем');
+}
+
+/* ---------- порівняння ---------- */
+// елемент: {v: значення, s: HTML, e: пояснення обчислення або ''}
+const it=(v,s,e='')=>({v,s:s||HQ(v),e});
+const itD=v=>({v,s:decS(v),e:'',dec:1});
+function cmpTask(A,B){
+  const cc=qcmp(A.v,B.v),ans=cc<0?'<':cc>0?'>':'=';
+  const out=[],why=t=>out.push(`<div class="why">${rich(t)}</div>`),ln=h=>out.push(`<div class="ln">${h}</div>`);
+  [A,B].forEach(x=>{if(x.e)ln(x.e)});
+  const a=A.v,b=B.v,sa=Math.sign(a.p),sb=Math.sign(b.p);let kind;
+  const dens=(x,y)=>{ // порівняння модулів через спільний знаменник
+    const X1=qabs(x),Y1=qabs(y);if(X1.q===1&&Y1.q===1)return `${HQ(X1)} ${sg(SIGN(qcmp(X1,Y1),0))} ${HQ(Y1)}`;
+    const L=Lc(X1.q,Y1.q),f=z=>{const m=fromN(z.p*L/z.q,L);return m.w&&m.n?MX(m.w,m.n,L):m.w?`${m.w}`:F(m.n,L)};
+    return [X1.q!==L?`${HQ(X1)} = ${f(X1)}`:'',Y1.q!==L?`${HQ(Y1)} = ${f(Y1)}`:'',`${f(X1)} ${sg(SIGN(qcmp(X1,Y1),0))} ${f(Y1)}`].filter(Boolean).join(';&nbsp; ')};
+  const shownA=A.e?HQ(a):A.s,shownB=B.e?HQ(b):B.s;
+  if(A.dec||B.dec){if(A.dec&&!B.dec&&b.q!==1)ln(`${A.s} = ${HQ(a)}`);if(B.dec&&!A.dec&&a.q!==1)ln(`${B.s} = ${HQ(b)}`)}
+  if(sa!==sb){kind='sign';why(sa===0||sb===0?'Нуль більший за будь-яке від’ємне число і менший за будь-яке додатне':'Будь-яке додатне число більше за будь-яке від’ємне')}
+  else if(sa>0){kind='pos';why('Обидва числа додатні — порівнюємо як звичайно');ln(dens(a,b))}
+  else if(sa<0){kind='neg';why('З двох від’ємних чисел більше те, модуль якого менший');ln((A.dec&&B.dec?`|${A.s}| = ${A.s.slice(1)};&nbsp; |${B.s}| = ${B.s.slice(1)};&nbsp; ${A.s.slice(1)} ${sg(SIGN(qcmp(qabs(a),qabs(b)),0))} ${B.s.slice(1)}`:dens(a,b)))}
+  else kind='zero';
+  why('Отже,');ln(`${A.s} ${sg(ans)} ${B.s}`);
+  return{kind:'cmp',mode:'cmp',A,B,ans,qh:`${A.s} ${QB} ${B.s}`,sol:out.join(''),cm:kind,
+    hint:kind==='neg'?'З двох від’ємних чисел більше те, що ближче до нуля':kind==='sign'?'Від’ємне число менше за нуль і за будь-яке додатне':(A.e||B.e)?'Спершу обчисли значення':'Порівняй числа',hh:`${A.s} ${sg(ans)} ${B.s}`};
+}
+function cmpMsg(c){
+  const k=cur.cm,ex=cur.A.e||cur.B.e;
+  if(ex&&c===SIGN(qcmp(qabs(cur.A.v),qabs(cur.B.v)),0)&&k!=='pos')return 'Спершу обчисли модулі й протилежні числа, а потім порівнюй';
+  if(k==='neg')return 'З двох від’ємних чисел більше те, модуль якого менший: воно ближче до нуля';
+  if(k==='sign')return 'Будь-яке від’ємне число менше за нуль і за будь-яке додатне число';
+  return ex?'Спершу обчисли значення виразів':'Не зовсім';
+}
+function genCmp(L){
+  const sw=(A,B)=>Math.random()<.5?cmpTask(A,B):cmpTask(B,A);
+  const r=Math.random();
+  if(L==1){if(r<.45){let a,b;do{a=rInt(-20,-1);b=rInt(-20,-1)}while(!qcmp(a,b));return sw(it(a),it(b))}
+    if(r<.8)return sw(it(rInt(-20,-1)),it(Math.random()<.25?Qn(0):rInt(1,20)));
+    const a=rInt(2,12),b=rInt(-12,12);return sw(it(qabs(Qn(-a.p)),`|${MN}${a.p}|`,`|${MN}${a.p}| = ${a.p}`),it(b))}
+  if(L==2){if(r<.4){for(;;){const a=rDec(9,pick([1,2])),b=rDec(9,pick([1,2]));if(qcmp(a,b)&&Math.abs(a.p/a.q-b.p/b.q)<1.5)return sw(itD(a),itD(b))}}
+    if(r<.75){const d=R(3,15);let x,y;do{x=cop(d);y=cop(d)}while(x===y);return sw(it(Qn(-x,d)),it(Qn(-y,d)))}
+    return sw(it(rFr(9,3,-1)),it(Math.random()<.5?rFr(9,3,1):Qn(0)))}
+  if(L==3){if(r<.5){for(;;){const[d1,d2]=dpair(pick(['cop','com','mult']),12,60),w=R(0,3),a=Qn(-(w*d1+cop(d1)),d1),b=Qn(-(w*d2+cop(d2)),d2);if(qcmp(a,b))return sw(it(a),it(b))}}
+    if(r<.75){const a=rInt(2,15),b=rInt(-15,-2);return sw(it(qneg(qabs(Qn(-a.p))),`${MN}|${MN}${a.p}|`,`${MN}|${MN}${a.p}| = ${MN}${a.p}`),it(b))}
+    const a=rInt(2,15),b=rFr(9,4,1);return sw(it(a,`${MN}(${MN}${a.p})`,`${MN}(${MN}${a.p}) = ${a.p}`),it(qneg(b)))}
+  if(r<.4){for(;;){const a=rDec(5,pick([1,2])),f=rFr(pick([4,5,8,10,20]),0,1),b=Qn(-(Math.floor(-a.p/a.q)*f.q+f.p),f.q);if(!isDecQ(b)||!qcmp(a,b))continue;if(Math.abs(a.p/a.q-b.p/b.q)>.5)continue;return sw(itD(a),it(b))}}
+  if(r<.7){for(;;){const a=rDec(4,1),b=qabs(a);const m=fromN(b.p,b.q);const B=Math.random()<.5?it(b,`|${MN}${m.w&&m.n?MX(m.w,m.n,m.d):m.w?m.w:F(m.n,m.d)}|`,`|${MN}${H(m)}| = ${H(m)}`):it(qneg(b),`${MN}|${decS(a)}|`,`${MN}|${decS(a)}| = ${decS(a)}`);return sw(itD(a),B)}}
+  for(;;){const[d1,d2]=dpair('com',12,60),w=R(1,5),a=Qn(-(w*d1+cop(d1)),d1),b=Qn(-(w*d2+cop(d2)),d2);if(qcmp(a,b))return sw(it(a),it(b,`${MN}|${HQ(b)}|`,`${MN}|${HQ(b)}| = ${HQ(b)}`))}
+}
+const pl=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b===1?f[0]:b>=2&&b<=4?f[1]:f[2]};
+
+const TASK={pt:'Координатна пряма',dist:'Координатна пряма',move:'Координатна пряма',betw:'Координатна пряма',mid:'Координатна пряма',neigh:'Координатна пряма',mod:'Обчисли',opp:'Протилежні числа і модуль',modeq:'Рівняння з модулем',cmp:'Порівняй'};
+const LEAD={pt:'Від’ємне число пиши зі знаком «−»',dist:'Відстань не буває від’ємною',move:'Ліворуч — менші числа, праворуч — більші',betw:'Не забудь про нуль',mid:'Число може бути від’ємним або дробовим',neigh:'Від’ємне число пиши зі знаком «−»',mod:'Модуль — відстань від нуля до числа',opp:'Знак «−» — кнопка на клавіатурі',modeq:'Модуль не буває від’ємним',cmp:'Обери знак: &lt;, = або &gt;'};
+function gen(level){
+  const mode=st.mode==='all'?pick(['line','mod','cmp']):st.mode;
+  const g=mode==='line'?genLine(level):mode==='mod'?modTask(level):genCmp(level);
+  return{task:g.qtask||TASK[g.kind],...g,mode:g.kind==='cmp'?'cmp':mode};
+}
+/* ---------- стан і інтерфейс ---------- */
+let tmr,cur,ok=0,bad=0,streak=0,locked=false,helped=false,chosen='',negIn=false;
+let fld={w:'',n:'',d:''},act='n';
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const EX={
+  1:`координата точки на прямій; |${MN}12|; протилежне до ${MN}7; ${MN}8 і ${MN}3`,
+  2:`точка ${MN}1${F(2,3)} на прямій; відстань між ${MN}5 і 7; |${MN}3${F(2,5)}|; ${MN}3,7 і ${MN}3,15`,
+  3:`${MN}|${MN}9|; |${MN}1${F(1,2)}| + |${MN}${F(2,3)}|; ${MN}2${F(1,3)} і ${MN}2${F(2,7)}`,
+  4:`скільки цілих чисел між ${MN}4${F(1,3)} і 2${F(1,2)}; |${X}| = 7; ${MN}1,7 і ${MN}1${F(3,4)}`};
+$('ruleEx').innerHTML=`Наприклад, |${MN}7| = 7, |0| = 0;&nbsp; ${MN}(${MN}5) = 5;&nbsp; ${MN}8 &lt; ${MN}3, бо |${MN}8| &gt; |${MN}3|;&nbsp; ${MN}${F(3,4)} &lt; ${MN}${F(2,3)}, бо ${F(9,12)} &gt; ${F(8,12)}.`;
+
+function drawPad(){
+  const p=$('pad');
+  if(cur.kind==='cmp'){p.className='pad cmp';p.innerHTML=['<','=','>'].map(k=>`<button type="button" class="k" data-k="${k}" aria-label="${k==='<'?'менше':k==='>'?'більше':'дорівнює'}">${sg(k)}</button>`).join('');return}
+  p.className='pad';
+  p.innerHTML=['7','8','9','0','⌫','4','5','6','←','→','1','2','3','−','ОК'].map(k=>`<button type="button" data-k="${k}" class="k ${k==='ОК'?'enter':/^\d$/.test(k)?'':'op'}" aria-label="${k==='⌫'?'Стерти':k==='←'?'Попереднє поле':k==='→'?'Наступне поле':k==='−'?'Знак мінус':k}">${k}</button>`).join('');
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.k)return;press(b.dataset.k);if(e.detail)b.blur()});
+$('ans').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||locked)return;act=b.dataset.f;draw()});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='Enter'&&e.target.closest('a,#theme,.chip,.tools button,#reset'))return;
+  if(/^\d$/.test(k))press(k);
+  else if(k==='<'||k==='>'||k==='=')press(k);
+  else if(k==='-'||k==='−')press('−');
+  else if(k==='Backspace')press('⌫');
+  else if(k==='ArrowRight'||k==='/'||k===' '||(k==='Tab'&&!e.shiftKey&&cur.kind!=='cmp'))press('→');
+  else if(k==='ArrowLeft'||(k==='Tab'&&e.shiftKey&&cur.kind!=='cmp'))press('←');
+  else if(k==='Enter')press('ОК');
+  else return;
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')next();return}
+  if(cur.kind==='cmp'){if('<=>'.includes(k)){chosen=k;check()}return}
+  if(k==='−'){negIn=!negIn;draw();return}
+  const FL=cur.FL,i=FL.indexOf(act);
+  if(/^\d$/.test(k)){if(fld[act].length<4)fld[act]+=k}
+  else if(k==='⌫'){if(fld[act])fld[act]=fld[act].slice(0,-1);else if(i>0){act=FL[i-1];fld[act]=fld[act].slice(0,-1)}}
+  else if(k==='→'){if(i<FL.length-1)act=FL[i+1]}
+  else if(k==='←'){if(i>0)act=FL[i-1]}
+  else if(k==='ОК')return check();
+  else return;
+  draw();
+}
+function draw(){
+  const a=$('ans');a.className='ans';
+  if(cur.kind==='cmp'){a.innerHTML=chosen?`${cur.A.s} ${sg(chosen)} ${cur.B.s}`:'<span class="ph">обери знак: &lt;, = або &gt;</span>';return}
+  const fx=cur.fix||{};
+  const b=f=>fx[f]!=null?`<b>${fx[f]}</b>`:`<button type="button" class="fld${!locked&&act===f?' act':''}" data-f="${f}" aria-label="${{w:'Ціла частина',n:'Чисельник',d:'Знаменник'}[f]}">${fld[f]||'&nbsp;'}</button>`;
+  a.innerHTML=(cur.kind==='word'?'<span class="eqs">Відповідь:</span>':cur.eq?`<span class="eqs">${X} =</span>`:'<span class="eqs">=</span>')+(negIn?'<span class="sgn">−</span>':'')+(cur.FL.includes('w')?b('w'):'')+(cur.FL.includes('n')?`<span class="fr">${b('n')}<i></i>${b('d')}</span>`:'')+(cur.unit?`<span class="un">${cur.unit}</span>`:'');
+}
+
+function next(){
+  clearTimeout(tmr);cur=gen(st.level);locked=false;helped=false;chosen='';negIn=false;
+  fld={w:'',n:'',d:''};act=cur.act||(cur.FL?cur.FL[0]:'');
+  $('task').textContent=cur.task;$('task').title='';
+  $('q').innerHTML=cur.qh;$('q').className=cur.words?'words':'';
+  say(LEAD[cur.kind]);if(cur.kind==='cmp')$('msg').innerHTML='Обери знак: &lt;, = або &gt;';
+  $('sol').className='';$('sol').innerHTML='';$('lvName').textContent=LV[st.level]+' рівень';
+  drawPad();draw();
+}
+const showSol=()=>{$('sol').innerHTML=cur.sol;$('sol').className='on'};
+const same=(v,d,V,D)=>v*D===V*d;
+function check(){
+  const a=$('ans');let right,msg;
+  if(cur.kind==='cmp'){right=chosen===cur.ans;if(!right)msg=cmpMsg(chosen)}
+  else{
+    const E=cur.ans,FL=cur.FL;
+    if(!FL.some(f=>fld[f]!=='')){say('Впиши відповідь');return}
+    const frac=fld.n!==''||fld.d!=='';
+    if(frac&&(!fld.n||!fld.d)){say('Заповни і чисельник, і знаменник. Ціле число пиши в ліву клітинку');act=!fld.n?'n':'d';draw();return}
+    const w=+fld.w||0,n=frac?+fld.n:0,d=frac?+fld.d:1;
+    if(!d){say('Знаменник не може дорівнювати нулю');return}
+    const v=(negIn?-1:1)*(w*d+n);
+    if(v*E.q===E.p*d){
+      if(n>=d&&n){say(w?'Значення правильне, але дробова частина має бути правильним дробом. Виділи з неї цілу частину':'Значення правильне, але це неправильний дріб. Виділи цілу частину');act='w';draw();return}
+      if(n&&gcd(n,d)>1){say('Значення правильне, але дріб ще можна скоротити. Скороти його до кінця');act='n';draw();return}
+      right=true;
+    }else{
+      right=false;
+      for(const[t,m]of cur.traps)if(v*t.q===t.p*d){msg=m;break}
+      if(!msg&&E.p&&v*E.q===-E.p*d)msg='Перевір знак числа';
+    }
+  }
+  const L=st.lv[st.level];
+  locked=true;
+  if(right){
+    draw();a.classList.add('ok');
+    if(!helped){ok++;streak++;L.ok++;if(streak>st.best)st.best=streak}
+    say(helped?'Правильно! Наступне — вже без підказки':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(streak>=5&&streak%5===0?` Серія ${streak}!`:''));
+    log(true);tmr=setTimeout(next,1100);
+  }else{
+    draw();a.classList.add('bad');void a.offsetWidth;a.classList.add('shake');
+    if(!helped){bad++;streak=0;L.bad++}
+    say((msg||'Не зовсім')+'. Подивись розв’язок і натисни Enter / ОК');
+    showSol();log(false);
+    if(cur.kind==='cmp'){$('pad').className='pad';$('pad').innerHTML='<button type="button" class="k enter next" data-k="ОК">Далі</button>'}
+  }
+  save();stats();
+}
+function log(y){st.hist.unshift({y,h:cur.hh});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+  $('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${h.h}</span></li>`).join('');
+}
+function setGroup(id,attr,val){for(const b of $(id).querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset[attr]===String(val))}
+const lvInfo=()=>{$('lvEx').innerHTML='Приклади рівня: '+EX[st.level]};
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.level=+b.dataset.l;save();setGroup('levels','l',st.level);lvInfo();streak=0;stats();next();if(e.detail)b.blur()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.mode=b.dataset.m;save();setGroup('modes','m',st.mode);next();if(e.detail)b.blur()});
+$('hint').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;say(cur.hint)};
+$('show').onclick=e=>{if(e.detail)e.currentTarget.blur();if(locked)return;helped=true;if(streak){streak=0;stats()}showSol();say('Розбери розв’язок і спробуй записати відповідь самостійно')};
+$('skip').onclick=e=>{if(e.detail)e.currentTarget.blur();next()};
+$('reset').onclick=e=>{
+  const b=e.target;if(e.detail)b.blur();
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+
+/* тема */
+const root=document.documentElement;
+function setTheme(t,saveIt){
+  root.dataset.theme=t;
+  $('theme').textContent=t==='dark'?'Світла тема':'Темна тема';
+  if(saveIt){try{localStorage.setItem('theme',t)}catch(e){}}
+}
+$('theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true));
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+
+if(!['line','mod','cmp','all'].includes(st.mode))st.mode='line';
+setGroup('levels','l',st.level);setGroup('modes','m',st.mode);lvInfo();stats();next();
+}
+</script>
+</body>
+</html>

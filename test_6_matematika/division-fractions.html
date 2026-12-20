@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ділення звичайних дробів, 6 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f7fc; --grid:#d9e1f0; --ink:#1c2c7a; --text:#1d2233; --muted:#576079; --red:#e0434b;
+  --card:#fff; --line:#c6d1e6; --on-ink:#fff; --ok:#d6f3de; --ok-b:#2f9e57; --bad:#fddcde; --bad-b:#d6404a;
+  --display:"Unbounded","Onest",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0e1630; --grid:#1b2748; --ink:#9bb7ff; --text:#e8ecfa; --muted:#a0abc9; --red:#ff7b83;
+  --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
+}
+*{box-sizing:border-box}
+body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px}
+body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; background:var(--red); opacity:.55; pointer-events:none}
+@media (max-width:760px){body::before{display:none}}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:4px}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+.top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
+.back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
+.sub{color:var(--muted); margin:0 0 28px}
+.panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px}
+.fields{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0 20px}
+@media (max-width:640px){.fields{grid-template-columns:1fr}}
+label.f{display:grid; gap:6px; font-weight:500; font-size:.95rem}
+input[type=text],select{font:400 1.05rem var(--body); color:var(--text); background:var(--paper); border:1.5px solid var(--line); border-radius:8px; padding:11px 13px; width:100%}
+input[type=text]:focus,select:focus{border-color:var(--ink)}
+.btn{background:var(--ink); color:var(--on-ink); font:600 1rem var(--body); padding:14px 26px; border-radius:10px; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--red); transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.btn:disabled{opacity:.5; cursor:not-allowed; box-shadow:none}
+.err{color:var(--bad-b); margin:12px 0 0; min-height:1.4em; font-weight:500}
+.rules{margin:0; padding-left:1.1em; color:var(--muted)}
+.timer{position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 -20px 22px; padding:12px 20px; background:var(--card); border-bottom:2px solid var(--ink)}
+.timer b{font:700 1.5rem var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.timer.low b{color:var(--red)}
+.timer span{color:var(--muted); font-size:.95rem}
+.part{font:600 1.1rem var(--body); color:var(--ink); margin:30px 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
+.q{background:var(--card); border:2px solid var(--line); border-radius:6px 16px 6px 16px; padding:18px; margin-bottom:14px; display:flex; gap:16px; align-items:flex-start; transition:background .25s,border-color .25s}
+.num{flex:none; width:44px; height:44px; display:grid; place-items:center; font:700 1.2rem var(--display); color:var(--ink); border:2px solid var(--ink); border-radius:4px}
+.body{flex:1; min-width:0}
+.body p{margin:0 0 10px; font-weight:500}
+.opt{display:flex; gap:10px; align-items:center; padding:8px 12px; border:1.5px solid var(--line); border-radius:8px; margin-bottom:6px; cursor:pointer; background:var(--paper)}
+.opt:hover{border-color:var(--ink)}
+.opt input{accent-color:var(--ink); width:18px; height:18px}
+.mrow{display:flex; gap:12px; align-items:center; padding:10px 12px; border:2px solid transparent; border-radius:8px; margin-bottom:6px; flex-wrap:wrap}
+.mrow .eq{flex:1 1 150px; font-weight:600; font-size:1.1rem}
+.mrow select{flex:0 1 160px}
+.key{display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:6px; margin-bottom:12px; color:var(--muted)}
+.key>span{padding:4px 10px; background:var(--paper); border:1px solid var(--line); border-radius:6px}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+.pts{color:var(--muted); font-size:.85rem; font-weight:400}
+.result{text-align:center; margin-top:28px}
+.score{font:700 clamp(2.2rem,8vw,3.6rem) var(--display); color:var(--ink); margin:0}
+.result p{margin:6px 0}
+.actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:22px 0 60px}
+.ghost{background:var(--card); color:var(--ink); box-shadow:none}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.2; margin:0 3px; text-align:center; font-weight:500}
+.fr>span:first-child{border-bottom:1.5px solid currentColor; padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../index.html">На головну</a>
+    <button class="theme" id="theme" type="button" aria-label="Змінити тему оформлення">Темна тема</button>
+  </header>
+
+  <h1>Ділення звичайних дробів</h1>
+  <p class="sub">6 клас, математика. Ділення дробів і мішаних чисел, знаходження числа за його дробом, рівняння, значення виразів, задачі. 10 завдань, 12 балів, 35 хвилин.</p>
+
+  <section class="panel" id="start">
+    <ul class="rules">
+      <li>Завдання 1–6: одна правильна відповідь (по 1 балу).</li>
+      <li>Завдання 7: три пари, у кожній обери відповідь із п’яти варіантів (по 1 балу за пару).</li>
+      <li>Завдання 8–10: впиши відповідь (по 1 балу). Тест можна проходити скільки завгодно разів.</li>
+    </ul>
+    <div class="fields">
+      <label class="f">Прізвище<input type="text" id="sn" autocomplete="family-name"></label>
+      <label class="f">Ім’я<input type="text" id="nm" autocomplete="given-name"></label>
+      <label class="f">Клас<input type="text" id="cl" placeholder="5-А"></label>
+    </div>
+    <button class="btn" id="go" type="button">Почати тест</button>
+    <p class="err" id="e1" role="alert"></p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="timer" id="tm"><span>Залишилось часу</span><b id="clock">35:00</b></div>
+    <div id="qs"></div>
+    <div class="actions"><button class="btn" id="fin" type="button">Завершити та відправити</button></div>
+    <div class="panel result" id="res" hidden>
+      <p class="score" id="score"></p>
+      <p id="grade"></p>
+      <p id="status" role="status"></p>
+      <div class="actions"><button class="btn ghost" id="again" type="button" style="border:2px solid var(--ink)">Пройти ще раз</button><a class="btn ghost" href="../index.html" style="border:2px solid var(--ink); text-decoration:none">На головну</a></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* Адреса веб-застосунку Google Apps Script (вставте свою) */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgZwS0eVpRkhIxnx-aijAni8AkP98MB38CIQft51qPuerBWEnYtDRNxk7oRMf4nw-XdA/exec";
+const TOPIC = "Ділення звичайних дробів", MAX_SEC = 35*60;
+
+const TESTS = [
+  {q:"Виконайте ділення: {5/12} : {15/8}.", o:["{25/32}","{9/2}","{2/9}","{1/18}"], a:2},
+  {q:"Знайдіть число, {3/4} якого дорівнюють 27.", o:["21","48","36","20"], a:2},
+  {q:"Обчисліть 2{1/4} : 1{1/2}.", o:["{2/3}","3{3/8}","1{1/8}","1{1/2}"], a:3},
+  {q:"Розв’яжіть рівняння {3/5}x = {9/20}.", o:["{27/100}","{4/3}","{3/4}","{5/12}"], a:2},
+  {q:"Обчисліть 1,5 : {3/8}.", o:["{9/16}","{1/4}","4","{4/9}"], a:2},
+  {q:"Для фарбування паркану використали {3/5} усієї фарби, це 18 кг. Скільки кілограмів фарби було спочатку?", o:["10{4/5}","30","12","45"], a:1}
+];
+const MATCH = {
+  q:"Установіть відповідність між виразами (1–3) та їхніми значеннями (А–Д) при заданих значеннях змінної.",
+  rows:[{e:"a : {3/5}, a = {9/10}", a:0},{e:"a : {2/7}, a = {2/7}", a:1},{e:"2,4 : a, a = 1{1/5}", a:2}],
+  opts:["1{1/2}","1","2","{2/3}","{27/50}"]
+};
+const OPEN = [
+  {q:"Обчисліть значення виразу {5/9} : ({3/4} − {1/6}). Відповідь запишіть дробом через скісну риску, наприклад 7/3.", a:"20/21", im:"text"},
+  {q:"Розв’яжіть рівняння {5/8} : x = 2{1/2}. Відповідь запишіть дробом через скісну риску, наприклад 7/3.", a:"1/4", im:"text"},
+  {q:"Вишні становлять {2/7} дерев, що ростуть у саду, груші — 40 % решти, а яблуні — решту 108 дерев. Скільки всього дерев росте в саду?", a:"252"}
+];
+const L = "АБВГД";
+/* {а/б} -> дріб у стовпчик, як у підручнику */
+const fx = t => t.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
+const $ = id => document.getElementById(id);
+let t0 = null, timerId = null, attempt = 0, finished = false;
+
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const pad = n => String(n).padStart(2,"0");
+const fmt = d => `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+
+function render(){
+  let h = `<h2 class="part">Частина 1. Обери одну правильну відповідь</h2>`;
+  TESTS.forEach((t,i) => {
+    h += `<div class="q" id="c${i}"><span class="num">${i+1}</span><div class="body"><p>${fx(t.q)} <span class="pts">1 бал</span></p>` +
+      shuffle(t.o.map((x,k)=>[x,k])).map(([x,k],n) =>
+        `<label class="opt"><input type="radio" name="t${i}" value="${k}"><span>${L[n]}) ${fx(x)}</span></label>`).join("") + `</div></div>`;
+  });
+  h += `<h2 class="part">Частина 2. Установи відповідність</h2><div class="q" style="display:block"><div style="display:flex;gap:16px"><span class="num">7</span><div class="body"><p>${fx(MATCH.q)} <span class="pts">3 бали</span></p>` +
+    `<div class="key">${MATCH.opts.map((x,n)=>`<span>${L[n]}) ${fx(x)}</span>`).join("")}</div>` +
+    MATCH.rows.map((r,i) => `<div class="mrow" id="c${6+i}"><span class="eq">${i+1}) ${fx(r.e)}</span><select id="m${i}" aria-label="Відповідь до пари ${i+1}"><option value="">Оберіть</option>` +
+      MATCH.opts.map((x,n)=>`<option value="${n}">${L[n]}</option>`).join("") + `</select></div>`).join("") +
+    `</div></div></div><h2 class="part">Частина 3. Впиши відповідь</h2>`;
+  OPEN.forEach((o,i) => {
+    h += `<div class="q" id="c${9+i}"><span class="num">${8+i}</span><div class="body"><p>${fx(o.q)} <span class="pts">1 бал</span></p>` +
+      `<input type="text" id="o${i}" inputmode="${o.im||'decimal'}" placeholder="Відповідь" autocomplete="off" aria-label="Відповідь до завдання ${8+i}"></div></div>`;
+  });
+  $("qs").innerHTML = h;
+}
+
+function start(){
+  const sn = $("sn").value.trim(), nm = $("nm").value.trim(), cl = $("cl").value.trim();
+  if (!sn || !nm || !cl){ $("e1").textContent = "Заповни прізвище, ім’я та клас."; return; }
+  $("e1").textContent = ""; attempt++; finished = false; t0 = new Date();
+  render();
+  $("start").hidden = true; $("quiz").hidden = false; $("res").hidden = true;
+  $("fin").disabled = false; $("fin").parentElement.hidden = false;
+  tick(); timerId = setInterval(tick, 1000);
+  window.scrollTo({top:0});
+}
+function tick(){
+  const left = Math.max(0, MAX_SEC - Math.floor((Date.now()-t0)/1000));
+  $("clock").textContent = `${pad(Math.floor(left/60))}:${pad(left%60)}`;
+  $("tm").classList.toggle("low", left <= 300);
+  if (left === 0 && !finished) finish(true);
+}
+function num(s){
+  s = s.replace(/\s/g,"").replace(",",".").replace(/^[xXхХ]=/,"");
+  return /^-?\d+(\.\d+)?$/.test(s) ? String(parseFloat(s)) : s;
+}
+function check(){
+  const r = [];
+  TESTS.forEach((t,i) => { const c = document.querySelector(`input[name=t${i}]:checked`); r.push(c && +c.value === t.a ? 1 : 0); });
+  MATCH.rows.forEach((x,i) => { const v = $("m"+i).value; r.push(v !== "" && +v === x.a ? 1 : 0); });
+  OPEN.forEach((o,i) => r.push(num($("o"+i).value) === o.a ? 1 : 0));
+  return r;
+}
+async function finish(auto){
+  if (finished) return; finished = true; clearInterval(timerId);
+  const end = new Date(), sec = Math.min(MAX_SEC, Math.round((end-t0)/1000));
+  const r = check(), score = r.reduce((a,b)=>a+b,0);
+  r.forEach((v,i) => $("c"+i).classList.add(v ? "ok" : "bad"));
+  document.querySelectorAll("#qs input,#qs select").forEach(el => el.disabled = true);
+  $("fin").parentElement.hidden = true;
+  $("score").textContent = `${score} з 12`;
+  $("grade").textContent = `Оцінка: ${score} ${score===1?"бал":score<5&&score>0?"бали":"балів"} за 12-бальною шкалою` + (auto===true ? ". Час вичерпано, тест завершено автоматично." : ".");
+  $("res").hidden = false; $("status").textContent = "Надсилаю результат…";
+  $("res").scrollIntoView({behavior:"smooth", block:"center"});
+  const payload = {start:fmt(t0), end:fmt(end), duration:`${pad(Math.floor(sec/60))}:${pad(sec%60)}`,
+    surname:$("sn").value.trim(), name:$("nm").value.trim(), cls:$("cl").value.trim(), topic:TOPIC,
+    attempt, score, grade:score, tasks:r};
+  if (!SCRIPT_URL){ $("status").textContent = "Результат не надіслано: у файлі не вказано SCRIPT_URL."; return; }
+  try {
+    await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    $("status").textContent = "Результат надіслано вчителю.";
+  } catch(e){ $("status").textContent = "Не вдалося надіслати результат. Перевір інтернет і зроби знімок екрана для вчителя."; }
+}
+$("go").addEventListener("click", start);
+$("fin").addEventListener("click", () => finish(false));
+$("again").addEventListener("click", () => { $("quiz").hidden = true; $("start").hidden = false; window.scrollTo({top:0}); });
+
+/* тема */
+const root = document.documentElement;
+function setTheme(t, save){
+  root.dataset.theme = t;
+  $("theme").textContent = t === "dark" ? "Світла тема" : "Темна тема";
+  if (save){ try { localStorage.setItem("theme", t); } catch(e){} }
+}
+$("theme").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+let saved = null; try { saved = localStorage.getItem("theme"); } catch(e){}
+setTheme(saved || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"), false);
+</script>
+</body>
+</html>

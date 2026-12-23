@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Системи лінійних рівнянь</title>
+<meta name="claude:search" content="Інтерактивний тренажер з алгебри для 7 класу: системи двох лінійних рівнянь, спосіб підстановки і спосіб додавання, у стилі зошита в клітинку, зі світлою і темною темою. Учень розв'язує систему за кроками або одразу записує пару чисел, отримує пояснення помилки й повний розв'язок. Чотири рівні, на високому є дужки, дроби, пряма через дві точки і кількість розв'язків. Systems of linear equations practice, substitution and elimination trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#10142a);--grid:light-dark(#dbe2f1,#1d2444);--card:light-dark(#fff,#181e3a);--soft:light-dark(#f4f7fc,#10142a);--line:light-dark(#c3cde3,#38436f);--ink:light-dark(#1b2033,#e9ecf8);--dim:light-dark(#565d78,#a7afcd);--navy:light-dark(#1c2b7a,#b9c5ff);--on:light-dark(#fff,#10142a);--red:light-dark(#d32f45,#ff8593);--green:light-dark(#157347,#74d6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(90deg,transparent 3px,var(--red) 3px 4px,transparent 4px) 0 0/100% 100% no-repeat,linear-gradient(var(--grid) 1px,transparent 1px) 0 10px/31.5px 31.5px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 3px 0/31.5px 31.5px,var(--bg)}
+header,main{max-width:909px;margin:0 auto;padding:0 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 32px}
+nav a{color:var(--navy);font-weight:600;font-size:18px;text-decoration:none;border-bottom:2px solid var(--red);padding:8px 0 4px}
+h1{font:800 clamp(28px,6.4vw,54px)/1.12 Unbounded,Onest,sans-serif;letter-spacing:-.04em;color:var(--navy);margin:0 0 12px;text-wrap:balance}
+header p{margin:0 0 32px;color:var(--dim);font-size:18px;line-height:1.65}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px 20px 6px 20px;padding:27px}
+h2{font:600 20px/1.3 Onest,sans-serif;color:var(--navy);margin:0 0 12px}
+button{font:500 16px/1.2 Onest,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:8px 18px;cursor:pointer}
+button:hover{border-color:var(--navy)}
+button:active{background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#theme{border-color:var(--navy);color:var(--navy)}
+.opt{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;margin-bottom:9px}
+.opt>span{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:9px}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}
+#ex{margin:14px 0 0;color:var(--dim);font-size:16px}
+.board{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 16px;font-weight:500;font-size:16px}
+.pill b{color:var(--navy)}
+#task{color:var(--dim);font-size:18px;text-align:center;text-wrap:balance}
+.stage{display:grid;gap:14px 24px;align-items:center;justify-items:center}
+.q{font:600 clamp(20px,5.4vw,42px)/1.35 Onest,sans-serif;color:var(--navy);text-align:center;font-variant-numeric:lining-nums}
+.sys{display:inline-flex;align-items:stretch;gap:.22em;text-align:left;max-width:100%}
+.sys>span+span{display:grid;gap:.12em;align-content:center}
+.br{flex:none;width:.44em;display:flex;flex-direction:column;fill:currentColor}.br svg{display:block;overflow:visible;width:100%;flex:none}.br svg+svg{margin-top:-1.5px}.br .bar2{flex:1 1 0;height:0}
+.fr{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.15;font-size:.76em}
+.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:2px solid}
+#work{display:none;list-style:none;margin:0;padding:0;font:500 20px/1.4 Onest,sans-serif;justify-self:stretch}
+#work li{padding:6px 0;overflow-wrap:anywhere}
+#work li+li{border-top:1px solid var(--grid)}
+#work .shown{color:var(--red)}#work .fin{color:var(--green);font-weight:600}
+#work .sys,#sol .sys{margin:4px 0}
+.has #work{display:block}
+@media(min-width:680px){.has{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.has .q{font-size:26px}.has #work{border-left:2px solid var(--red);padding-left:20px}}
+#prompt{text-align:center;font-weight:600;font-size:18px;text-wrap:balance}
+.a{font:500 clamp(22px,5vw,38px)/1.3 Onest,sans-serif;text-align:center;color:var(--navy);background:var(--soft);border:2px solid var(--line);border-radius:8px;padding:12px 10px;overflow-wrap:anywhere}
+.a::after{content:"";display:inline-block;width:3px;height:1em;vertical-align:-.12em;margin-left:3px;background:var(--dim);animation:blink 1s steps(1) infinite}
+.a.ok{color:var(--green);border-color:var(--green)}.a.bad{color:var(--red);border-color:var(--red)}
+.a.ok::after,.a.bad::after{display:none}
+.a .pre{color:var(--ink)}.ph{color:var(--dim);font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#msg{text-align:center;min-height:1.5em;font-size:18px;color:var(--dim)}
+#sol{display:none;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:20px;font-weight:500}
+#sol.on{display:block}
+#sol div:first-child{font-size:16px;font-weight:400;color:var(--dim)}
+.letters,.tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.letters button{min-width:96px;font-size:22px;font-weight:600;color:var(--navy);background:var(--soft)}
+.letters .ch{font-size:17px}
+.ch.yes{background:var(--green);border-color:var(--green);color:var(--on)}.ch.nope{background:var(--red);border-color:var(--red);color:var(--on)}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:518px;width:100%;margin:0 auto}
+.pad button{font-size:21px;min-height:48px;padding:0}
+.pad .op{background:var(--soft);color:var(--navy)}
+.pad .ok{background:var(--navy);border-color:var(--navy);color:var(--on);font-weight:600}
+.pad .wide{grid-column:span 2}
+#alg{margin:0;padding-left:1.4em;display:grid;gap:6px;color:var(--dim)}
+#alg .now{color:var(--navy);font-weight:600}#alg .now::marker{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;text-align:center}
+.stats div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 4px}
+.stats b{display:block;font-size:28px;line-height:1.2;color:var(--navy)}
+.stats small{color:var(--dim);font-size:14px}
+.bars{margin-top:18px;display:grid;gap:8px;font-size:15px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--grid);overflow:hidden}
+.bar i i{background:var(--navy);height:100%;border-radius:0}
+.bar span:last-child{text-align:right;color:var(--dim)}
+#hist{list-style:none;margin:16px 0 0;padding:0}
+#hist li{display:flex;gap:10px;border-top:1px solid var(--grid);padding:6px 0}
+#hist .y{color:var(--green)}#hist .n{color:var(--red)}
+.link{background:none;border:0;border-radius:4px;color:var(--dim);text-decoration:underline;font-size:15px;padding:0}
+@media(max-width:560px){.card{padding:18px 14px}.opt{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:14px}.row button{padding:8px 14px}nav{padding-bottom:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#work,#sol{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.shake,.a::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="index.html">На головну</a><button id="theme">Темна тема</button></nav>
+  <h1>Системи лінійних рівнянь</h1>
+  <p>Тренажер, 7 клас, алгебра. Спосіб підстановки і спосіб додавання. Пиши кнопками або з клавіатури, пару чисел — через крапку з комою: (3; −2). Enter — перевірити.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="opt"><span>Рівень</span><div class="row" id="levels"></div></div>
+    <div class="opt"><span>Спосіб</span><div class="row" id="modes">
+      <button data-m="sub">Підстановка</button>
+      <button data-m="add">Додавання</button>
+      <button data-m="mix">Змішано</button>
+    </div></div>
+    <div class="opt"><span>Відповідь</span><div class="row" id="ways">
+      <button data-w="steps">За кроками</button>
+      <button data-w="ans">Лише пара чисел</button>
+    </div></div>
+    <p id="ex"></p>
+  </div>
+  <section class="card board" aria-label="Завдання">
+    <div class="top">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="stepNo"></span>
+      <span class="pill" id="lvName"></span>
+    </div>
+    <div id="task"></div>
+    <div class="stage" id="stage"><div class="q" id="q"></div><ol id="work"></ol></div>
+    <div id="prompt"></div>
+    <div class="a" id="ans"></div>
+    <div id="msg" aria-live="polite"></div>
+    <div id="sol"></div>
+    <div class="letters" id="letters"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button id="hint">Підказка</button>
+      <button id="show">Показати розв'язок</button>
+      <button id="skip">Наступне</button>
+    </div>
+  </section>
+    <div class="card">
+      <h2 id="algT"></h2>
+      <ol id="alg"></ol>
+    </div>
+    <div class="card">
+      <h2>Мої успіхи</h2>
+      <div class="stats">
+        <div><b id="sOk">0</b><small>правильно</small></div>
+        <div><b id="sBad">0</b><small>помилок</small></div>
+        <div><b id="sAcc">–</b><small>точність</small></div>
+        <div><b id="sBest">0</b><small>рекорд серії</small></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <ul id="hist"></ul>
+      <button class="link" id="reset">Скинути весь прогрес</button>
+    </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='systemy-v1';
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'sub',way:'steps',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- лінійні вирази: {_:число, x:коефіцієнт, ...} ---------- */
+const near=(a,b)=>Math.abs(a-b)<1e-7;
+const norm=s=>s.replace(/\s+/g,'').replace(/−/g,'-').replace(/·/g,'*');
+function parse(src){
+  const s=norm(src);let i=0;const pk=()=>s[i]||'';
+  const fail=()=>{throw new Error('parse')};
+  const lin=(A,B,k)=>{const R={...A};for(const x in B)R[x]=(R[x]||0)+k*B[x];return R};
+  const isC=A=>Object.keys(A).every(x=>x==='_'||A[x]===0);
+  const scale=(A,k)=>Object.fromEntries(Object.entries(A).map(([x,c])=>[x,c*k]));
+  const mul=(A,B)=>isC(A)?scale(B,A._||0):isC(B)?scale(A,B._||0):fail();
+  function expr(){
+    let sg=1;if(/[+-]/.test(pk())&&pk()){sg=s[i++]==='-'?-1:1}
+    let R=lin({_:0},term(),sg);
+    while(pk()==='+'||pk()==='-'){sg=s[i++]==='-'?-1:1;R=lin(R,term(),sg)}
+    return R;
+  }
+  function term(){
+    let R=factor();
+    for(;;){
+      if(pk()==='*'){i++;R=mul(R,factor())}
+      else if(pk()==='/'){i++;const D=factor();if(!isC(D)||!D._)fail();R=scale(R,1/D._)}
+      else if(/[a-z(]/.test(pk()))R=mul(R,factor());
+      else return R;
+    }
+  }
+  function factor(){
+    const c=pk();
+    if(/\d/.test(c)){let n='';while(/\d/.test(pk()))n+=s[i++];return{_:+n}}
+    if(/[a-z]/.test(c)){i++;return{_:0,[c]:1}}
+    if(c==='('){i++;const B=expr();if(pk()!==')')fail();i++;return B}
+    return fail();
+  }
+  const R=expr();if(i<s.length)fail();return R;
+}
+// рівняння у вигляді {a,b,c}: a·u + b·w = c
+function parseEq(src,[u,w]){
+  const p=src.split('=');if(p.length!==2||!p[0]||!p[1])throw new Error('parse');
+  const L=parse(p[0]),Q=parse(p[1]);
+  return{a:(L[u]||0)-(Q[u]||0),b:(L[w]||0)-(Q[w]||0),c:Q._-L._};
+}
+const same=(P,Q)=>(P.a||P.b)&&near(P.a*Q.b,P.b*Q.a)&&near(P.a*Q.c,P.c*Q.a)&&near(P.b*Q.c,P.c*Q.b);
+
+/* ---------- запис ---------- */
+const num=n=>{n=+n.toFixed(3);return(n<0?'−':'')+String(Math.abs(n)).replace('.',',')};
+const pn=n=>n<0?`(${num(n)})`:num(n);
+function lin(list){ // [[коефіцієнт, змінна], ...]
+  const t=list.filter(m=>!near(m[0],0));
+  return t.length?t.map(([c,v],i)=>(i?(c<0?' − ':' + '):(c<0?'−':''))+(v&&near(Math.abs(c),1)?'':num(Math.abs(c)))+v).join(''):'0';
+}
+const eqs=(E,[u,w])=>`${lin([[E.a,u],[E.b,w]])} = ${num(E.c)}`;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const H=s=>esc(s).replace(/ /g,'\u00a0').replace(/([a-z])\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+const S=s=>esc(s).replace(/([a-z])\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+// фігурна дужка з п'яти частин: гачки й вістря не деформуються, тягнуться лише прямі ділянки
+const TOP='M6 20V14C6 5 9 1 15.5 0V1.2C11 2.6 9.4 6 9.4 14V20Z',BAR='<svg class="bar2" viewBox="0 0 16 10" preserveAspectRatio="none"><path d="M6 0H9.4V10H6Z"/></svg>';
+const BR=`<span class="br" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="${TOP}"/></svg>${BAR}<svg viewBox="0 0 16 24"><path d="M6 0V3C6 8 4.5 11 .5 12C4.5 13 6 16 6 21V24H9.4V21C9.4 16 8 13.2 4 12C8 10.8 9.4 8 9.4 3V0Z"/></svg>${BAR}<svg viewBox="0 0 16 20"><path transform="matrix(1 0 0 -1 0 20)" d="${TOP}"/></svg></span>`;
+const sys=a=>`<span class="sys">${BR}<span>${a.map(s=>`<span>${H(s)}</span>`).join('')}</span></span>`;
+const pretty=s=>s.replace(/\+/g,' + ').replace(/−/g,' − ').replace(/=/g,' = ').replace(/;/g,'; ').replace(/  +/g,' ').replace(/^ − /,'−').replace(/([(=;]) − /g,'$1 −').replace(/\( −/g,'(−').replace(/ $/,m=>m);
+
+/* ---------- генератор ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>{let n;do n=R(a,b);while(!n);return n};
+const sg=()=>Math.random()<.5?1:-1;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+const mk=(a,b,[p,q])=>({a,b,c:a*p+b*q});
+const det=E=>E[0].a*E[1].b-E[1].a*E[0].b;
+const fl=(on,E)=>on?{a:E.b,b:E.a,c:E.c}:E; // поміняти ролі змінних
+
+function pairFor(method,level,sol){ // стандартна система, зручна для способу
+  const f=Math.random()<.5,s=f?[sol[1],sol[0]]:sol;let E;
+  do{
+    if(method==='sub'){
+      if(level<=2)E=[mk(nz(-5,5),level===2&&Math.random()<.25?-1:1,s),mk(R(2,5),nz(-5,5),s)];
+      else{
+        const g=Math.random()<.5?R(2,4):1;
+        E=[mk(g*nz(-4,4),g*(g===1?-1:sg()),s),mk(R(3,9),nz(-9,9),s)];
+      }
+    }else if(level<=1){const b=nz(-6,6);E=[mk(R(1,6),b,s),mk(nz(-3,6),-b,s)]}
+    else if(level===2){const b=R(1,4),m=R(1,3);E=[mk(R(1,5),sg()*b,s),mk(R(1,5),sg()*b*m,s)];if(m===1)E[1].b=E[0].b,E[1].c=E[1].a*s[0]+E[1].b*s[1]}
+    else{const P=[[2,3],[3,4],[2,5],[3,5],[4,5],[4,6],[5,6],[3,7],[6,9]],p=pick(P),r=pick(P);
+      E=[mk(r[0],sg()*p[0],s),mk(r[1],sg()*p[1],s)];if(Math.random()<.5)E=[{...E[0]},mk(E[1].a,E[1].b,s)]}
+  }while(!det(E)||E.some(e=>Math.abs(e.c)>70));
+  E=E.map(e=>fl(f,e));
+  return Math.random()<.5?E:E.reverse();
+}
+function gen(level,mode){
+  const method=mode==='mix'?pick(['sub','add']):mode;
+  const vars=pick([['x','y'],['x','y'],['x','y'],['a','b'],['m','n'],['p','t'],['u','v']]);
+  let sol=level===1?[R(-3,6),R(-3,6)]:[R(-6,7),R(-6,7)];
+  if(!sol[0]&&!sol[1])sol=[2,-1];
+  const T={method,vars,sol,tidy:[],kind:'std'};
+  if(level===4){
+    const k=pick(['br','br','fr','fr','line','count']);
+    return({br:brackets,fr:fractions,line:lineTask,count:countTask})[k](T);
+  }
+  if(level===1&&method==='sub'){ // змінну вже виражено
+    const v=R(0,1),o=1-v;let k,b,e1,e2;
+    do{k=nz(-4,4);b=sol[v]-k*sol[o];e1=v?{a:-k,b:1,c:b}:{a:1,b:-k,c:b};e2=mk(R(1,5),nz(-4,5),sol)}while(!det([e1,e2])||Math.abs(e2.c)>50);
+    const text=lin([[k,vars[o]],[b,'']]),src=R(0,1);
+    T.E=src?[e2,e1]:[e1,e2];T.ex={v,src,k,b,text};
+    T.disp=T.E.map((e,i)=>i===src?`${vars[v]} = ${text}`:eqs(e,vars));
+  }else{T.E=pairFor(method,level,sol);T.disp=T.E.map(e=>eqs(e,vars))}
+  return T;
+}
+function brackets(T){
+  T.kind='br';T.E=pairFor(T.method,2,T.sol);T.tidy=[0,1];
+  const [u,w]=T.vars;
+  T.disp=T.E.map(e=>{
+    let m,n;do{m=R(2,5);n=sg()}while(m===e.a&&m*n===e.b);
+    const r=e.a-m,s=e.b-m*n;
+    return `${m}(${u} ${n>0?'+':'−'} ${w})${r?(r<0?' − ':' + ')+lin([[Math.abs(r),u]]):''} = ${lin([[e.c,''],[-s,w]])}`;
+  });
+  return T;
+}
+function fractions(T){
+  T.kind='fr';
+  const [d,h]=pick(T.method==='sub'?[[2,4],[3,6],[2,6],[4,2],[6,3]]:[[2,3],[3,2],[2,5],[3,4],[4,6],[5,2]]),L=lcm(d,h),s=sg();
+  do T.sol=[d*R(-2,3),h*R(-2,3)];while(!T.sol[0]&&!T.sol[1]);
+  const [p,q]=T.sol,[u,w]=T.vars,f=mk(L/d,s*L/h,T.sol);let e;
+  do e=mk(R(1,4),nz(-4,4),T.sol);while(!det([f,e]));
+  const i=R(0,1);T.E=i?[e,f]:[f,e];T.tidy=[i];
+  T.disp=T.E.map((x,j)=>j===i?`${u}/${d} ${s>0?'+':'−'} ${w}/${h} = ${num(p/d+s*q/h)}`:eqs(x,T.vars));
+  T.L=L;return T;
+}
+function lineTask(T){
+  T.kind='line';T.vars=['k','b'];T.sol=[nz(-4,4),nz(-7,7)];
+  const x1=nz(-4,5);let x2;do x2=nz(-4,5);while(x2===x1);
+  const y=x=>T.sol[0]*x+T.sol[1];
+  T.pts=[[x1,y(x1)],[x2,y(x2)]];T.E=T.pts.map(([x,y])=>({a:x,b:1,c:y}));T.tidy=[0,1];
+  T.disp=['y = kx + b',`A(${num(x1)}; ${num(y(x1))}), B(${num(x2)}; ${num(y(x2))})`];
+  return T;
+}
+function countTask(T){
+  T.kind='count';const m=pick([-3,-2,2,3]);let a,b;
+  do{a=R(1,4);b=nz(-5,5)}while(gcd(a,b)>1);
+  const e=mk(a,b,T.sol),k=pick(['one','none','inf']);
+  const g={a:a*m,b:k==='one'?-b*m:b*m,c:e.c*m+(k==='none'?nz(-4,4):0)};
+  T.m=m;T.right=k;T.E=[e,g];if(Math.random()<.5){T.E.reverse();T.m=1/m}
+  T.disp=T.E.map(x=>eqs(x,T.vars));return T;
+}
+
+/* ---------- кроки розв'язування ---------- */
+const nextStep=T=>T.tidy.length?'tidy':T.method==='sub'?(!T.ex?'express':!T.red?'subst':tail(T)):(!T.mul?'mult':!T.red?'elim':tail(T));
+const tail=T=>T.v1===undefined?'val1':T.v2===undefined?'val2':null;
+const C=(e,i)=>i?e.b:e.a;
+const NTH=['перше','друге'];
+function autoMul(T){ // коефіцієнти вже протилежні
+  if(T.method==='add'&&!T.tidy.length&&!T.mul&&(near(T.E[0].a,-T.E[1].a)||near(T.E[0].b,-T.E[1].b)))setMul(T,1,1);
+}
+function setMul(T,m1,m2){
+  const [p,q]=T.E,v=near(m1*p.b+m2*q.b,0)?1:0; // v — змінна, що зникає
+  T.mul=[m1,m2];T.gone=v;
+  T.ME=[p,q].map((e,i)=>({a:e.a*T.mul[i],b:e.b*T.mul[i],c:e.c*T.mul[i]}));
+}
+function prompt(T,s){
+  const V=T.vars,o=T.red?.o;
+  if(s==='tidy'){const i=T.tidy[0];return T.kind==='line'?`Підстав координати точки ${'AB'[i]} у формулу y = kx + b`:T.kind==='fr'?`Позбудься дробів: домнож ${NTH[i]} рівняння на спільний знаменник`:`Спрости ${NTH[i]} рівняння до вигляду a${V[0]} + b${V[1]} = c`}
+  if(s==='express')return 'Вирази одну змінну через іншу';
+  if(s==='subst')return `Підстав вираз замість ${V[T.ex.v]} в інше рівняння`;
+  if(s==='mult')return 'На які числа помножити перше і друге рівняння, щоб коефіцієнти при одній змінній стали протилежними?';
+  if(s==='elim')return 'Додай рівняння почленно і запиши результат';
+  if(s==='val1')return `Знайди ${V[o]}`;
+  return `Підстав ${V[o]} = ${num(T.v1)} і знайди ${V[1-o]}`;
+}
+const ph=(T,s)=>({tidy:T.kind==='line'?'рівняння з k і b':'… = …',express:`${T.vars[0]} = …  або  ${T.vars[1]} = …`,subst:`рівняння з ${T.vars[1-(T.ex?.v||0)]}`,mult:'… ; …',elim:'… = …',val1:'число',val2:'число'})[s];
+const pre=(T,s)=>s==='val1'?T.vars[T.red.o]+' = ':s==='val2'?T.vars[1-T.red.o]+' = ':'';
+
+// еталонна відповідь на крок: input для перевірки, line для дошки
+function canon(T,s){
+  const V=T.vars;
+  if(s==='tidy'){
+    const i=T.tidy[0],e=T.E[i];
+    if(T.kind==='line'){const l=`${num(e.c)} = ${lin([[e.a,'k'],[1,'b']])}`;return{input:l,line:S(l)}}
+    return{input:eqs(e,V),line:S(eqs(e,V))};
+  }
+  if(s==='express'){
+    let best=null;
+    for(const i of [0,1])for(const v of [0,1]){
+      const e=T.E[i],a=C(e,v),k=-C(e,1-v)/a,b=e.c/a;
+      const cost=(Number.isInteger(k)&&Number.isInteger(b)?0:100)+(Math.abs(a)===1?0:5)+(a<0?1:0)+Math.abs(k)/10;
+      if(!best||cost<best.cost)best={cost,v,k,b,a,e};
+    }
+    const {v,k,b,a,e}=best,o=1-v;
+    const l=cost100(best)?`${V[v]} = (${lin([[e.c*Math.sign(a),''],[-C(e,o)*Math.sign(a),V[o]]])})/${Math.abs(a)}`:`${V[v]} = ${lin([[k,V[o]],[b,'']])}`;
+    return{input:l,line:S(l)};
+  }
+  if(s==='subst'){
+    const {v,src,text}=T.ex,o=1-v,e=T.E[1-src],av=C(e,v),ao=C(e,o);
+    const t=[{c:ao,s:V[o]},{c:av,s:`(${text})`}];if(v===0)t.reverse();
+    const raw=t.filter(m=>m.c).map((m,i)=>(i?(m.c<0?' − ':' + '):(m.c<0?'−':''))+(Math.abs(m.c)===1?'':num(Math.abs(m.c)))+m.s).join('')+' = '+num(e.c);
+    const r=redSub(T),sh=`${lin([[r.A,V[o]]])} = ${num(r.C)}`;
+    return{input:raw,line:`${S(raw)}<br>${S(sh)}`};
+  }
+  if(s==='mult'){
+    let b=null;
+    for(const v of [1,0]){const p=C(T.E[0],v),q=C(T.E[1],v),L=lcm(p,q);
+      let m1=L/Math.abs(p),m2=L/Math.abs(q);
+      if(p*q>0){if(m1>m2)m1=-m1;else m2=-m2}
+      const cost=Math.abs(m1)+Math.abs(m2)+(m1<0||m2<0?.5:0);if(!b||cost<b.cost)b={cost,m1,m2}}
+    const t={...T};setMul(t,b.m1,b.m2);
+    return{input:`${num(b.m1)}; ${num(b.m2)}`,line:mulLine(t)};
+  }
+  if(s==='elim'){const r=redAdd(T),l=`${lin([[r.A,V[r.o]]])} = ${num(r.C)}`;return{input:l,line:S(l)}}
+  const o=T.red.o;
+  if(s==='val1'){const n=num(T.sol[o]),x=V[o],l=`${x} = ${n}`;return{input:n,line:S(T.red.A===1?l:`${x} = ${num(T.red.C)} : ${pn(T.red.A)} = ${n}`)}}
+  const v=1-o,n=num(T.sol[v]);
+  if(T.method==='sub'){
+    const t=T.ex.text.replace(new RegExp('(\\d?)'+V[o]),(_,d)=>d?`${d}·${pn(T.v1)}`:pn(T.v1)).replace(/^\((−\d+)\)/,'$1');
+    return{input:n,line:S(t===n?`${V[v]} = ${n}`:`${V[v]} = ${t} = ${n}`)};
+  }
+  const e=Math.abs(C(T.E[0],v))<=Math.abs(C(T.E[1],v))?T.E[0]:T.E[1],co=C(e,o),cv=C(e,v);
+  const known=(i)=>`${Math.abs(co)===1?'':num(Math.abs(co))+'·'}${pn(T.v1)}`;
+  const parts=[{c:co,s:known()},{c:cv,s:lin([[Math.abs(cv),V[v]]])}];if(v===0)parts.reverse();
+  const l=parts.map((m,i)=>(i?(m.c<0?' − ':' + '):(m.c<0?'−':''))+m.s).join('')+' = '+num(e.c);
+  return{input:n,line:`${S(l)}<br>${S(V[v]+' = '+n)}`};
+}
+const cost100=b=>b.cost>=100;
+const mulLine=T=>sys(T.E.map((e,i)=>eqs(e,T.vars)+(T.mul[i]===1?'':`  | · ${pn(T.mul[i])}`)))+'<br>'+sys(T.ME.map(e=>eqs(e,T.vars)));
+function redSub(T){
+  const {v,src,k,b}=T.ex,o=1-v,e=T.E[1-src];let A=C(e,o)+C(e,v)*k,c=e.c-C(e,v)*b;
+  if(!near(A,Math.round(A))||!near(c,Math.round(c))){const m=Math.abs(C(T.E[src],v));A*=m;c*=m}
+  return{o,A:near(A,Math.round(A))?Math.round(A):A,C:near(c,Math.round(c))?Math.round(c):c};
+}
+function redAdd(T){const [p,q]=T.ME,o=1-T.gone;return{o,A:C(p,o)+C(q,o),C:p.c+q.c}}
+
+const no=msg=>({bad:1,msg}),soft=msg=>({soft:1,msg});
+const UNREAD='Не можу прочитати запис — перевір дужки і знаки';
+// перевірка кроку; якщо правильно — змінює T
+function apply(T,s,input){
+  const V=T.vars,x=norm(input);let P;
+  const line=S(pretty(input.replace(/\s+/g,'')));
+  if(s==='tidy'){
+    if(!x.includes('='))return soft('Запиши рівняння зі знаком =');
+    try{P=parseEq(x,V)}catch(e){return soft(UNREAD)}
+    const i=T.tidy[0],e=T.E[i],good=same(P,e);
+    if(T.kind==='line'){
+      if(!good){const [a,b]=T.pts[i];
+        return no(same(P,{a:b,b:1,c:a})?'Переплутано координати: перша — x, друга — y':same(P,T.E[1-i])?`Це рівняння для точки ${'BA'[i]}, а потрібна ${'AB'[i]}`:`У точки ${'AB'[i]}: x = ${num(a)}, y = ${num(b)}. Підстав їх замість x і y`)}
+    }else{
+      if(!good){
+        if(near(P.a*e.b,P.b*e.a)&&(P.a||P.b))return no(T.kind==='fr'?'На спільний знаменник множ і праву частину':'Коефіцієнти зліва правильні, перевір праву частину');
+        return no(T.kind==='fr'?`Помнож кожен доданок на ${T.L}`:'Перевір розкриття дужок і знаки при перенесенні');
+      }
+      const [l,r]=x.split('=');
+      if(x.includes('/'))return soft('Ще лишилися дроби — домнож на спільний знаменник');
+      if(!/^-?\d+$/.test(r)||!/^-?\d*[a-z][+-]\d*[a-z]$/.test(l))return soft(`Правильно, але спрости до кінця: ${V[0]} і ${V[1]} зліва, число справа`);
+    }
+    T.E[i]=P;T.tidy=T.tidy.slice(1);return{ok:1,line};
+  }
+  if(s==='express'){
+    const m=x.match(/^([a-z])=([^=]+)$/);
+    if(!m||!V.includes(m[1]))return soft(`Зліва має стояти лише змінна: ${V[0]} = … або ${V[1]} = …`);
+    const v=V.indexOf(m[1]),o=1-v;
+    if(m[2].includes(m[1]))return soft(`Справа не має бути змінної ${m[1]}`);
+    try{P=parse(m[2])}catch(e){return soft(UNREAD)}
+    const k=P[V[o]]||0,b=P._,Q=v?{a:-k,b:1,c:b}:{a:1,b:-k,c:b},src=T.E.findIndex(e=>same(Q,e));
+    if(src<0){
+      const sign=T.E.some(e=>{const a=C(e,v);return near(Math.abs(C(e,o)/a),Math.abs(k))&&near(Math.abs(e.c/a),Math.abs(b))});
+      return no(sign?'Перевір знаки: при перенесенні через = знак змінюється':'Це не випливає з жодного рівняння системи. Перенеси доданок і поділи на коефіцієнт');
+    }
+    T.ex={v,src,k,b,text:pretty(input.replace(/\s+/g,'').split('=')[1]).trim()};return{ok:1,line};
+  }
+  if(s==='subst'||s==='elim'){
+    if(!x.includes('='))return soft('Запиши рівняння зі знаком =');
+    try{P=parseEq(x,V)}catch(e){return soft(UNREAD)}
+    const r=s==='subst'?redSub(T):redAdd(T),o=r.o,v=1-o,A=C(P,o),c=P.c;
+    if(!near(C(P,v),0)||x.includes(V[v]))return no(s==='subst'?`Замість ${V[v]} має стояти вираз (${T.ex.text})`:`Після додавання ${V[v]} має зникнути: коефіцієнти протилежні`);
+    if(near(A,0))return near(c,0)?no('Вийшла тотожність. Підставляй в інше рівняння, не в те, з якого виражено змінну'):no(`У рівнянні має лишитися ${V[o]}`);
+    if(!near(A*r.C,c*r.A)){
+      if(s==='subst'){
+        const e=T.E[1-T.ex.src],{k,b}=T.ex,av=C(e,v),ao=C(e,o),is=(p,q)=>near(A*q,c*p);
+        if(is(ao+av*k,e.c-b)||is(ao+av*k,e.c-Math.sign(av)*b)||is(ao+k,e.c-av*b))return no(`Помнож на ${num(av)} кожен доданок у дужках`);
+        if(is(ao+av*k,e.c+av*b))return no('Перевір знаки: число з дужок зі знаком множника, потім перенось');
+        return no(`Візьми вираз у дужки: ${num(av)}·(${T.ex.text})`);
+      }
+      return no(near(A,r.A)?'Коефіцієнт правильний, перевір суму правих частин':near(c,r.C)?`Права частина правильна, перевір коефіцієнт при ${V[o]}`:'Додай окремо коефіцієнти при '+V[o]+' і окремо праві частини');
+    }
+    T.red=r;
+    if(new RegExp(`^${V[o]}=-?\\d+$`).test(x))T.v1=T.sol[o];
+    else if(!/[(*/]/.test(x)&&new RegExp(`^-?\\d*${V[o]}=-?\\d+$`).test(x))T.red={o,A,C:c};
+    return{ok:1,line:T.v1===undefined&&s==='subst'&&T.red===r?`${line}<br>${S(`${lin([[r.A,V[o]]])} = ${num(r.C)}`)}`:line};
+  }
+  if(s==='mult'){
+    const p=x.split(';');
+    if(p.length!==2)return soft('Запиши два числа через крапку з комою, наприклад 1; −2');
+    let m;try{m=p.map(t=>{const q=parse(t);if(Object.keys(q).length>1)throw 0;return q._})}catch(e){return soft(UNREAD)}
+    if(!m[0]||!m[1])return no('На нуль множити не можна');
+    const [e,f]=T.E,hit=(a,b)=>near(a*e.a+b*f.a,0)||near(a*e.b+b*f.b,0);
+    if(!hit(...m))return no(hit(m[0],-m[1])?'Коефіцієнти стануть однаковими, а потрібні протилежні. Зміни знак одного множника':hit(m[1],m[0])||hit(m[1],-m[0])?'Переплутано порядок: спочатку множник для першого рівняння':'Коефіцієнти не стають протилежними. Знайди їхнє найменше спільне кратне');
+    setMul(T,...m);return{ok:1,line:mulLine(T)};
+  }
+  // val1, val2
+  const i=s==='val1'?T.red.o:1-T.red.o,t=x.replace(new RegExp(`^${V[i]}=`),'');
+  try{P=parse(t)}catch(e){return soft(UNREAD)}
+  if(Object.keys(P).length>1)return soft('Тут має бути число');
+  if(!near(P._,T.sol[i]))return no(near(P._,-T.sol[i])?'Перевір знак':s==='val1'?'Поділи праву частину на коефіцієнт при '+V[i]:`Підстав ${V[1-i]} = ${num(T.v1)} і порахуй ще раз`);
+  if(!/^-?\d+$/.test(t))return soft('Обчисли до кінця');
+  T[s==='val1'?'v1':'v2']=T.sol[i];return{ok:1,line:S(`${V[i]} = ${num(T.sol[i])}`)};
+}
+function hintFor(T,s){
+  const V=T.vars;
+  if(s==='tidy'){const i=T.tidy[0];return T.kind==='line'?`x = ${num(T.pts[i][0])}, y = ${num(T.pts[i][1])}`:T.kind==='fr'?`Спільний знаменник ${T.L}: помнож на нього кожен доданок і праву частину`:'Розкрий дужки, перенеси змінні вліво, а числа вправо'}
+  if(s==='express')return `Найзручніше почати так: ${canon(T,s).input.split('=')[0]}= …`;
+  if(s==='subst')return `Візьми ${NTH[1-T.ex.src]} рівняння і постав (${T.ex.text}) замість ${V[T.ex.v]}`;
+  if(s==='mult'){const t={...T},m=canon(T,s).input.split(';').map(q=>parse(q)._);setMul(t,...m);const v=t.gone;return `Спробуй позбутися ${V[v]}: коефіцієнти ${num(C(T.E[0],v))} і ${num(C(T.E[1],v))}`}
+  if(s==='elim')return `${V[T.gone]} зникає. Додай коефіцієнти при ${V[1-T.gone]} і праві частини`;
+  if(s==='val1')return `${lin([[T.red.A,V[T.red.o]]])} = ${num(T.red.C)}, поділи на ${num(T.red.A)}`;
+  return T.method==='sub'?`Підстав у вираз ${V[T.ex.v]} = ${T.ex.text}`:'Підстав знайдене число в будь-яке рівняння системи';
+}
+const copy=T=>JSON.parse(JSON.stringify(T));
+const pairTxt=T=>`(${num(T.sol[0])}; ${num(T.sol[1])})`;
+const finTxt=T=>T.kind==='line'?`k = ${num(T.sol[0])}, b = ${num(T.sol[1])}: y = ${lin([[T.sol[0],'x'],[T.sol[1],'']])}`:`Відповідь: ${pairTxt(T)}`;
+function solution(T0){
+  if(T0.kind==='count')return countSol(T0);
+  const T=copy(T0),out=[];let s;autoMul(T);
+  while(s=nextStep(T)){const c=canon(T,s);const r=apply(T,s,c.input);if(!r.ok)throw new Error('canon '+s+' '+c.input+' '+r.msg);autoMul(T);out.push(c.line)}
+  return `<div>${T.method==='sub'?'Спосіб підстановки':'Спосіб додавання'}</div>${out.map(l=>`<div>${l}</div>`).join('')}<div>${S(finTxt(T))}</div>`;
+}
+const CH={one:'Один',none:'Жодного',inf:'Безліч'};
+function countSol(T){
+  const [p,q]=T.E,i=Math.abs(p.a)<=Math.abs(q.a)?0:1,e=T.E[i],f=T.E[1-i],m=f.a/e.a,g={a:e.a*m,b:e.b*m,c:e.c*m};
+  const why={one:`Коефіцієнти при ${T.vars[1]} різні, тож прямі перетинаються: один розв'язок`,none:'Ліві частини однакові, а праві різні: розв\'язків немає',inf:'Рівняння однакові: розв\'язків безліч'}[T.right];
+  return `<div>Помнож ${NTH[i]} рівняння на ${num(m)} і порівняй із ${i?'першим':'другим'}</div>${sys([eqs(g,T.vars),eqs(f,T.vars)])}<div>${why}</div>`;
+}
+
+/* ---------- інтерфейс ---------- */
+let tmr,T0,T,step,input='',ok=0,bad=0,streak=0,locked=null,helped=false,failed=false,tries=0,stepN=1,total=1;
+const steps=()=>st.way==='steps'&&T0.kind!=='count';
+$('levels').innerHTML=[1,2,3,4].map(l=>`<button data-l="${l}">${LV[l]}</button>`).join('');
+const EX={1:{sub:'y = 2x − 1 і 3x + y = 9',add:'2x + 3y = 7 і 4x − 3y = 5'},2:{sub:'x − 3y = 5 і 2x + 5y = −1',add:'3x + 2y = 8 і 5x − 4y = 6'},3:{sub:'3x + 9y = 39 і 7x + 4y = 40',add:'4x + 9y = −24 і 3x − 6y = −18'},4:{sub:'2(x − y) + 3x = −20 + 3y, x/2 + y/4 = 3',add:'5(x + y) − 2x = 1 + y, x/2 − y/3 = 3'}};
+const examples=()=>{const e=EX[st.level];$('ex').innerHTML='Приклади рівня: '+S(st.mode==='mix'?e.sub+'; '+e.add:e[st.mode])+(st.level===4?', пряма через дві точки, кількість розв\'язків':'')};
+const KEYS=['7','8','9','+','−','4','5','6','(',')','1','2','3','=','/','0',';','⌫','ОК'];
+const NAMES={'⌫':'Стерти','−':'мінус','+':'плюс','=':'дорівнює','/':'поділити',';':'крапка з комою'};
+$('pad').innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==='ОК'?'ok wide':/\d/.test(k)?'':'op'}" aria-label="${NAMES[k]||k}">${k}</button>`).join('');
+for(const id of ['pad','letters'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)choose(b.dataset.c);else press(b.dataset.k)});
+// після кліку мишею прибираємо фокус, щоб Enter перевіряв відповідь
+document.addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
+const CYR={х:'x',у:'y',а:'a',в:'b',к:'k',м:'m',т:'t',р:'p',п:'n',и:'u'};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),btn=e.target.closest?.('button');
+  if(k==='enter'){if(btn)return;press('ОК')}
+  else if(k==='backspace')press('⌫');
+  else if(/^[0-9+()=;/]$/.test(k))press(k);
+  else if(k==='-'||k==='−')press('−');
+  else if(k===':')press('/');
+  else if(k===',')press(';');
+  else if(k==='*'||k==='·')press('·');
+  else{ // літери, зокрема з української розкладки
+    const c=(e.code||'').replace(/^Key/,'').toLowerCase();
+    const v=[k,CYR[k],c].find(z=>T0.vars.includes(z));
+    if(!v)return;press(v);
+  }
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')locked();return}
+  if(T0.kind==='count')return;
+  if(k==='⌫')input=input.slice(0,-1);
+  else if(k==='ОК')return check();
+  else if(input.length<40)input+=k;
+  draw();
+}
+function draw(){
+  const a=$('ans');a.className='a';
+  a.innerHTML=(steps()?`<span class="pre">${H(pre(T,step))}</span>`:'')+(input?esc(pretty(input)):`<span class="ph">${esc(T0.kind==='count'?'обери відповідь':steps()?ph(T,step):`(${T0.vars[0]}; ${T0.vars[1]})`)}</span>`);
+}
+const countSteps=()=>{let n=0,s;const t=copy(T);while(s=nextStep(t)){apply(t,s,canon(t,s).input);autoMul(t);n++}return n};
+function next(){
+  examples();  clearTimeout(tmr);T0=gen(st.level,st.mode);T=copy(T0);autoMul(T);
+  input='';locked=null;helped=failed=false;tries=0;stepN=1;total=countStepsSafe();
+  const c=T0.kind==='count',by=T0.method==='sub'?'способом підстановки':'способом додавання';
+  $('task').textContent=c?'Скільки розв\'язків має система?':T0.kind==='line'?`Пряма проходить через точки A і B. Знайди k і b ${by}`:`Розв'яжи систему ${by}`;
+  $('q').innerHTML=T0.kind==='line'?T0.disp.map(d=>`<div>${H(d)}</div>`).join(''):sys(T0.disp);
+  $('work').innerHTML='';$('stage').className='stage';
+  $('letters').innerHTML=c?Object.entries(CH).map(([k,t])=>`<button class="ch" data-c="${k}">${t}</button>`).join(''):T0.vars.map(v=>`<button data-k="${v}">${v}</button>`).join('');
+  $('pad').hidden=c;$('ans').hidden=c;
+  $('lvName').textContent=LV[st.level]+' рівень';
+  $('show').textContent=steps()?'Показати крок':'Показати розв\'язок';
+  $('msg').textContent=c?'Порівняй коефіцієнти двох рівнянь':'';
+  $('sol').className='';enter();
+}
+const countStepsSafe=()=>T0.kind==='count'?1:countSteps();
+function enter(){ // почати поточний крок
+  locked=null;input='';tries=0;$('sol').className='';
+  step=T0.kind==='count'?null:nextStep(T);
+  $('stepNo').hidden=!steps();$('stepNo').textContent=`Крок ${stepN} з ${total}`;
+  $('prompt').textContent=T0.kind==='count'?'':steps()?prompt(T,step):`Запиши відповідь парою чисел (${T0.vars[0]}; ${T0.vars[1]})`;
+  algo();draw();
+}
+function algo(){
+  const c=T0.kind==='count',tidy=T0.tidy.length?[['tidy',T0.kind==='line'?'Склади систему за координатами точок':'Зведи рівняння до вигляду ax + by = c']]:[];
+  const L=c?[['','Зрівняй коефіцієнти при одній змінній'],['','Коефіцієнти при другій різні: один розв\'язок'],['','Ліві частини однакові, праві різні: жодного'],['','Рівняння однакові: безліч']]
+   :[...tidy,...(T0.method==='sub'?[['express','Вирази одну змінну через іншу'],['subst','Підстав цей вираз в інше рівняння'],['val1','Розв\'яжи рівняння з однією змінною'],['val2','Знайди другу змінну']]
+   :[['mult','Домнож рівняння, щоб коефіцієнти при одній змінній стали протилежними'],['elim','Додай рівняння почленно'],['val1','Розв\'яжи рівняння з однією змінною'],['val2','Підстав і знайди другу змінну']])];
+  $('algT').textContent=c?'Скільки розв\'язків':T0.method==='sub'?'Спосіб підстановки':'Спосіб додавання';
+  $('alg').innerHTML=L.map(([k,t])=>`<li class="${steps()&&k===step?'now':''}">${t}</li>`).join('');
+}
+function addLine(html,cls=''){$('stage').className='stage has';$('work').insertAdjacentHTML('beforeend',`<li class="${cls}">${html}</li>`)}
+function fail(){ // помилка рахується раз на завдання
+  if(!failed&&!helped){bad++;st.lv[st.level].bad++;log(false)}
+  failed=true;streak=0;save();stats();
+}
+function win(){
+  if(!helped&&!failed){ok++;streak++;st.lv[st.level].ok++;if(streak>st.best)st.best=streak;log(true)}
+  save();stats();
+  return failed||helped?'Розв\'язано! Наступне спробуй без помилок і підказок':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(streak>=5&&streak%5===0?` Серія ${streak}!`:'');
+}
+function shake(){const a=$('ans');a.className='a bad';void a.offsetWidth;a.classList.add('shake')}
+function advance(line,cls){
+  addLine(line,cls);stepN++;autoMul(T);
+  if(nextStep(T)){enter();return true}
+  addLine(S(finTxt(T)),'fin');return false;
+}
+function finish(){
+  $('msg').textContent=win()+' Enter / ОК — далі';$('prompt').textContent='';
+  const a=$('ans');a.className='a ok';a.textContent=pairTxt(T0);locked=next;
+}
+function check(){
+  if(!input)return;
+  if(!steps())return checkPair();
+  const n=nextStep(T),r=apply(T,n,input);
+  if(r.soft){$('msg').textContent=r.msg;return}
+  if(r.ok){
+    // якщо учень одразу записав x = число, пропущений крок зараховуємо
+    if((n==='subst'||n==='elim')&&T.v1!==undefined)stepN++;
+    if(advance(r.line))$('msg').textContent='Правильно!';else finish();
+    return;
+  }
+  fail();shake();tries++;
+  if(tries<2){$('msg').textContent=r.msg+'. Спробуй ще раз';return}
+  reveal('Ось правильний запис. Enter / ОК — далі');
+}
+function reveal(text){
+  const c=canon(T,step);
+  $('sol').innerHTML=`<div>${esc(prompt(T,step))}</div><div>${c.line}</div>`;$('sol').className='on';
+  $('msg').textContent=text;
+  locked=()=>{apply(T,step,c.input);$('msg').textContent='';if(!advance(c.line,'shown')){$('sol').className='';finish()}};
+}
+function checkPair(){
+  const [u,w]=T0.vars,x=norm(input).replace(/^\((.*)\)$/,'$1').replace(new RegExp(`^${u}=`),'').replace(new RegExp(`;${w}=`),';'),m=x.match(/^(-?\d+);(-?\d+)$/);
+  if(!m){$('msg').textContent=`Запиши два числа через крапку з комою: (${u}; ${w})`;return}
+  const p=+m[1],q=+m[2],[a,b]=T0.sol;
+  if(p===a&&q===b){draw();$('ans').className='a ok';$('msg').textContent=win();locked=next;tmr=setTimeout(next,1400);return}
+  fail();shake();
+  const fit=T0.E.map(e=>e.a*p+e.b*q===e.c);
+  $('msg').textContent=(p===b&&q===a?`Переплутано порядок: спочатку ${u}, потім ${w}`:T0.kind!=='line'&&(fit[0]||fit[1])?`Пара підходить лише до ${fit[0]?'першого':'другого'} рівняння`:T0.kind==='line'?'Пара не підходить до умови':'Пара не підходить до жодного рівняння')+'. Enter / ОК — далі';
+  $('sol').innerHTML=solution(T0);$('sol').className='on';locked=next;
+}
+function choose(c){
+  if(locked)return;
+  const good=c===T0.right;
+  for(const b of $('letters').children)if(b.dataset.c===T0.right)b.classList.add('yes');else if(b.dataset.c===c)b.classList.add('nope');
+  if(good)$('msg').textContent=win()+' Enter — далі';else{fail();$('msg').textContent='Не зовсім. Подивись пояснення і натисни «Наступне»'}
+  $('sol').innerHTML=solution(T0);$('sol').className='on';locked=next;
+}
+function log(y){st.hist.unshift({y,t:T0.disp.join('; ')});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';$('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span>${esc(h.t)}</li>`).join('');
+}
+function group(id,attr,key){
+  const set=()=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset[attr]===String(st[key]))};set();
+  $(id).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset[attr];if(!v)return;st[key]=key==='level'?+v:v;if(key==='level')streak=0;save();set();stats();next()});
+}
+$('hint').onclick=()=>{
+  if(locked)return;helped=true;
+  if(T0.kind==='count'){$('msg').textContent='Помнож одне рівняння так, щоб коефіцієнти при першій змінній стали однаковими';return}
+  $('msg').textContent=hintFor(T,step);
+};
+$('show').onclick=()=>{
+  if(locked)return;helped=true;if(streak){streak=0;stats()}
+  if(steps())return reveal('Розбери цей крок. Enter / ОК — далі');
+  $('sol').innerHTML=solution(T0);$('sol').className='on';
+  if(T0.kind==='count'){$('msg').textContent='Enter — далі';locked=next}
+  else $('msg').textContent='Розбери розв\'язок і запиши відповідь';
+};
+$('skip').onclick=()=>next();
+$('reset').onclick=e=>{
+  const b=e.target;
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+// тема: вибір учня, інакше системна
+const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const themeTxt=()=>{$('theme').textContent=dark()?'Світла тема':'Темна тема'};
+try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}themeTxt()};
+new MutationObserver(themeTxt).observe(root,{attributes:true,attributeFilter:['data-theme']});themeTxt();
+group('levels','l','level');group('modes','m','mode');group('ways','w','way');stats();next();
+
+}
+</script>
+</body>
+</html>

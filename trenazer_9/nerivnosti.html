@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нерівності та їх системи</title>
+<meta name="claude:search" content="Інтерактивний тренажер з алгебри для 9 класу: числові нерівності, властивості числових нерівностей, оцінювання виразів, лінійні нерівності та системи лінійних нерівностей з однією змінною. Стиль зошита в клітинку, світла і темна тема, чотири рівні. Учень записує проміжок, а числова пряма зі штриховкою одразу показує його відповідь. Linear inequalities and interval notation trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#10142a);--grid:light-dark(#dbe2f1,#1d2444);--card:light-dark(#fff,#181e3a);--soft:light-dark(#f4f7fc,#10142a);--line:light-dark(#c3cde3,#38436f);--ink:light-dark(#1b2033,#e9ecf8);--dim:light-dark(#565d78,#a7afcd);--navy:light-dark(#1c2b7a,#b9c5ff);--on:light-dark(#fff,#10142a);--red:light-dark(#d32f45,#ff8593);--green:light-dark(#157347,#74d6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(90deg,transparent 3px,var(--red) 3px 4px,transparent 4px) 0 0/100% 100% no-repeat,linear-gradient(var(--grid) 1px,transparent 1px) 0 10px/31.5px 31.5px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 3px 0/31.5px 31.5px,var(--bg)}
+header,main{max-width:909px;margin:0 auto;padding:0 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 32px}
+nav a{color:var(--navy);font-weight:600;font-size:18px;text-decoration:none;border-bottom:2px solid var(--red);padding:8px 0 4px}
+h1{line-height:1.12;font:800 clamp(28px,6.4vw,54px)/1.12 Unbounded,Onest,sans-serif;letter-spacing:-.04em;color:var(--navy);margin:0 0 12px;text-wrap:balance}
+header p{margin:0 0 32px;color:var(--dim);font-size:18px;line-height:1.65}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px 20px 6px 20px;padding:27px}
+h2{font:600 20px/1.3 Onest,sans-serif;color:var(--navy);margin:0 0 12px}
+button{font:500 16px/1.2 Onest,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:8px 18px;cursor:pointer}
+button:hover{border-color:var(--navy)}
+button:active{background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#theme{border-color:var(--navy);color:var(--navy)}
+.opt{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;margin-bottom:9px}
+.opt>span{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:9px}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}
+#ex{margin:14px 0 0;color:var(--dim);font-size:16px}
+.board{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 16px;font-weight:500;font-size:16px}
+.pill b{color:var(--navy)}
+#task{color:var(--dim);font-size:18px;text-align:center;text-wrap:balance}
+.stage{display:grid;gap:14px 24px;align-items:center;justify-items:center}
+.q{font:600 clamp(20px,5.4vw,42px)/1.35 Onest,sans-serif;color:var(--navy);text-align:center;font-variant-numeric:lining-nums}
+.sys{display:inline-flex;align-items:stretch;gap:.22em;text-align:left;max-width:100%}
+.sys>span+span{display:grid;gap:.12em;align-content:center}
+.br{flex:none;width:.44em;display:flex;flex-direction:column;fill:currentColor}.br svg{display:block;overflow:visible;width:100%;flex:none}.br svg+svg{margin-top:-1.5px}.br .bar2{flex:1 1 0;height:0}
+.fr{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.15;font-size:.76em}
+.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:2px solid}
+#work{display:none;list-style:none;margin:0;padding:0;font:500 20px/1.4 Onest,sans-serif;justify-self:stretch}
+#work li{padding:6px 0;overflow-wrap:anywhere}
+#work li+li{border-top:1px solid var(--grid)}
+#work .shown{color:var(--red)}#work .fin{color:var(--green);font-weight:600}
+#work .sys,#sol .sys{margin:4px 0}
+.has #work{display:block}
+@media(min-width:680px){.has{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.has .q{font-size:26px}.has #work{border-left:2px solid var(--red);padding-left:20px}}
+#prompt{text-align:center;font-weight:600;font-size:18px;text-wrap:balance}
+.a{font:500 clamp(22px,5vw,38px)/1.3 Onest,sans-serif;text-align:center;color:var(--navy);background:var(--soft);border:2px solid var(--line);border-radius:8px;padding:12px 10px;overflow-wrap:anywhere}
+.a::after{content:"";display:inline-block;width:3px;height:1em;vertical-align:-.12em;margin-left:3px;background:var(--dim);animation:blink 1s steps(1) infinite}
+.a.ok{color:var(--green);border-color:var(--green)}.a.bad{color:var(--red);border-color:var(--red)}
+.a.ok::after,.a.bad::after{display:none}
+.a .pre{color:var(--ink)}.ph{color:var(--dim);font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#msg{text-align:center;min-height:1.5em;font-size:18px;color:var(--dim)}
+#sol{display:none;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:20px;font-weight:500}
+#sol.on{display:block}
+#sol div:first-child{font-size:16px;font-weight:400;color:var(--dim)}
+.letters,.tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.letters button{min-width:96px;font-size:22px;font-weight:600;color:var(--navy);background:var(--soft)}
+.letters .ch{font-size:17px}
+.ch.yes{background:var(--green);border-color:var(--green);color:var(--on)}.ch.nope{background:var(--red);border-color:var(--red);color:var(--on)}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:518px;width:100%;margin:0 auto}
+.pad button{font-size:21px;min-height:48px;padding:0}
+.pad .op{background:var(--soft);color:var(--navy)}
+.pad .ok{background:var(--navy);border-color:var(--navy);color:var(--on);font-weight:600}
+.pad .wide{grid-column:span 2}
+#alg{margin:0;padding-left:1.4em;display:grid;gap:6px;color:var(--dim)}
+#alg .now{color:var(--navy);font-weight:600}#alg .now::marker{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;text-align:center}
+.stats div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 4px}
+.stats b{display:block;font-size:28px;line-height:1.2;color:var(--navy)}
+.stats small{color:var(--dim);font-size:14px}
+.bars{margin-top:18px;display:grid;gap:8px;font-size:15px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--grid);overflow:hidden}
+.bar i i{background:var(--navy);height:100%;border-radius:0}
+.bar span:last-child{text-align:right;color:var(--dim)}
+#hist{list-style:none;margin:16px 0 0;padding:0}
+#hist li{display:flex;gap:10px;border-top:1px solid var(--grid);padding:6px 0}
+#hist .y{color:var(--green)}#hist .n{color:var(--red)}
+.link{background:none;border:0;border-radius:4px;color:var(--dim);text-decoration:underline;font-size:15px;padding:0}
+@media(max-width:560px){.card{padding:18px 14px}.opt{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:14px}.row button{padding:8px 14px}nav{padding-bottom:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#work,#sol{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.shake,.a::after{animation:none}}
+/* дроби */
+.m{font-variant-numeric:lining-nums}.nb{white-space:nowrap}
+.rt{position:relative;display:inline-block;padding-left:.6em;margin:.1em .06em 0;line-height:1.18;white-space:nowrap}
+.rt>svg{position:absolute;left:0;top:0;width:.6em;height:100%;fill:currentColor;overflow:visible}
+.rt>span{display:inline-block;border-top:max(1.4px,.055em) solid;padding:.04em .1em 0 .08em;margin-left:-.03em;min-width:.5em}
+.fr{margin:0 .1em;white-space:nowrap}.fr i{padding:.04em .2em}.fr i+i{border-top:max(1.4px,.06em) solid}
+sup{font-size:.62em;line-height:0;vertical-align:.62em;margin-left:.04em}
+.bigp{display:inline-flex;align-items:center}.bigp b{font-weight:400;transform:scaleY(1.8)}
+.a::after{display:none}
+.caret{display:inline-block;width:3px;height:1em;vertical-align:-.12em;margin-left:2px;background:var(--dim);animation:blink 1s steps(1) infinite}
+.hole{display:inline-block;width:.5em;height:.62em;border:1.5px dashed currentColor;border-radius:2px;opacity:.55}
+.pad{grid-template-columns:repeat(6,minmax(0,1fr));max-width:560px}
+
+.q{padding:.1em 0;text-wrap:balance}/* дріб повного розміру, риска на рівні знаків дій */
+.fr{font-size:1em;grid-template-rows:1fr 1fr;line-height:1.2;vertical-align:middle;position:relative;top:-.075em;margin:0 .14em}
+.fr i{padding:.05em .16em;display:grid;align-content:end;justify-content:center;grid-auto-flow:column;align-items:baseline;white-space:pre}
+.fr i+i{align-content:start;border-top:max(1.5px,.05em) solid}
+.fr .fr{font-size:.75em}
+#ex .fr,#hist .fr,#alg .fr{font-size:1em}#ex{line-height:2.9}#alg li{line-height:1.7}#alg li:has(.fr){line-height:2.8}
+#sol div+div{padding:6px 0}#hist li{padding:8px 0}
+.pad .fr{font-size:20px;top:0}.pad .fr i{padding:3px 2px}.pad .fr .hole{width:11px;height:9px;opacity:.8}
+.pw{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;font-size:max(17px,.72em)}
+
+#cond{text-align:center;color:var(--dim);font-size:20px;margin-top:6px}
+#sol div+div{padding:3px 0}
+#work{max-width:270px;margin:auto}
+.has #work{border:0;padding:0}
+#alg{line-height:1.7;list-style:disc}#hist li{align-items:center}
+@media(min-width:680px){.has .q{font-size:32px}}
+@media(max-width:560px){.pad{gap:6px}}
+.axis{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;font:500 16px Onest,sans-serif}
+.axis text{fill:var(--ink);text-anchor:middle}.axis path{fill:none}.axis .ax{stroke:var(--ink);stroke-width:1.6}
+.axis .h1{stroke:var(--navy);stroke-width:1.5}.axis .h2{stroke:var(--red);stroke-width:1.5}
+.axis .res{stroke:var(--green);stroke-width:4.5}
+.axis circle{stroke:var(--navy);stroke-width:2.2}.axis .open{fill:var(--card)}.axis .full{fill:var(--navy)}
+#live{height:auto;margin:-4px 0 -10px}#sol .axis{margin:6px 0 0;max-width:400px}#sol .axis .open{fill:var(--soft)}
+.pad .w4{grid-column:span 4}
+.letters .ch{min-width:0}
+#sol .m{line-height:1.5}.q .sys{line-height:1.45}.q .sys>span+span{gap:.25em}
+@media(max-width:560px){.q{font-size:21px}.axis{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="index.html">На головну</a><button id="theme">Темна тема</button></nav>
+  <h1>Нерівності та їх системи</h1>
+  <p>Тренажер, 9 клас, алгебра. Відповідь можна записати проміжком (−∞;&nbsp;3] або нерівністю x&nbsp;≤&nbsp;3. З клавіатури: ∞ — клавіша I, ≤ — «&lt;» і «=», дріб — через /.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="opt"><span>Рівень</span><div class="row" id="levels"></div></div>
+    <div class="opt"><span>Тип</span><div class="row" id="modes">
+      <button data-m="num">Числові нерівності</button>
+      <button data-m="prop">Властивості</button>
+      <button data-m="lin">Лінійні нерівності</button>
+      <button data-m="sys">Системи</button>
+      <button data-m="mix">Змішано</button>
+    </div></div>
+    <p id="ex"></p>
+  </div>
+  <section class="card board" aria-label="Завдання">
+    <div class="top">
+      <span class="pill">Серія: <b id="sStreak">0</b></span>
+      <span class="pill" id="lvName"></span>
+    </div>
+    <div id="task"></div>
+    <div class="stage" id="stage"><div><div class="q" id="q"></div><div id="cond"></div></div></div>
+    <div class="a" id="ans"></div>
+    <div id="live" hidden></div>
+    <div id="msg" aria-live="polite"></div>
+    <div id="sol"></div>
+    <div class="letters" id="letters"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools">
+      <button id="hint">Підказка</button>
+      <button id="show">Показати розв'язок</button>
+      <button id="skip">Наступне</button>
+    </div>
+  </section>
+    <div class="card">
+      <h2 id="algT"></h2>
+      <ul id="alg"></ul>
+    </div>
+    <div class="card">
+      <h2>Мої успіхи</h2>
+      <div class="stats">
+        <div><b id="sOk">0</b><small>правильно</small></div>
+        <div><b id="sBad">0</b><small>помилок</small></div>
+        <div><b id="sAcc">–</b><small>точність</small></div>
+        <div><b id="sBest">0</b><small>рекорд серії</small></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <ul id="hist"></ul>
+      <button class="link" id="reset">Скинути весь прогрес</button>
+    </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='nerivnosti-v1';
+const LV={1:'Початковий',2:'Середній',3:'Достатній',4:'Високий'};
+const LV0=()=>({1:{ok:0,bad:0},2:{ok:0,bad:0},3:{ok:0,bad:0},4:{ok:0,bad:0}});
+let st={level:1,mode:'lin',best:0,lv:LV0(),hist:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+st.lv={...LV0(),...st.lv};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- розбір запису ----------
+   √ охоплює наступні цифри й літери: √12, √2a; для довшого виразу — дужки: √(x + 1).
+   Дріб: 3√2/2, (1 + √5)/2. Мішане число (лише в умовах): 2_1/4. Символ | — курсор. */
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function parse(src){
+  const s=src.replace(/\s+/g,'').replace(/-/g,'−');let i=0;const pk=()=>s[i]||'';
+  const hole=()=>({t:'hole'});
+  function expr(){
+    const parts=[];let op='';
+    if(pk()==='−'||pk()==='+')op=s[i++];
+    for(;;){parts.push({op,n:term()});if(pk()==='+'||pk()==='−')op=s[i++];else break}
+    return parts.length===1&&!parts[0].op?parts[0].n:{t:'sum',parts};
+  }
+  function term(){
+    const l=[chain()];
+    while(pk()==='·'||pk()==='/')if(s[i++]==='·')l.push(chain());else l.push({t:'frac',a:l.pop(),b:chain()});
+    return l.length===1?l[0]:{t:'mul',l};
+  }
+  function chain(){const l=[];while(/[\d,a-z(√|]/.test(pk())&&pk())l.push(factor());return l.length?(l.length===1?l[0]:{t:'chain',l}):hole()}
+  function factor(){let n=atom();while(SUP.includes(pk())&&pk()){let e='';while(SUP.includes(pk())&&pk())e+=SUP.indexOf(s[i++]);n={t:'pow',b:n,e:+e}}return n}
+  function atom(){
+    const c=pk();
+    if(c==='|'){i++;return{t:'caret'}}
+    if(/[\d,]/.test(c)){let n='';while(/[\d,]/.test(pk())&&pk())n+=s[i++];
+      if(pk()==='_'){i++;const m=s.slice(i).match(/^(\d+)\/(\d+)/);i+=m[0].length;return{t:'mix',w:n,a:m[1],b:m[2]}}
+      return{t:'num',s:n}}
+    if(/[a-z]/.test(c)){i++;return{t:'var',v:c}}
+    if(c==='('){i++;const e=expr(),closed=pk()===')';if(closed)i++;return{t:'grp',e,closed}}
+    i++; // √
+    if(pk()==='('){const g=atom();return{t:'root',e:g.e}}
+    if(pk()==='√')return{t:'root',e:atom()};
+    const l=[];while(/[\d,a-z|]/.test(pk())&&pk())l.push(factor());
+    return{t:'root',e:l.length?(l.length===1?l[0]:{t:'chain',l}):hole()};
+  }
+  const R=expr();if(i<s.length)return{t:'sum',parts:[{op:'',n:R},{op:'',n:hole()}],bad:1};
+  return R;
+}
+function val(n,env={}){
+  switch(n.t){
+    case'num':if(!/^\d+(,\d+)?$/.test(n.s))throw 0;return +n.s.replace(',','.');
+    case'mix':return +n.w+n.a/n.b;
+    case'var':if(!(n.v in env))throw 0;return env[n.v];
+    case'grp':return val(n.e,env);
+    case'root':return Math.sqrt(val(n.e,env));
+    case'pow':return val(n.b,env)**n.e;
+    case'frac':return val(n.a,env)/val(n.b,env);
+    case'mul':case'chain':return n.l.reduce((p,x)=>p*val(x,env),1);
+    case'sum':if(n.bad)throw 0;return n.parts.reduce((p,x)=>p+(x.op==='−'?-1:1)*val(x.n,env),0);
+  }
+  throw 0;
+}
+const kids=n=>n.l||(n.parts?n.parts.map(p=>p.n):[n.e,n.a,n.b].filter(x=>x&&typeof x==='object'));
+const walk=(n,f)=>{f(n);kids(n).forEach(k=>walk(k,f))};
+
+/* ---------- запис як у підручнику ---------- */
+const RT='<svg viewBox="0 0 20 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24.6L5.6 21L11.2 33.6L18.4 0H20V2L12 40H10.6L3.7 24.6L.7 26.4Z"/></svg>';
+const bare=n=>n.t==='grp'&&n.closed?n.e:n;
+function html(n){
+  switch(n.t){
+    case'num':return n.s;
+    case'mix':return `${n.w}<span class="fr"><i>${n.a}</i><i>${n.b}</i></span>`;
+    case'var':return n.v;
+    case'caret':return '<span class="caret"></span>';
+    case'hole':return '<span class="hole"></span>';
+    case'grp':return tall(n.e)?`<span class="bigp"><b>(</b>${html(n.e)}${n.closed?'<b>)</b>':''}</span>`:`(${html(n.e)}${n.closed?')':''}`;
+    case'root':return `<span class="rt" role="img" aria-label="корінь">${RT}<span>${html(n.e)}</span></span>`;
+    case'pow':return html(n.b)+`<sup>${n.e}</sup>`;
+    case'frac':return `<span class="fr"><i><span>${html(bare(n.a))}</span></i><i><span>${html(bare(n.b))}</span></i></span>`;
+    case'mul':return n.l.map(html).join('&nbsp;·&nbsp;');
+    case'chain':return n.l.map(html).join('');
+    case'sum':return n.parts.map((p,i)=>(i?`&nbsp;${p.op} `:p.op)+`<span class="nb">${html(p.n)}</span>`).join('');
+  }
+}
+function tall(n){let r=false;walk(n,x=>{if(x.t==='frac'||x.t==='mix')r=true});return r}
+const M=s=>s.split(/ ([=<>≤≥≈…]) /).map((p,i)=>i%2?`&nbsp;${p.replace('<','&lt;').replace('>','&gt;')} `:p.split(/; /).map(q=>html(parse(q))).join('; ')).join('');
+const TX=s=>s.replace(/\$([^$]*)\$/g,(_,m)=>`<span class="m">${M(m)}</span>`);
+
+/* ---------- числа ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>{let n;do n=R(a,b);while(!n);return n};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const N=x=>{x=+x.toFixed(6);return(x<0?'−':'')+String(Math.abs(x)).replace('.',',')};
+const F=(p,q)=>{const g=gcd(p,q);return q/g===1?N(p/g):`${N(p/g)}/${q/g}`};
+const PN=x=>x<0?`(${N(x)})`:N(x);
+const SQ=[2,3,5,6,7,10,11,13];
+// сума доданків [коефіцієнт, 'решта']
+const sum=l=>{const t=l.filter(x=>x[0]);return t.length?t.map(([k,s],i)=>(i?(k<0?' − ':' + '):(k<0?'−':''))+(s&&Math.abs(k)===1?'':N(Math.abs(k)))+s).join(''):'0'};
+
+/* ---------- фігурна дужка */
+const TOP='M6 20V14C6 5 9 1 15.5 0V1.2C11 2.6 9.4 6 9.4 14V20Z',BAR='<svg class="bar2" viewBox="0 0 16 10" preserveAspectRatio="none"><path d="M6 0H9.4V10H6Z"/></svg>';
+const BR=`<span class="br" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="${TOP}"/></svg>${BAR}<svg viewBox="0 0 16 24"><path d="M6 0V3C6 8 4.5 11 .5 12C4.5 13 6 16 6 21V24H9.4V21C9.4 16 8 13.2 4 12C8 10.8 9.4 8 9.4 3V0Z"/></svg>${BAR}<svg viewBox="0 0 16 20"><path transform="matrix(1 0 0 -1 0 20)" d="${TOP}"/></svg></span>`;
+/* ---------- проміжки: {lo, hi, lc, hc}; кінець {v, s} або null для нескінченності ---------- */
+const pt=(p,q=1)=>q<0?pt(-p,-q):{v:p/q,s:F(p,q)};
+const FL={'<':'>','>':'<','≤':'≥','≥':'≤'};
+const strict=o=>o==='<'||o==='>';
+const ray=(o,e)=>o==='<'||o==='≤'?{lo:null,hi:e,lc:false,hc:o==='≤'}:{lo:e,hi:null,lc:o==='≥',hc:false};
+const FULL={lo:null,hi:null,lc:false,hc:false};
+const isFull=i=>!!i&&!i.lo&&!i.hi;
+function inter(A,B){
+  if(!A||!B)return null;
+  let lo=A.lo,lc=A.lc,hi=A.hi,hc=A.hc;
+  if(B.lo&&(!lo||B.lo.v>lo.v)){lo=B.lo;lc=B.lc}else if(B.lo&&B.lo.v===lo.v)lc=lc&&B.lc;
+  if(B.hi&&(!hi||B.hi.v<hi.v)){hi=B.hi;hc=B.hc}else if(B.hi&&B.hi.v===hi.v)hc=hc&&B.hc;
+  return lo&&hi&&lo.v>=hi.v?null:{lo,hi,lc,hc};
+}
+const NONE='Розв\'язків немає',ANY='Будь-яке число';
+const ivText=i=>!i?'розв\'язків немає':`${i.lc?'[':'('}${i.lo?`$${i.lo.s}$`:'−∞'}; ${i.hi?`$${i.hi.s}$`:'+∞'}${i.hc?']':')'}`;
+const ineqText=(i,x='x')=>i.lo&&i.hi?`${i.lo.s} ${i.lc?'≤':'<'} ${x} ${i.hc?'≤':'<'} ${i.hi.s}`:i.lo?`${x} ${i.lc?'≥':'>'} ${i.lo.s}`:`${x} ${i.hc?'≤':'<'} ${i.hi.s}`;
+
+/* ---------- числова пряма ---------- */
+function axis(list,res){
+  const W=440,y=52,ends=[],all=[...list,...(res?[res]:[])];
+  for(const i of all)if(i)for(const[e,c]of[[i.lo,i.lc],[i.hi,i.hc]])if(e&&!ends.some(z=>z.v===e.v))ends.push({...e});
+  ends.sort((a,b)=>a.v-b.v);
+  const n=ends.length,X=e=>30+(W-70)*(ends.findIndex(z=>z.v===e.v)+1)/(n+1),L=8,Rr=W-22;
+  let g='';
+  list.forEach((i,k)=>{
+    if(!i)return;const a=i.lo?X(i.lo):L,b=i.hi?X(i.hi):Rr,h=k?30:22;
+    for(let x=a+3;x<b-1;x+=9){const z=Math.min(h,k?x-a+h:b-x+0);g+=k?`<path class="h2" d="M${x} ${y}L${Math.max(a,x-10)} ${y-h*Math.min(1,(x-a)/10)}"/>`:`<path class="h1" d="M${x} ${y}l${Math.min(10,b-x)} ${-h*Math.min(1,(b-x)/10)}"/>`}
+  });
+  g+=`<path class="ax" d="M${L-4} ${y}H${W-8}m-8 -5l8 5l-8 5"/><text x="${W-10}" y="${y-10}">x</text>`;
+  if(res)g+=`<path class="res" d="M${res.lo?X(res.lo):L} ${y}H${res.hi?X(res.hi):Rr}"/>`;
+  for(const e of ends){
+    // точка зафарбована, якщо вона входить у проміжок, якому належить
+    const own=list.find(i=>i&&(i.lo?.v===e.v||i.hi?.v===e.v))||res,full=own.lo?.v===e.v?own.lc:own.hc,x=X(e);
+    g+=`<circle class="${full?'full':'open'}" cx="${x}" cy="${y}" r="5.5"/>`;
+    const m=e.s.match(/^(−?)(\d+)\/(\d+)$/);
+    g+=m?`<text x="${x}" y="${y+22}">${m[2]}</text><path class="ax" d="M${x-9} ${y+27}h18"/><text x="${x}" y="${y+43}">${m[3]}</text>${m[1]?`<text x="${x-17}" y="${y+32}">−</text>`:''}`:`<text x="${x}" y="${y+25}">${e.s}</text>`;
+  }
+  return `<svg class="axis" viewBox="0 0 ${W} 100" role="img" aria-label="Числова пряма">${g}</svg>`;
+}
+
+/* ---------- нерівності ---------- */
+const pm=g=>g<0?'−':'+';
+const OPS=['<','>','≤','≥'];
+const xk=(k,v='x')=>(k===1?'':k===-1?'−':N(k))+v;
+const plus=(s,b)=>b?`${s} ${pm(b)} ${Math.abs(b)}`:s;
+const NEG='Ділимо на від\'ємне число, тому знак нерівності змінюється';
+// kx o c → проміжок і кроки
+function solveK(k,c,o){
+  const e=pt(c,k),z=k<0?FL[o]:o,iv=ray(z,e),sol=[];
+  if(k!==1)sol.push(`$${xk(k)} ${o} ${N(c)}$`);
+  if(k<0)sol.push(NEG);
+  sol.push(`$x ${z} ${e.s}$`);
+  return{iv,sol};
+}
+const easy=r=>{const o=pick(OPS);return{s:`x ${o} ${N(r)}`,iv:ray(o,pt(r)),sol:[]}};
+function shift(r){const b=nz(-9,9),o=pick(OPS);return{s:`${plus('x',b)} ${o} ${N(r+b)}`,...solveK(1,r,o)}}
+function times(r,neg){const k=neg?-R(1,8):R(2,8),o=pick(OPS),z=solveK(k,k*r,o);return{s:`${xk(k)} ${o} ${N(k*r)}`,iv:z.iv,sol:z.sol.slice(1)}}
+function linear(r,kk){const k=kk||nz(-7,7),b=nz(-12,12),o=pick(OPS);return{s:`${plus(xk(k),b)} ${o} ${N(k*r+b)}`,...solveK(k,k*r,o)}}
+function sides(r){
+  let k,m;do{k=nz(-6,8);m=nz(-6,8)}while(k===m);const b=nz(-12,12),K=k-m,o=pick(OPS),c=K*r+b,z=solveK(K,K*r,o);
+  return{s:`${plus(xk(k),b)} ${o} ${plus(xk(m),c)}`,iv:z.iv,sol:[`$${xk(k)} ${pm(-m)} ${xk(Math.abs(m))} ${o} ${N(c)} ${pm(-b)} ${Math.abs(b)}$`,...z.sol]};
+}
+function bracket(r){
+  let p,m;do{p=pick([-4,-3,-2,2,3,4,5]);m=nz(-5,7)}while(p===m);const a=nz(-6,6),K=p-m,o=pick(OPS),c=K*r+p*a,z=solveK(K,K*r,o);
+  return{s:`${N(p)}(${plus('x',a)}) ${o} ${plus(xk(m),c)}`,iv:z.iv,sol:[`$${plus(xk(p),p*a)} ${o} ${plus(xk(m),c)}$`,...z.sol]};
+}
+function fracs(){
+  for(;;){
+    const[p,q]=pick([[2,3],[3,2],[2,4],[4,2],[3,4],[4,3],[2,5],[5,2],[3,6],[6,3]]),L=p*q/gcd(p,q),g=pick([1,-1]),a=nz(-7,7),c=R(-3,3),o=pick(OPS),A=L/p,B=g*L/q,K=A+B,C=c*L-B*a;
+    if(!K||Math.abs(C)>40||pt(C,K).s.length>5)continue;const z=solveK(K,C,o);
+    return{s:`x/${p} ${pm(g)} (${plus('x',a)})/${q} ${o} ${N(c)}`,iv:z.iv,L,sol:[`Помножимо на ${L}: $${xk(A)} ${pm(g)} ${L/q===1?'':L/q}(${plus('x',a)}) ${o} ${N(c*L)}$`,`$${plus(`${xk(A)} ${pm(g)} ${xk(L/q)}`,B*a)} ${o} ${N(c*L)}$`,...z.sol]};
+  }
+}
+const HL='Перенеси доданки з x ліворуч, числа праворуч. Якщо ділиш на від\'ємне число, зміни знак нерівності';
+const LT='Розв\'яжи нерівність. Відповідь запиши проміжком',ST='Розв\'яжи систему нерівностей. Відповідь запиши проміжком';
+const L=(z,hint=HL,o={})=>({iv:z.iv,vars:['x'],task:LT,q:`$${z.s}$`,ineq:[z.s],hint,sol:[...z.sol,...(z.iv&&!isFull(z.iv)?[`Відповідь: ${ivText(z.iv)}`]:[])],ax:z.iv?[z.iv]:null,...o});
+const sysQ=a=>`<span class="sys">${BR}<span>${a.map(s=>`<span>$${s}$</span>`).join('')}</span></span>`;
+const HS='Розв\'яжи кожну нерівність окремо, а потім знайди спільну частину проміжків';
+function Sy(A,B,o={}){
+  const iv=inter(A.iv,B.iv);
+  const row=(z,i)=>z.sol.length?[`${i?'Друга':'Перша'}: ${z.sol.filter(s=>s!==NEG).join(', ')}`]:[];
+  return{iv,vars:['x'],task:ST,q:sysQ([A.s,B.s]),h:`$${A.s}$ і $${B.s}$`,ineq:[A.s,B.s],hint:HS,sol:[...row(A,0),...row(B,1),iv?`Спільна частина: ${ivText(iv)}`:'Спільної частини немає, тому розв\'язків немає'],ax:[A.iv,B.iv],res:iv,...o};
+}
+// дві нерівності без збігу кінців
+function pairOf(f,g,empty=.2){for(;;){const a=R(-7,7),b=R(-7,7);if(a===b)continue;const A=f(a),B=g(b),i=inter(A.iv,B.iv);if(A.iv.lo?.v===B.iv.lo?.v&&A.iv.hi?.v===B.iv.hi?.v)continue;if(!i&&Math.random()>empty)continue;return[A,B,i]}}
+const ints=i=>{const l=[];for(let n=Math.ceil(i.lo.v);n<=i.hi.v;n++)if((n>i.lo.v||i.lc)&&(n<i.hi.v||i.hc))l.push(n);return l};
+
+/* ---------- завдання ---------- */
+const CMP3=[['<','<'],['=','='],['>','>']],CMP2=[['<','<'],['>','>']],CMP4=[['>','>'],['≥','≥'],['<','<'],['≤','≤']];
+const cmp=(a,b)=>Math.abs(a-b)<1e-9?'=':a<b?'<':'>';
+const ch=(task,q,opts,right,hint,sol)=>({task,q,opts,right,hint,sol});
+const CT='Порівняй числа',DF='Порівняй a і b, якщо відома їхня різниця';
+const EV='Оціни значення виразу: запиши нижню і верхню межі через ;';
+const est=(q,lo,hi,hint,sol,wrong=[])=>({set:1,num:1,vars:[],task:EV,q,ans:[lo,hi],hint,sol,wrong});
+const G={
+num:{
+1:[()=>{const a=-R(1,20);let b;do b=pick([-R(1,20),R(0,9)]);while(a===b);const[x,y]=Math.random()<.5?[a,b]:[b,a];return ch(CT,`$${N(x)}$ … $${N(y)}$`,CMP3,cmp(x,y),'На числовій прямій більше число лежить праворуч',[`$${N(x)} ${cmp(x,y)} ${N(y)}$`])},
+  ()=>{const d=pick([-1,1])*R(1,12);return ch(DF,`$a − b = ${N(d)}$`,CMP2,cmp(d,0),'Якщо різниця додатна, перше число більше',[`$a − b ${d>0?'>':'<'} 0$, тому $a ${d>0?'>':'<'} b$`])},
+  ()=>{const q=R(3,12);let a,b;do{a=R(1,q-1);b=R(1,q-1)}while(a===b);const s=pick(['','−']),v=s?-1:1;return ch(CT,`$${s}${a}/${q}$ … $${s}${b}/${q}$`,CMP3,cmp(v*a,v*b),'Знаменники однакові. Зверни увагу на знаки',[`$${s}${a}/${q} ${cmp(v*a,v*b)} ${s}${b}/${q}$`])}],
+2:[()=>{let a,b,c,d;do{a=R(1,8);b=R(a+1,11);c=R(1,8);d=R(c+1,11)}while(b===d||gcd(a,b)>1||gcd(c,d)>1);const s=pick(['','−']),v=s?-1:1,m=b*d/gcd(b,d),x=cmp(v*a/b,v*c/d);return ch(CT,`$${s}${a}/${b}$ … $${s}${c}/${d}$`,CMP3,x,'Зведи дроби до спільного знаменника',[`$${s}${a}/${b} = ${s}${a*m/b}/${m}$, $${s}${c}/${d} = ${s}${c*m/d}/${m}$`,`$${s}${a}/${b} ${x} ${s}${c}/${d}$`])},
+  ()=>{const[a,b]=pick([[1,4],[3,4],[2,5],[3,5],[1,8],[5,8],[7,8],[1,2],[3,20]]),e=pick([0,.1,-.05,.02,-.1]),d=+(a/b+e).toFixed(3),x=cmp(a/b,d);return ch(CT,`$${a}/${b}$ … $${N(d)}$`,CMP3,x,'Запиши дріб десятковим',[`$${a}/${b} = ${N(a/b)}$`,`$${N(a/b)} ${x} ${N(d)}$`])},
+  ()=>{const d=nz(-9,9),k=R(2,6);return ch('Порівняй a і b',`$a = b ${pm(d)} ${Math.abs(d)}$`,CMP2,cmp(d,0),'Знайди різницю a − b',[`$a − b = ${N(d)}$, тому $a ${d>0?'>':'<'} b$`])}],
+3:[()=>{const k=nz(-7,7),c=pick([0,0,nz(-5,5),k*k]),x=cmp(k*k,c),K=2*Math.abs(k);return ch('Порівняй вирази для будь-якого x',`$(${plus('x',k)})²$ … $${plus(`x(${plus('x',2*k)})`,c)}$`,CMP3,x,'Знайди різницю виразів і визнач її знак',[`$(${plus('x',k)})² = x² ${pm(k)} ${K}x + ${k*k}$, а другий вираз $${plus(`x² ${pm(k)} ${K}x`,c)}$`,`Різниця дорівнює $${N(k*k-c)}$, тому знак $${x}$`.replace(/\$([<>=])\$/,(_,z)=>z==='<'?'&lt;':z)])},
+  ()=>{let a,b,c,d;do{a=nz(-6,6);b=nz(-6,6);const s=a+b;c=nz(-6,6);d=s-c}while(!d||d===a||d===b);const x=cmp(a*b,c*d);return ch('Порівняй вирази для будь-якого x',`$(${plus('x',a)})(${plus('x',b)})$ … $(${plus('x',c)})(${plus('x',d)})$`,CMP3,x,'Розкрий дужки і знайди різницю',[`Перший: $${plus(plus('x²',0)+(a+b?` ${pm(a+b)} ${xk(Math.abs(a+b))}`:''),a*b)}$, другий: $${plus('x²'+(a+b?` ${pm(a+b)} ${xk(Math.abs(a+b))}`:''),c*d)}$`,`Різниця дорівнює $${N(a*b-c*d)}$`])}],
+4:[()=>{const k=R(1,9),m=R(1,9),t=R(0,4),T='Який знак робить нерівність правильною для всіх значень змінних? Обери найточніший';
+   if(t===0)return ch(T,`$a² + ${k*k}$ … $${2*k}a$`,CMP4,'≥','Перенеси все ліворуч і виділи квадрат',[`Різниця: $a² − ${2*k}a + ${k*k} = (a − ${k})² ≥ 0$`,`Рівність буде при $a = ${k}$, тому знак ≥`]);
+   if(t===1)return ch(T,`$x² + ${2*k}x + ${k*k+m}$ … $0$`,CMP4,'>','Виділи квадрат двочлена',[`$(x + ${k})² + ${m} ≥ ${m}$`,'Вираз завжди додатний, тому знак >']);
+   if(t===2)return ch(T,`$${2*k}x − x²$ … $${k*k}$`,CMP4,'≤','Знайди різницю лівої і правої частин',[`Різниця: $−(x − ${k})² ≤ 0$`,`Рівність буде при $x = ${k}$, тому знак ≤`]);
+   if(t===3)return ch(T,`$(a + b)²$ … $4ab$`,CMP4,'≥','Знайди різницю і згорни її в квадрат',['Різниця: $a² − 2ab + b² = (a − b)² ≥ 0$','Рівність буде при $a = b$, тому знак ≥']);
+   return ch(T,`$−x² + ${2*k}x$ … $${k*k+m}$`,CMP4,'<','Знайди різницю і виділи квадрат',[`Різниця: $−(x − ${k})² − ${m}$`,'Вона завжди від\'ємна, тому знак &lt;'])}]
+},
+prop:{
+1:[()=>{const o=pick(['<','>']),k=nz(-12,12);return ch(`Відомо, що a ${o} b. Порівняй`,`$a ${pm(k)} ${Math.abs(k)}$ … $b ${pm(k)} ${Math.abs(k)}$`,CMP2,o,'До обох частин додали те саме число',['Якщо до обох частин додати одне й те саме число, знак не змінюється',`$a ${pm(k)} ${Math.abs(k)} ${o} b ${pm(k)} ${Math.abs(k)}$`])},
+  ()=>{const o=pick(['<','>']),k=R(2,12),f=Math.random()<.5,[x,y]=f?[`${k}a`,`${k}b`]:[`a/${k}`,`b/${k}`];return ch(`Відомо, що a ${o} b. Порівняй`,`$${x}$ … $${y}$`,CMP2,o,'Множимо чи ділимо на додатне число?',['При множенні або діленні на додатне число знак не змінюється',`$${x} ${o} ${y}$`])}],
+2:[()=>{const o=pick(['<','>']),k=R(1,9),f=Math.random()<.6||k===1,K=k===1?'':k,[x,y]=f?[`−${K}a`,`−${K}b`]:[`−a/${k}`,`−b/${k}`];return ch(`Відомо, що a ${o} b. Порівняй`,`$${x}$ … $${y}$`,CMP2,FL[o],'Множимо на від\'ємне число',['При множенні або діленні на від\'ємне число знак змінюється на протилежний',`$${x} ${FL[o]} ${y}$`])},
+  ()=>{const o=pick(['<','>']),k=pick([-5,-4,-3,-2,2,3,4,5]),b=nz(-9,9),z=k<0?FL[o]:o;return ch(`Відомо, що a ${o} b. Порівняй`,`$${plus(xk(k,'a'),b)}$ … $${plus(xk(k,'b'),b)}$`,CMP2,z,'Спочатку множення, потім додавання',[`$${xk(k,'a')} ${z} ${xk(k,'b')}$`,`$${plus(xk(k,'a'),b)} ${z} ${plus(xk(k,'b'),b)}$`])},
+  ()=>{const o=pick(['<','>']),k=pick([-6,-5,-3,-2,2,4,7]),z=k<0?FL[o]:o;return ch('Порівняй a і b, якщо відомо, що',`$${xk(k,'a')} ${o} ${xk(k,'b')}$`,CMP2,z,`Поділи обидві частини на ${N(k)}`,[`Ділимо на ${N(k)}: знак ${k<0?'змінюється':'не змінюється'}`,`$a ${z} b$`])}],
+3:[()=>{const p=R(-5,5),q=p+R(1,5),k=pick([-5,-4,-3,-2,2,3,4,5]),m=pick([0,nz(-9,9)]),lo=Math.min(k*p,k*q),hi=Math.max(k*p,k*q),e=plus(xk(k,'a'),m);return est(`$${e}$, якщо $${N(p)} < a < ${N(q)}$`,N(lo+m),N(hi+m),k<0?'Множення на від\'ємне число міняє межі місцями':'Помнож усі частини подвійної нерівності, потім додай число',[`$${N(lo)} < ${xk(k,'a')} < ${N(hi)}$`,...(m?[`$${N(lo+m)} < ${e} < ${N(hi+m)}$`]:[])],m?[[N(lo),'Не забудь додати число до обох меж']]:[])},
+  ()=>{const p=R(-6,6),q=p+R(1,6),k=R(2,5),m=nz(-9,9);return est(`$${m} − a$, якщо $${N(p)} < a < ${N(q)}$`.replace(/\$-/,'$−'),N(m-q),N(m-p),'Спочатку оціни −a',[`$${N(-q)} < −a < ${N(-p)}$`,`$${N(m-q)} < ${N(m)} − a < ${N(m-p)}$`],[[N(m+p),'Перевір знак: перед a стоїть мінус']])}],
+4:[()=>{const p=R(1,8),q=p+R(1,4),r=R(1,8),s=r+R(1,4),k=pick([1,1,2,3]),t=R(0,3),c=`якщо $${p} < a < ${q}$, $${r} < b < ${s}$`,K=xk(k,'a');
+   if(t===0)return est(`$${K} + b$, ${c}`,N(k*p+r),N(k*q+s),'Почленно додай нерівності',[...(k>1?[`$${k*p} < ${K} < ${k*q}$`]:[]),`$${k*p+r} < ${K} + b < ${k*q+s}$`]);
+   if(t===1)return est(`$${K} − b$, ${c}`,N(k*p-s),N(k*q-r),'Оціни −b, а потім додай нерівності',[`$−${s} < −b < −${r}$`,`$${N(k*p-s)} < ${K} − b < ${N(k*q-r)}$`],[[N(k*p-r),'Нерівності не віднімають почленно: спочатку оціни −b']]);
+   if(t===2)return est(`$ab$, ${c}`,N(p*r),N(q*s),'Нерівності з додатними частинами можна почленно перемножити',[`$${p}·${r} < ab < ${q}·${s}$`,`$${p*r} < ab < ${q*s}$`]);
+   return est(`$a/b$, ${c}`,F(p,s),F(q,r),'Найменше значення дробу: найменший чисельник і найбільший знаменник',[`$1/${s} < 1/b < 1/${r}$`,`$${F(p,s)} < a/b < ${F(q,r)}$`],[[F(p,r),'Нерівності не ділять почленно: спочатку оціни $1/b$']])}]
+},
+lin:{
+1:[()=>L(shift(R(-9,9)),'Перенеси число праворуч зі зміненим знаком'),()=>L(times(R(-8,8)),'Поділи обидві частини на коефіцієнт при x'),()=>L(easy(R(-9,9)),'Строга нерівність — кругла дужка, нестрога — квадратна',{task:'Запиши множину розв\'язків проміжком'})],
+2:[()=>L(times(nz(-8,8),1),NEG),()=>L(linear(R(-7,7)))],
+3:[()=>L(sides(R(-7,7))),()=>L(bracket(R(-7,7)),'Розкрий дужки, потім перенеси доданки'),
+  ()=>{let k,m,b,c;do{k=nz(-5,8);m=nz(-5,8);b=nz(-9,9);c=nz(-9,9)}while(k===m||(c-b)%(k-m)===0||Math.abs(k-m)>9);const o=pick(OPS),z=solveK(k-m,c-b,o);return L({s:`${plus(xk(k),b)} ${o} ${plus(xk(m),c)}`,iv:z.iv,sol:z.sol},HL+'. Межа може бути дробом')}],
+4:[()=>{const z=fracs();return L(z,`Помнож обидві частини на спільний знаменник ${z.L}`)},()=>{const z=fracs();return L(z,`Помнож обидві частини на спільний знаменник ${z.L}`)},
+  ()=>{const p=R(2,6),a=nz(-6,6),o=pick(OPS),d=pick([-3,-1,0,2,5]),c=p*a+d,yes=o==='<'?0<d:o==='>'?0>d:o==='≤'?0<=d:0>=d;return L({s:`${p}(${plus('x',a)}) ${o} ${plus(p+'x',c)}`,iv:yes?FULL:null,sol:[`$${plus(p+'x',p*a)} ${o} ${plus(p+'x',c)}$`,`$0·x ${o} ${N(d)}$`,yes?'Нерівність правильна при будь-якому x: (−∞; +∞)':'Нерівність неправильна при всіх x: розв\'язків немає']},'Розкрий дужки і подивись, що станеться з доданками з x')},
+  ()=>{let z;do z=pick([()=>fracs(),()=>{let k;do k=nz(-7,7);while(Math.abs(k)<2);const b=nz(-9,9),c=nz(-20,20),o=pick(OPS);return{s:`${plus(xk(k),b)} ${o} ${N(c)}`,...solveK(k,c-b,o)}}])();while(!z.iv);const up=!!z.iv.lo,e=up?z.iv.lo:z.iv.hi,cl=up?z.iv.lc:z.iv.hc;let n=up?Math.ceil(e.v):Math.floor(e.v);if(n===e.v&&!cl)n+=up?1:-1;return{num:1,vars:[],task:`Знайди ${up?'найменший':'найбільший'} цілий розв'язок нерівності`,q:`$${z.s}$`,ineq:[z.s],int:up?1:-1,ans:[N(n)],hint:'Розв\'яжи нерівність і подивись, чи входить межа у проміжок',sol:[...z.sol,`${up?'Найменше':'Найбільше'} ціле число з проміжку ${ivText(z.iv)}: ${N(n)}`],ax:[z.iv],wrong:cl||!Number.isInteger(e.v)?[]:[[e.s,'Нерівність строга, тому саме число не є розв\'язком']]}}]
+},
+sys:{
+1:[()=>{const[A,B]=pairOf(easy,easy,.35);return Sy(A,B,{hint:'Познач обидва проміжки на числовій прямій і знайди спільну частину'})},()=>{const[A,B]=pairOf(shift,easy,.25);return Sy(A,B)}],
+2:[()=>{const[A,B]=pairOf(r=>linear(r,R(2,6)),r=>times(r));return Sy(A,B)},()=>{const[A,B]=pairOf(linear,shift);return Sy(A,B)}],
+3:[()=>{const[A,B]=pairOf(sides,linear);return Sy(A,B)},()=>{const[A,B]=pairOf(bracket,linear);return Sy(A,B)},
+  ()=>{const k=pick([-4,-3,-2,-1,2,3,4,5]),b=nz(-9,9),p=R(-6,4),q=p+R(1,6),o1=pick(['<','≤']),o2=pick(['<','≤']),[l,h]=k>0?[p,q]:[q,p],x=plus(xk(k),b),iv=k>0?{lo:pt(p),hi:pt(q),lc:o1==='≤',hc:o2==='≤'}:{lo:pt(p),hi:pt(q),lc:o2==='≤',hc:o1==='≤'},s=`${N(k*l+b)} ${o1} ${x} ${o2} ${N(k*h+b)}`;return{iv,vars:['x'],task:'Розв\'яжи подвійну нерівність. Відповідь запиши проміжком',q:`$${s}$`,ineq:[`${N(k*l+b)} ${o1} ${x}`,`${x} ${o2} ${N(k*h+b)}`],hint:'Виконуй ту саму дію з усіма трьома частинами',sol:[`$${N(k*l)} ${o1} ${xk(k)} ${o2} ${N(k*h)}$`,...(k<0?[NEG]:[]),`$${ineqText(iv)}$`,`Відповідь: ${ivText(iv)}`],ax:[iv]}}],
+4:[()=>{for(;;){const A=fracs(),B=bracket(R(-6,6)),i=inter(A.iv,B.iv);if(A.iv.lo&&B.iv.lo||A.iv.hi&&B.iv.hi||(!i&&Math.random()<.7)||(A.iv.lo||A.iv.hi).v===(B.iv.lo||B.iv.hi).v)continue;return Sy(A,B)}},
+  ()=>{for(;;){const[A,B,i]=pairOf(sides,bracket,0);if(!i||!i.lo||!i.hi)continue;const l=ints(i);if(l.length>12||l.length<1)continue;const z=Sy(A,B);return{...z,iv:undefined,num:1,vars:[],count:1,task:'Скільки цілих розв\'язків має система?',ans:[N(l.length)],hint:'Знайди проміжок і перелічи цілі числа. Перевір, чи входять кінці',sol:[...z.sol,`Цілі числа: ${l.map(N).join('; ')}. Їх ${l.length}`]}}},
+  ()=>{let a,b,k,m;do{a=R(-6,4);b=a+R(1,8);k=R(1,4);m=R(1,4)}while(0);const s1=plus(xk(k),-k*a),s2=`${N(m*b)} − ${xk(m)}`,t2=m*b===0?`−${xk(m)}`:s2,iv={lo:pt(a),hi:pt(b),lc:true,hc:true};return{iv,vars:['x'],task:'При яких x вираз має зміст? Відповідь запиши проміжком',q:`$√(${s1}) + √(${t2})$`,ineq:[`${s1} ≥ 0`,`${t2} ≥ 0`],hint:'Обидва підкореневі вирази мають бути невід\'ємними',sol:[`$${s1} ≥ 0$, звідси $x ≥ ${N(a)}$`,`$${t2} ≥ 0$, звідси $x ≤ ${N(b)}$`,`Спільна частина: ${ivText(iv)}`],ax:[ray('≥',pt(a)),ray('≤',pt(b))],res:iv}}]
+}};
+const CAT={num:'Числові нерівності',prop:'Властивості нерівностей',lin:'Лінійні нерівності',sys:'Системи нерівностей'};
+const RULES={
+num:['$a > b$, якщо різниця $a − b$ додатна','$a < b$, якщо різниця $a − b$ від\'ємна','$a = b$, якщо різниця дорівнює нулю','Квадрат завжди невід\'ємний: $(a − b)² ≥ 0$'],
+prop:['Якщо $a < b$, то $a + c < b + c$','Якщо $a < b$ і $c > 0$, то $ac < bc$','Якщо $a < b$ і $c < 0$, то $ac > bc$: знак змінюється','Якщо $a < b$ і $c < d$, то $a + c < b + d$','Для додатних чисел нерівності можна почленно перемножити'],
+lin:['Доданок переносимо в іншу частину зі зміненим знаком','Ділимо на від\'ємне число — знак нерівності змінюється','$x > a$: проміжок (a; +∞), $x ≥ a$: [a; +∞)','$x < a$: проміжок (−∞; a), $x ≤ a$: (−∞; a]','Біля ∞ дужка завжди кругла'],
+sys:['Розв\'яжи кожну нерівність окремо','Познач проміжки на одній числовій прямій','Розв\'язок системи — спільна частина проміжків','Якщо спільної частини немає, розв\'язків немає','Зафарбована точка входить у проміжок, порожня — ні']};
+const EX={num:['$−7$ … $−3$, $a − b = −2$','$5/7$ … $3/4$, $3/8$ … $0,4$','$(x − 3)²$ … $x(x − 6)$','$a² + 9$ … $6a$'],
+prop:['$a < b$: порівняй $a + 5$ … $b + 5$','$a < b$: порівняй $−3a$ … $−3b$','оціни $2a − 1$, якщо $2 < a < 5$','оціни $a − b$, $ab$, $a/b$'],
+lin:['$x + 4 < 9$, $3x ≥ −12$','$−2x < 8$, $5 − 3x ≤ 11$','$5x − 7 > 2x + 8$, $3(x − 2) ≤ x + 4$','$x/2 − (x − 1)/3 > 2$, найменший цілий розв\'язок'],
+sys:['$x > −2$ і $x ≤ 5$','$3x − 1 > 5$ і $2x ≤ 14$','$−3 < 2x + 1 ≤ 7$','$√(2x − 6) + √(5 − x)$, кількість цілих розв\'язків']};
+function gen(level,mode){const cat=mode==='mix'?pick(Object.keys(CAT)):mode;return{vars:[],wrong:[],cat,...pick(G[cat][level])()}}
+
+/* ---------- введення проміжку або нерівності ---------- */
+const endOf=s=>{const m=s.match(/^−?(\d+(,\d+)?|\d+\/\d+)$/);if(!m||/\/0+$/.test(s))throw 0;return{v:val(parse(s)),s}};
+function readIv(src){
+  const s=src.replace(/\s/g,'');
+  let m=s.match(/^([\[(])(.+);(.+)([\])])$/);
+  if(m){
+    const a=/^−∞$/.test(m[2])?null:endOf(m[2]),b=/^\+?∞$/.test(m[3])?null:endOf(m[3]);
+    return{lo:a,hi:b,lc:m[1]==='[',hc:m[4]===']'};
+  }
+  m=s.match(/^x([<>≤≥])([^<>≤≥x]+)$/);if(m)return ray(m[1],endOf(m[2]));
+  m=s.match(/^([^<>≤≥x]+)([<>≤≥])x$/);if(m)return ray(FL[m[2]],endOf(m[1]));
+  m=s.match(/^([^<>≤≥x]+)([<≤])x([<≤])([^<>≤≥x]+)$/);if(m)return{lo:endOf(m[1]),hi:endOf(m[4]),lc:m[2]==='≤',hc:m[3]==='≤'};
+  m=s.match(/^([^<>≤≥x]+)([>≥])x([>≥])([^<>≤≥x]+)$/);if(m)return{lo:endOf(m[4]),hi:endOf(m[1]),lc:m[3]==='≥',hc:m[2]==='≥'};
+  throw 0;
+}
+const sameEnd=(a,b)=>!a&&!b||!!a&&!!b&&nearly(a.v,b.v);
+function judgeIv(s,T){
+  let i;try{i=readIv(s)}catch(e){return{soft:1,msg:'Запиши проміжок, наприклад (−∞; 3], або нерівність x ≤ 3'}}
+  if(!i.lo&&i.lc||!i.hi&&i.hc)return{soft:1,msg:'Біля ∞ дужка завжди кругла'};
+  if(i.lo&&i.hi&&i.lo.v>=i.hi.v)return{soft:1,msg:'Менше число пиши ліворуч'};
+  const A=T.iv;
+  if(!A)return{msg:'Підстав число зі свого проміжку: чи всі нерівності правильні?'};
+  const e1=sameEnd(i.lo,A.lo),e2=sameEnd(i.hi,A.hi);
+  if(e1&&e2){
+    if(i.lc!==A.lc||i.hc!==A.hc)return{msg:'Межі правильні, перевір дужки: строга нерівність — кругла, нестрога — квадратна'};
+    for(const e of[i.lo,i.hi]){const m=e&&e.s.match(/(\d+)\/(\d+)/);if(m&&(gcd(+m[1],+m[2])>1||m[2]==='1'))return{soft:1,msg:'Відповідь правильна, але скороти дріб'}}
+    return{ok:1};
+  }
+  if(isFull(A))return{msg:'Підстав ще якесь число поза своїм проміжком'};
+  if((!i.lo||!i.hi)&&(!A.lo||!A.hi)&&(i.lo||i.hi)&&(A.lo||A.hi)){
+    const a=i.lo||i.hi,b=A.lo||A.hi;
+    if(nearly(a.v,b.v))return{msg:'Межа правильна, але напрям протилежний. Чи не ділили на від\'ємне число?'};
+    if(nearly(a.v,-b.v))return{msg:'Перевір знак межі'};
+  }
+  if(T.res&&T.ax.some(z=>z&&sameEnd(z.lo,i.lo)&&sameEnd(z.hi,i.hi)))return{msg:'Це розв\'язок лише однієї нерівності. Знайди спільну частину'};
+  return{msg:e1&&A.lo||e2&&A.hi?'Одна межа правильна, перевір іншу':'Не зовсім'};
+}
+// запис проміжку під час набору
+function showIv(s,caret){
+  const l=s.match(/[\d,/]+|./g)||[],c='<span class="caret"></span>';
+  return l.map((t,k)=>{
+    const last=caret&&k===l.length-1;
+    if(/^[\d,]/.test(t))return t.includes('/')?html(parse(t+(last?'|':''))):t+(last?c:'');
+    return(t===';'?';&nbsp;':/[<>≤≥]/.test(t)?`&nbsp;${t.replace('<','&lt;').replace('>','&gt;')}&nbsp;`:t)+(last?c:'');
+  }).join('');
+}
+
+/* ---------- перевірка ---------- */
+const P1=[1.7,2.9,7.3],P2=[3.1,.6,5.2];
+const envs=T=>[0,1,2].map(i=>{const e={};T.vars.forEach((v,j)=>e[v]=T.env?T.env[i]:j?P2[i]*(T.neg&&i===1?-1:1):P1[i]*(T.neg?-1:1));return e});
+const nearly=(a,b)=>Math.abs(a-b)<=1e-7*(1+Math.abs(b));
+const same=(a,b,T)=>{try{const p=parse(a),q=parse(b);return envs(T).every(e=>nearly(val(p,e),val(q,e)))}catch(e){return false}};
+function readable(s,T){try{envs(T).forEach(e=>val(parse(s),e));return true}catch(e){return false}}
+// null — запис остаточний, інакше порада
+function unfinished(s,ans,T){
+  const m=s.replace(/\s/g,'').match(/^−?(?:\d+(?:,\d+)?|(\d+)\/\(?(\d+)\)?)$/);
+  if(!m)return 'обчисли до кінця';
+  return m[2]==='1'||m[2]&&gcd(+m[1],+m[2])>1?'скороти дріб':null;
+}
+// {ok} | {soft,msg} | {msg}
+function judge(s,T){
+  if(T.iv!==undefined)return judgeIv(s,T);
+  const parts=T.set?s.split(';').map(x=>x.trim()).filter(Boolean):[s];
+  if(!T.set&&s.includes(';'))return{soft:1,msg:'Тут одна відповідь'};
+  if(!parts.length||!parts.every(p=>readable(p,T)))return{soft:1,msg:'Не можу прочитати запис. Перевір дужки і знаки'};
+  if(T.none&&!T.ans.length)return{msg:'Підстав своє число і перевір знаменник'};
+  const hit=T.ans.map(a=>parts.find(p=>same(p,a,T)));
+  const alien=parts.some(p=>!T.ans.some(a=>same(p,a,T)));
+  if(!alien&&hit.every(x=>x!==undefined)){
+    for(let i=0;i<hit.length;i++){const u=unfinished(hit[i],T.ans[i],T);if(u)return{soft:1,msg:`Значення правильне, але ${u}`}}
+    return{ok:1};
+  }
+  if(!alien)return{msg:'Це правильно, але є ще одне число'};
+  for(const[w,m]of T.wrong)if(parts.some(p=>same(p,w,T)))return{msg:m};
+  return{msg:T.set&&hit.some(x=>x!==undefined)?'Одне число правильне, інше перевір ще раз':'Не зовсім'};
+}
+
+/* ---------- інтерфейс ---------- */
+let tmr,T,input='',ok=0,bad=0,streak=0,locked=null,helped=false,failed=false,tries=0;
+$('levels').innerHTML=[1,2,3,4].map(l=>`<button data-l="${l}">${LV[l]}</button>`).join('');
+const KEYS=['7','8','9','(',')','∞','4','5','6','[',']','−','1','2','3','<','>','/','0',',',';','≤','≥','+','⌫','ОК'];
+const NAMES={'∞':'нескінченність','<':'менше','>':'більше','≤':'менше або дорівнює','≥':'більше або дорівнює','[':'квадратна дужка ліва',']':'квадратна дужка права','⌫':'Стерти','−':'мінус','+':'плюс','/':'дріб','·':'помножити',';':'крапка з комою',',':'кома','⁴':'четвертий степінь','²':'квадрат','³':'куб'};
+const FACE={'/':'<span class="fr"><i><span class="hole"></span></i><i><span class="hole"></span></i></span>','<':'&lt;','>':'&gt;'};
+$('pad').innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==='ОК'?'ok w4':k==='⌫'?'op wide':/\d/.test(k)?'':'op'}" aria-label="${NAMES[k]||k}">${FACE[k]||k}</button>`).join('');
+for(const id of ['pad','letters'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c!==undefined)choose(b.dataset.c);else press(b.dataset.k)});
+document.addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
+const CYR={х:'x',у:'y',а:'a',в:'b',с:'c',м:'m',п:'n'};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),btn=e.target.closest?.('button,a');
+  if(k==='shift')return;
+  if(k==='enter'){if(btn)return;press('ОК')}
+  else if(k==='='){const z={'<':'≤','>':'≥'}[input.slice(-1)];if(z&&!locked){input=input.slice(0,-1)+z;draw()}}
+  else if(e.code==='BracketRight'&&k!==']'&&k!=='}')press(']');
+  else if(e.code==='BracketLeft'&&e.shiftKey&&/[хx]/.test(k))press('[');
+  else if(k==='backspace')press('⌫');
+  else if(/^[0-9+();,/<>≤≥∞\[\]]$/.test(k))press(k);
+  else if(k==='-'||k==='−')press('−');
+  else if(k==='.')press(',');
+  else if(k===':')press('/');
+  else if(k==='*'||k==='·')press('·');
+  else{
+    const c=(e.code||'').replace(/^Key/,'').toLowerCase(),v=[k,CYR[k],c].find(z=>T.vars.includes(z));
+    if(v)press(v);else if(c==='i')press('∞');else return;
+  }
+  e.preventDefault();
+});
+function press(k){
+  if(locked){if(k==='ОК')locked();return}
+  if(T.opts)return;
+  if(k==='⌫')input=input.slice(0,-1);
+  else if(k==='ОК')return check();
+  else if(input.length<30){if(k==='∞'&&/^\($|;$/.test(input.slice(-1)))k=(input.slice(-1)===';'?'+':'−')+k;input+=k}
+  draw();
+}
+const show=(s,caret)=>{const p=s.split(';');return p.map((x,i)=>{const last=i===p.length-1,t=x+(caret&&last?'|':'');return t?html(parse(t)):''}).join(';&nbsp;')};
+function live(){ // відповідь учня на числовій прямій
+  const w=$('live');w.hidden=T.iv===undefined;if(w.hidden)return;
+  let i=null;try{i=readIv(input);if(i.lo&&i.hi&&i.lo.v>=i.hi.v)i=null}catch(e){}
+  w.innerHTML=axis(i?[i]:[]);
+}
+function draw(){
+  const a=$('ans');a.className='a';
+  live();a.innerHTML=input?(T.iv!==undefined?showIv(input,true):show(input,true)):`<span class="ph">${T.iv!==undefined?'( … ; … ]':T.set?'межі через ;':T.num?'число':'відповідь'}</span><span class="caret"></span>`;
+}
+function rules(){$('algT').textContent=CAT[T.cat];$('alg').innerHTML=RULES[T.cat].map(r=>`<li>${TX(r)}</li>`).join('')}
+function next(){
+  clearTimeout(tmr);const old=T?.q;for(let i=0;i<8;i++){T=gen(st.level,st.mode);if(T.q!==old)break}
+  input='';locked=null;helped=failed=false;tries=0;
+  $('ex').innerHTML='Приклади рівня: '+(st.mode==='mix'?Object.keys(EX):[st.mode]).map(c=>TX(st.mode==='mix'?EX[c][st.level-1].split(/(?<=\$), (?=\$)/)[0]:EX[c][st.level-1])).join(', ');
+  $('lvName').textContent=LV[st.level]+' рівень';
+  $('task').textContent=T.task;$('q').innerHTML=TX(T.q);
+  $('cond').innerHTML=T.cond?'якщо '+TX(T.cond):'';$('cond').hidden=!T.cond;
+  const L=T.opts?T.opts.map(([k,t])=>`<button class="ch" data-c="${k}">${TX(t).replace(/^<$/,'&lt;')}</button>`):[...T.vars.map(v=>`<button data-k="${v}">${v}</button>`),...(T.iv!==undefined?[`<button class="ch" data-c="none">${NONE}</button>`,`<button class="ch" data-c="all">${ANY}</button>`]:[])];
+  $('letters').innerHTML=L.join('');$('letters').hidden=!L.length;
+  $('pad').hidden=$('ans').hidden=!!T.opts;$('live').hidden=T.iv===undefined;
+  $('msg').textContent='';$('sol').className='';
+  rules();if(!T.opts)draw();
+}
+function fail(){if(!failed&&!helped){bad++;st.lv[st.level].bad++;log(false)}failed=true;streak=0;save();stats()}
+function win(){
+  if(!helped&&!failed){ok++;streak++;st.lv[st.level].ok++;if(streak>st.best)st.best=streak;log(true)}
+  save();stats();locked=next;tmr=setTimeout(next,1500);
+  $('msg').textContent=failed||helped?'Правильно! Наступне спробуй без помилок і підказок':pick(['Чудово!','Правильно!','Супер!','Молодець!','Так тримати!'])+(streak>=5&&streak%5===0?` Серія ${streak}!`:'');
+}
+function reveal(){
+  $('sol').innerHTML=`<div>Розв'язання</div>`+T.sol.map(s=>`<div>${TX(s)}</div>`).join('')+(T.ax?axis(T.ax,T.res):'');
+  $('sol').className='on';
+}
+function wrong(msg){
+  fail();tries++;
+  if(tries<2&&!T.opts){$('msg').innerHTML=TX(msg)+(/[.?!]$/.test(msg)?'':'.')+' Спробуй ще раз';return}
+  $('msg').textContent='Подивись розв\'язання. Enter / ОК — далі';reveal();locked=next;
+}
+function check(){
+  if(!input)return;
+  const r=judge(input,T);
+  if(r.soft){$('msg').textContent=r.msg;return}
+  const a=$('ans');a.innerHTML=T.iv!==undefined?showIv(input):show(input);
+  if(r.ok){a.className='a ok';return win()}
+  a.className='a bad';void a.offsetWidth;a.classList.add('shake');wrong(r.msg);
+}
+function choose(c){
+  if(locked)return;
+  const right=T.opts?T.right:T.iv===null?'none':isFull(T.iv)?'all':null,mark=(k,cl)=>$('letters').querySelector(`[data-c="${k}"]`)?.classList.add(cl);
+  if(c===right){mark(c,'yes');return win()}
+  if(T.opts)mark(right,'yes');mark(c,'nope');
+  if(!T.opts)setTimeout(()=>$('letters').querySelector('.nope')?.classList.remove('nope'),900);
+  wrong(c==='none'?'Розв\'язки існують':'Підходять не всі числа');
+  if(T.opts)$('msg').textContent='Не зовсім. Подивись розв\'язання і натисни «Наступне»';
+}
+function log(y){st.hist.unshift({y,t:T.h||T.q});st.hist=st.hist.slice(0,6)}
+function stats(){
+  $('sOk').textContent=ok;$('sBad').textContent=bad;$('sStreak').textContent=streak;
+  $('sAcc').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';$('sBest').textContent=st.best;
+  $('bars').innerHTML=[1,2,3,4].map(l=>{const v=st.lv[l],n=v.ok+v.bad,p=n?Math.round(v.ok/n*100):0;
+    return `<div class="bar"><span>${LV[l]}</span><i><i style="width:${p}%"></i></i><span>${n?p+'%':'—'}</span></div>`}).join('');
+  $('hist').innerHTML=st.hist.map(h=>`<li><span class="${h.y?'y':'n'}">${h.y?'✓':'✗'}</span><span>${TX(h.t)}</span></li>`).join('');
+}
+function group(id,attr,key){
+  const set=()=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset[attr]===String(st[key]))};set();
+  $(id).addEventListener('click',e=>{const v=e.target.closest('button')?.dataset[attr];if(!v)return;st[key]=key==='level'?+v:v;if(key==='level')streak=0;save();set();stats();next()});
+}
+$('hint').onclick=()=>{if(locked)return;helped=true;$('msg').innerHTML=TX(T.hint)};
+$('show').onclick=()=>{if(locked)return;helped=true;if(streak){streak=0;stats()}reveal();if(T.opts){locked=next;$('msg').textContent='Enter / ОК — далі'}else $('msg').textContent='Розбери розв\'язання і запиши відповідь'};
+$('skip').onclick=()=>next();
+$('reset').onclick=e=>{
+  const b=e.target;
+  if(b.dataset.c){st.lv=LV0();st.best=0;st.hist=[];ok=bad=streak=0;save();stats();b.textContent='Скинути весь прогрес';delete b.dataset.c;return}
+  b.dataset.c=1;b.textContent='Точно скинути? Натисни ще раз';
+};
+// тема: вибір учня, інакше системна
+const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const themeTxt=()=>{$('theme').textContent=dark()?'Світла тема':'Темна тема'};
+try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}themeTxt()};
+new MutationObserver(themeTxt).observe(root,{attributes:true,attributeFilter:['data-theme']});themeTxt();
+group('levels','l','level');group('modes','m','mode');stats();next();
+}
+</script>
+</body>
+</html>

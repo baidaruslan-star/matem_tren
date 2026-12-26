@@ -1,6 +1,7 @@
 import { add, differsByComma, divide, fromScaled, places, shift, subtract } from "../core/decimals";
 import { decimalTask, plainToMarkup, type DecimalDraft } from "../core/decimalTask";
 import { findTrap, percentOf, percentToDecimal, storyDraft, storyFields, type Trap } from "../core/percent";
+import { plural } from "../core/plural";
 import { chance, pick, randomInt } from "../core/random";
 import { line, note } from "../core/solution";
 import type { Level, Trainer } from "../core/types";
@@ -12,14 +13,11 @@ const STORY_LEAD = "Що відомо — число чи його частин�
 /** Число, p% якого дорівнюють part; null, якщо воно не є скінченним десятковим дробом. */
 const wholeFrom = (part: string, p: Percent) => divide(part, percentToDecimal(p));
 
-/** Форма іменника: 1 сторінка, 2 сторінки, 5 сторінок. */
-function plural(count: string, [one, few, many]: [string, string, string]): string {
-  const n = Number(count);
-  const [last, lastTwo] = [n % 10, n % 100];
-  if (last === 1 && lastTwo !== 11) return one;
-  return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? few : many;
-}
-const pages = (n: string) => `${n} ${plural(n, ["сторінку", "сторінки", "сторінок"])}`;
+/** «прочитав 21 сторінку» */
+const pages = (n: string) => plural(n, ["сторінку", "сторінки", "сторінок"]);
+/** «21 сторінка — це…» */
+const pagesAre = (n: string) => `${plural(n, ["сторінка", "сторінки", "сторінок"])} — це`;
+const boysText = (n: string) => plural(n, ["хлопець", "хлопці", "хлопців"]);
 
 const CHECK_COMMA = "Перевір, де стоїть кома";
 const orComma = (expected: string, diagnose?: DecimalDraft["diagnose"]) => (answer: string) =>
@@ -232,7 +230,7 @@ interface Template {
 const TEMPLATES: Template[] = [
   { text: (a, p) => `Оля прочитала ${pages(a)}, що становить ${p}% книжки. Скільки сторінок у книжці?`, unit: "", range: [60, 400] },
   {
-    text: (a, p) => `У класі ${a} ${plural(a, ["дівчина", "дівчини", "дівчат"])}, що становить ${p}% усіх учнів. Скільки учнів у класі?`,
+    text: (a, p) => `У класі ${plural(a, ["дівчина", "дівчини", "дівчат"])}, що становить ${p}% усіх учнів. Скільки учнів у класі?`,
     unit: "",
     range: [20, 36],
     percents: [25, 40, 50, 60, 45, 48, 52, 55, 75],
@@ -260,7 +258,7 @@ const TEMPLATES: Template[] = [
     percents: [90, 92, 94, 95, 96],
   },
   {
-    text: (a, p) => `Яблуні становлять ${p}% усіх дерев саду — це ${a} ${plural(a, ["дерево", "дерева", "дерев"])}. Скільки дерев у саду?`,
+    text: (a, p) => `Яблуні становлять ${p}% усіх дерев саду — це ${plural(a, ["дерево", "дерева", "дерев"])}. Скільки дерев у саду?`,
     unit: "",
     range: [40, 300],
   },
@@ -350,8 +348,8 @@ function twoStepStory(): DecimalDraft {
           `100% − ${p}% = ${q}% — стільки книжки залишилось`,
           `${left} : ${percentToDecimal(q)} = ${total} (стор.) — уся книжка`,
         ],
-        hint: `${left} сторінок — це ${q}% книжки`,
-        traps: [[wholeFrom(left, p), `${left} сторінок — це ті, що залишились, тобто ${q}%, а не ${p}%`]],
+        hint: `${pagesAre(left)} ${q}% книжки`,
+        traps: [[wholeFrom(left, p), `${pagesAre(left)} залишок, тобто ${q}%, а не ${p}%`]],
       });
     }
     if (type === 3) {
@@ -361,10 +359,10 @@ function twoStepStory(): DecimalDraft {
       const boys = percentOf(total, q);
       if (places(boys) || places(percentOf(total, p))) continue;
       return storyDraft({
-        question: `У класі ${boys} ${plural(boys, ["хлопець", "хлопці", "хлопців"])}, а дівчата становлять ${p}% усіх учнів. Скільки учнів у класі?`,
+        question: `У класі ${boysText(boys)}, а дівчата становлять ${p}% усіх учнів. Скільки учнів у класі?`,
         expected: total,
         steps: [`100% − ${p}% = ${q}% — частка хлопців`, `${boys} : ${percentToDecimal(q)} = ${total} — усього учнів`],
-        hint: `${boys} хлопців — це ${q}% учнів`,
+        hint: `${boysText(boys)} — це ${q}% учнів`,
         traps: [[wholeFrom(boys, p), `${p}% — це дівчата, а хлопці становлять ${q}%`]],
       });
     }
@@ -426,7 +424,7 @@ function severalStepStory(): DecimalDraft {
         question: `Першого дня Марійка прочитала ${p}% книжки, другого — ${q}% решти, і їй залишилось прочитати ${pages(left)}. Скільки сторінок у книжці?`,
         expected: total,
         steps: [
-          `${left} сторінок — це ${100 - q}% решти, тому решта: ${left} : ${percentToDecimal(100 - q)} = ${rest} (стор.)`,
+          `${pagesAre(left)} ${100 - q}% решти, тому решта: ${left} : ${percentToDecimal(100 - q)} = ${rest} (стор.)`,
           `Решта — це 100% − ${p}% = ${restPercent}% книжки`,
           `${rest} : ${percentToDecimal(restPercent)} = ${total} (стор.) — уся книжка`,
         ],

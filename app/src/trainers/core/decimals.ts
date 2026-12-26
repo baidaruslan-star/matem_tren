@@ -2,6 +2,7 @@
  * Десяткові числа як рядки «3,45» або «−3,45»: обчислюємо точно,
  * без похибок на зразок 0,1 + 0,2 = 0,30000000000000004.
  */
+import { plural } from "./plural";
 import { randomInt } from "./random";
 
 /** Кількість цифр після коми. */
@@ -82,5 +83,5 @@ export function randomDecimal(min: number, max: number, decimals: number): strin
   return `${whole},${digits.join("")}`;
 }
 
-/** «1 цифру», «2 цифри». */
-export const digitsText = (n: number) => (n === 1 ? "1 цифру" : `${n} цифри`);
+/** «1 цифру», «2 цифри», «5 цифр». */
+export const digitsText = (n: number) => plural(n, ["цифру", "цифри", "цифр"]);

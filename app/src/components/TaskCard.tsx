@@ -10,6 +10,8 @@ const LETTERS = "АБВГД";
 interface Props<T extends Task> {
   task: T;
   number: number;
+  /** Клавіатура з мінусом і скісною рискою; однакова для всіх полів тесту, щоб не підказувати відповідь */
+  textKeyboard: boolean;
   answer: Answer;
   /** Бали після перевірки; undefined, поки тест триває */
   result?: number[];
@@ -94,7 +96,7 @@ function Matching({ task, number, answer, result, onAnswer }: Props<MatchingTask
   );
 }
 
-function Open({ task, number, answer, result, onAnswer }: Props<OpenTask>) {
+function Open({ task, number, textKeyboard, answer, result, onAnswer }: Props<OpenTask>) {
   return (
     <div className={`q${mark(result?.[0])}`}>
       <span className="num">{number}</span>
@@ -102,8 +104,8 @@ function Open({ task, number, answer, result, onAnswer }: Props<OpenTask>) {
         <Question task={task} />
         <input
           type="text"
-          inputMode={task.answer.startsWith("-") ? "text" : "decimal"}
-          placeholder="Відповідь"
+          inputMode={textKeyboard ? "text" : "decimal"}
+          placeholder={task.placeholder ?? "Відповідь"}
           autoComplete="off"
           aria-label={`Відповідь до завдання ${number}`}
           value={typeof answer === "string" ? answer : ""}

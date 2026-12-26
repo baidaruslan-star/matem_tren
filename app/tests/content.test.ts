@@ -1,51 +1,67 @@
-import { existsSync, globSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { runInNewContext } from "node:vm";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { buildCatalog, readTests, root } from "../scripts/content.mjs";
+import { figureIds, parseFormula, type FormulaNode } from "../src/lib/formula";
 import { testSchema } from "../src/lib/testSchema";
+import { checkTest } from "../src/lib/scoring";
+import { taskTexts } from "../src/services/tests";
 
-const root = fileURLToPath(new URL("../../", import.meta.url));
-const files = globSync("content/tests/**/*.json", { cwd: root });
+const tests = readTests();
 
-interface Legacy {
-  TOPIC: string;
-  MAX_SEC: number;
-  TESTS: { q: string; o: string[]; a: number }[];
-  MATCH: { q: string; rows: { e: string; a: number }[]; opts: string[] };
-  OPEN: { q: string; a: string }[];
+/** Увесь звичайний текст: розмітка, що лишилася в ньому, не розпізналась. */
+function plainText(nodes: FormulaNode[]): string {
+  return nodes
+    .map((n) => {
+      switch (n.type) {
+        case "text": return n.value;
+        case "bracket": case "figure": return "";
+        case "fraction": return plainText(n.top) + plainText(n.bottom);
+        case "system": return n.rows.map(plainText).join("");
+        case "integral": return plainText(n.from) + plainText(n.to);
+        default: return plainText(n.body);
+      }
+    })
+    .join("");
 }
 
-function readLegacy(path: string): Legacy {
-  const html = readFileSync(root + path, "utf8");
-  const data = html.slice(html.indexOf("const TOPIC"), html.indexOf("const L ="));
-  return runInNewContext(`${data}; ({TOPIC, MAX_SEC, TESTS, MATCH, OPEN})`);
-}
+it("знайдено файли завдань", () => expect(tests.length).toBeGreaterThan(0));
 
-it("знайдено файли завдань", () => expect(files.length).toBeGreaterThan(0));
+describe.each(tests)("$id", ({ id, test }) => {
+  const texts = [test.description ?? "", ...test.tasks.flatMap(taskTexts)];
 
-describe.each(files)("%s", (file) => {
-  const raw: unknown = JSON.parse(readFileSync(root + file, "utf8"));
-
-  it("відповідає схемі", () => {
-    expect(testSchema.safeParse(raw).error?.issues ?? []).toEqual([]);
+  it("відповідає схемі, а папка класу збігається", () => {
+    expect(testSchema.safeParse(test).error?.issues ?? []).toEqual([]);
+    expect(id.split("/")[0]).toBe(String(test.grade));
   });
 
-  it("збігається зі старою сторінкою", () => {
-    const test = testSchema.parse(raw);
-    if (!test.legacyPath) return;
-    expect(existsSync(root + test.legacyPath)).toBe(true);
-    const old = readLegacy(test.legacyPath);
-    expect(test.title).toBe(old.TOPIC);
-    expect(test.minutes * 60).toBe(old.MAX_SEC);
-    expect(test.tasks).toEqual([
-      ...old.TESTS.map((t) => ({ type: "choice", question: t.q, options: [...t.o], answer: t.a })),
-      {
-        type: "matching",
-        question: old.MATCH.q,
-        rows: [...old.MATCH.rows.map((r) => ({ expression: r.e, answer: r.a }))],
-        options: [...old.MATCH.opts],
-      },
-      ...old.OPEN.map((t) => ({ type: "open", question: t.q, answer: t.a })),
-    ]);
+  it("уся розмітка розпізнається", () => {
+    for (const text of texts) expect(plainText(parseFormula(text)), text).not.toMatch(/[{}^_~`⟦⟧]|\*\*|\[\[|\]\]|!\[|<\/?\w|&\w+;/);
   });
+
+  it("малюнки існують і не містять скриптів", () => {
+    for (const figure of texts.flatMap(figureIds)) {
+      const svg = readFileSync(`${root}content/figures/${figure}.svg`, "utf8");
+      expect(svg).toMatch(/^<svg /);
+      expect(svg).not.toMatch(/<script|<foreignObject|\son\w+=|javascript:/i);
+    }
+  });
+
+  it("правильні відповіді дають 12 балів", () => {
+    const answers = test.tasks.map((t) => {
+      if (t.type === "matching") return t.rows.map((r) => r.answer);
+      return Array.isArray(t.answer) ? t.answer.join("; ").replaceAll(".", ",") : t.answer;
+    });
+    expect(checkTest(test, answers).flat()).toEqual(Array(12).fill(1));
+  });
+});
+
+it("старі адреси не повторюються", () => {
+  const paths = tests.flatMap(({ test }) => test.legacyPaths ?? []);
+  expect(new Set(paths).size).toBe(paths.length);
+});
+
+it("тренажери з каталогу існують", () => {
+  const paths = buildCatalog().filter((i) => i.trainer && i.href).map((i) => i.href!);
+  expect(paths.length).toBeGreaterThan(0);
+  expect(paths.filter((p) => !existsSync(root + p))).toEqual([]);
 });

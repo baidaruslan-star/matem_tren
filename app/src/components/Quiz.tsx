@@ -23,12 +23,11 @@ interface Props {
   test: MathTest;
   student: Student;
   attempt: number;
-  homeUrl: string;
   onRestart: () => void;
 }
 
 /** Одна спроба. Для нової спроби компонент створюється заново (key={attempt}). */
-export function Quiz({ test, student, attempt, homeUrl, onRestart }: Props) {
+export function Quiz({ test, student, attempt, onRestart }: Props) {
   const maxSeconds = test.minutes * 60;
   const [start] = useState(() => new Date());
   const [left, setLeft] = useState(maxSeconds);
@@ -45,7 +44,7 @@ export function Quiz({ test, student, attempt, homeUrl, onRestart }: Props) {
     const points = checkTest(test, answers);
     setResult({ points, auto });
     void submitResult(test.grade, {
-      student, topic: test.title, attempt, start, end: new Date(), maxSeconds, points: points.flat(),
+      student, topic: test.topic ?? test.title, attempt, start, end: new Date(), maxSeconds, points: points.flat(),
     }).then(setStatus);
   }
 
@@ -72,6 +71,7 @@ export function Quiz({ test, student, attempt, homeUrl, onRestart }: Props) {
 
   const score = result?.points.flat().reduce((a, b) => a + b, 0) ?? 0;
   const total = result?.points.flat().length ?? 0;
+  const textKeyboard = test.tasks.some((t) => t.type === "open" && !/^[\d.]+$/.test(String(t.answer)));
   let part = 0;
 
   return (
@@ -88,6 +88,7 @@ export function Quiz({ test, student, attempt, homeUrl, onRestart }: Props) {
           <TaskCard
             task={task}
             number={i + 1}
+            textKeyboard={textKeyboard}
             answer={answers[i]}
             result={result?.points[i]}
             onAnswer={(answer) =>
@@ -110,7 +111,7 @@ export function Quiz({ test, student, attempt, homeUrl, onRestart }: Props) {
           <p role="status">{STATUS[status]}</p>
           <div className="actions">
             <button className="btn ghost" type="button" onClick={onRestart}>Пройти ще раз</button>
-            <a className="btn ghost" href={homeUrl}>На головну</a>
+            <a className="btn ghost" href="#/">На головну</a>
           </div>
         </div>
       )}

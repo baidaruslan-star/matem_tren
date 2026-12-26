@@ -46,9 +46,10 @@ input[type=text]:focus,select:focus{border-color:var(--ink)}
 .mrow{display:flex; gap:12px; align-items:center; padding:10px 12px; border:2px solid transparent; border-radius:8px; margin-bottom:6px; flex-wrap:wrap}
 .mrow .eq{flex:1 1 150px; font-weight:600; font-size:1.1rem}
 .mrow select{flex:0 1 160px}
-.key{display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:6px; margin-bottom:12px; color:var(--muted)}
-.key>span{white-space:nowrap}
-.key>span{padding:4px 10px; background:var(--paper); border:1px solid var(--line); border-radius:6px}
+.key{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; color:var(--muted)}
+.key>span{flex:1 1 auto; min-width:90px; max-width:100%; padding:4px 10px; background:var(--paper); border:1px solid var(--line); border-radius:6px}
+.key>span:has(svg[width]){flex:0 1 auto}
+.key svg[width]{display:block; margin:4px auto 0}
 .ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
 .bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
 .pts{color:var(--muted); font-size:.85rem; font-weight:400}
@@ -60,13 +61,17 @@ input[type=text]:focus,select:focus{border-color:var(--ink)}
 .fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.2; margin:0 3px; text-align:center; font-weight:500}
 .fr>span:first-child{align-self:stretch; border-bottom:1.5px solid currentColor; padding:0 4px}
 .fr>span:last-child{padding:2px 4px 0}
-sup{font-size:.7em; line-height:0; vertical-align:super}
+sup,sub{font-size:.7em; line-height:0}
+sup{vertical-align:super}
+.nw{white-space:nowrap}
+.int{font-size:1.35em; vertical-align:middle}
+.lim{display:inline-flex; flex-direction:column; font-size:.7em; line-height:1.15; vertical-align:middle; margin:0 3px 0 1px}
 .bp{font-size:2.1em; font-weight:300; line-height:0; vertical-align:-.18em}
 .bp+sup{vertical-align:1.7em}
 .rt{display:inline-block; position:relative; padding-left:.68em; margin:1px 1px 0 2px; white-space:nowrap; line-height:1.2}
 .rt>svg{position:absolute; left:0; top:.75px; width:.7em; height:calc(100% - 1.5px); overflow:visible; fill:none; stroke:currentColor; stroke-linejoin:round}
 .rt>span{display:inline-block; border-top:1.5px solid currentColor; padding:1px 2px 0 1px}
-[hidden]{display:none!important}
+.sys{display:inline-block; position:relative; padding-left:16px; margin:4px 2px; vertical-align:middle; white-space:nowrap; line-height:1.35}
+.sys>svg{position:absolute; left:0; top:0; width:11px; height:100%; overflow:visible; fill:none; stroke:currentColor}
+.sys>span{display:block; padding:2px 0}
 .btn.ghost{border:2px solid var(--ink); box-shadow:none; text-decoration:none}
-.list{list-style:none; margin:0; padding:0; display:grid; gap:12px}
-.list a{color:var(--ink); font-weight:600}

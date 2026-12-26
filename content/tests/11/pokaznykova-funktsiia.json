@@ -1,0 +1,124 @@
+{
+  "legacyPaths": [
+    "test_11_algebra/pokaznykova-funktsiia-11.html"
+  ],
+  "grade": 11,
+  "subject": "Алгебра",
+  "order": 91,
+  "title": "Показникова функція",
+  "description": "Означення, графік і властивості показникової функції, порівняння степенів, множина значень.",
+  "minutes": 35,
+  "tasks": [
+    {
+      "type": "choice",
+      "question": "Яка з даних функцій є показниковою?",
+      "options": [
+        "y = x^6",
+        "y = ^6√x",
+        "y = 6^{x}",
+        "y = 6"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "question": "Якою формулою задано спадну показникову функцію?",
+      "options": [
+        "y = x^2",
+        "y = 2^{x²}",
+        "y = ({1/3})^{−x}",
+        "y = {3/x}",
+        "y = (~5~)^{−x}"
+      ],
+      "answer": 4
+    },
+    {
+      "type": "choice",
+      "question": "Укажіть графік показникової функції з основою a, де a > 1.",
+      "options": [
+        "![11/pokaznykova-funktsiia-1]",
+        "![11/pokaznykova-funktsiia-2]",
+        "![11/pokaznykova-funktsiia-3]",
+        "![11/pokaznykova-funktsiia-4]",
+        "![11/pokaznykova-funktsiia-5]"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "question": "Яка з даних функцій є спадною?",
+      "options": [
+        "y = 10^{x}",
+        "y = 2^{−x}",
+        "y = ({1/5})^{−x}",
+        "y = 2^{x} · 3^{x}"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "question": "Порівняйте із числом 1 додатне число a, якщо a^{5/6} > a^{2/3}.",
+      "options": [
+        "a > 1",
+        "0 < a < 1",
+        "a = 1",
+        "порівняти неможливо"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "question": "Порівняйте числа m і n, якщо 0,8^{m} < 0,8^n.",
+      "options": [
+        "m > n",
+        "m < n",
+        "m = n",
+        "порівняти неможливо"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "matching",
+      "question": "Установіть відповідність між функцією (1–3) та її множиною значень (А–Д).",
+      "rows": [
+        {
+          "expression": "y = −5^{x}",
+          "answer": 3
+        },
+        {
+          "expression": "y = ({1/3})^{x} + 1",
+          "answer": 2
+        },
+        {
+          "expression": "y = 1 − ({2/7})^{x}",
+          "answer": 1
+        }
+      ],
+      "options": [
+        "(0; +∞)",
+        "(−∞; 1)",
+        "(1; +∞)",
+        "(−∞; 0)",
+        "(−3; +∞)"
+      ]
+    },
+    {
+      "type": "open",
+      "question": "Знайдіть найбільше значення функції y = 3^{x}, коли x зростає від −1 до 3 включно.",
+      "answer": "27",
+      "placeholder": "Наприклад: 4"
+    },
+    {
+      "type": "open",
+      "question": "Знайдіть значення виразу 5^{1 − 2√3} · 5^{2√3 + 2}.",
+      "answer": "125",
+      "placeholder": "Наприклад: 4"
+    },
+    {
+      "type": "open",
+      "question": "Знайдіть значення виразу 7^{3 − √3} : 7^{2 − √3}.",
+      "answer": "7",
+      "placeholder": "Наприклад: 4"
+    }
+  ]
+}

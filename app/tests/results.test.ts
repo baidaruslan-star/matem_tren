@@ -34,5 +34,5 @@ it("надсилання: розробка, помилка мережі, нев�
   expect(fetchMock).not.toHaveBeenCalled();
   vi.stubEnv("DEV", false);
   expect(await submitResult(8, attempt)).toBe("failed");
-  expect(await submitResult(5, attempt)).toBe("no-endpoint");
+  expect(await submitResult(10, attempt)).toBe("no-endpoint");
 });

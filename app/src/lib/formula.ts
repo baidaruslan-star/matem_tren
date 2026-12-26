@@ -1,74 +1,125 @@
 /**
- * Розмітка формул у завданнях:
- *   {а/б} — дріб, a^3 — степінь, ~a~ — корінь, [ ] — великі дужки.
+ * Розмітка в текстах завдань:
+ *   {а/б}          дріб
+ *   x^2, x^n, x^{2x + 1}   степінь
+ *   a_1, a_n, log_{1/2}    індекс
+ *   ~a~            корінь
+ *   [[ … ]]        великі круглі дужки
+ *   ⟦р1|р2⟧        система з фігурною дужкою
+ *   ∫_{0}^{2}      інтеграл із межами
+ *   `…`            не переносити на новий рядок
+ *   **…**          виділення
+ *   ![11/plot-1]   малюнок content/figures/11/plot-1.svg
  */
 export type FormulaNode =
   | { type: "text"; value: string }
   | { type: "fraction"; top: FormulaNode[]; bottom: FormulaNode[] }
-  | { type: "root"; body: FormulaNode[] }
-  | { type: "power"; value: string }
-  | { type: "bracket"; value: "(" | ")" };
+  | { type: "system"; rows: [FormulaNode[], FormulaNode[]] }
+  | { type: "integral"; from: FormulaNode[]; to: FormulaNode[] }
+  | { type: "root" | "power" | "index" | "nowrap" | "emphasis"; body: FormulaNode[] }
+  | { type: "bracket"; value: "(" | ")" }
+  | { type: "figure"; id: string };
+
+const FIGURE = /!\[([\w/-]+)\]/;
+
+/** Ідентифікатори всіх малюнків у тексті. */
+export const figureIds = (source: string): string[] =>
+  [...source.matchAll(new RegExp(FIGURE, "g"))].map((m) => m[1]!);
 
 export function parseFormula(source: string): FormulaNode[] {
   let pos = 0;
 
-  // Читає до символу stop; повертає null, якщо його немає.
-  function until(stop: string): FormulaNode[] | null {
-    const nodes = read(stop);
-    if (source[pos] !== stop) return null;
-    pos++;
-    return nodes;
-  }
+  const take = (token: string): boolean => {
+    if (!source.startsWith(token, pos)) return false;
+    pos += token.length;
+    return true;
+  };
 
-  // Якщо конструкція не закрита, відступаємо й показуємо символ як звичайний текст.
-  function attempt<T>(parse: () => T | null): T | null {
-    const start = pos;
-    pos++;
-    const result = parse();
-    if (result === null) pos = start;
-    return result;
+  // Читає вкладений вміст до stop; null, якщо його не закрито.
+  const until = (stop: string): FormulaNode[] | null => {
+    const nodes = read(stop);
+    return take(stop) ? nodes : null;
+  };
+
+  const group = (open: string, close: string) => (take(open) ? until(close) : null);
+
+  function construct(): FormulaNode | null {
+    const rest = source.slice(pos);
+    const match = (re: RegExp) => {
+      const m = re.exec(rest);
+      if (m) pos += m[0].length;
+      return m;
+    };
+    switch (source[pos]) {
+      case "{": {
+        pos++;
+        const top = until("/");
+        const bottom = top && until("}");
+        return top && bottom ? { type: "fraction", top, bottom } : null;
+      }
+      case "⟦": {
+        pos++;
+        const first = until("|");
+        const second = first && until("⟧");
+        return first && second ? { type: "system", rows: [first, second] } : null;
+      }
+      case "∫": {
+        pos++;
+        const from = group("_{", "}");
+        const to = from && group("^{", "}");
+        return from && to ? { type: "integral", from, to } : null;
+      }
+      case "^":
+      case "_": {
+        const type = source[pos] === "^" ? "power" : "index";
+        if (rest[1] === "{") {
+          pos += 2;
+          const body = until("}");
+          return body && { type, body };
+        }
+        const short = match(type === "power" ? /^\^(n|[−-]?\d+)/ : /^_(n|\d+)/);
+        return short && { type, body: [{ type: "text", value: short[1]! }] };
+      }
+      case "~": {
+        const body = group("~", "~");
+        return body && { type: "root", body };
+      }
+      case "`": {
+        const body = group("`", "`");
+        return body && { type: "nowrap", body };
+      }
+      case "*": {
+        const body = group("**", "**");
+        return body && { type: "emphasis", body };
+      }
+      case "[":
+        return take("[[") ? { type: "bracket", value: "(" } : null;
+      case "]":
+        return take("]]") ? { type: "bracket", value: ")" } : null;
+      case "!": {
+        const figure = match(new RegExp(`^${FIGURE.source}`));
+        return figure && { type: "figure", id: figure[1]! };
+      }
+      default:
+        return null;
+    }
   }
 
   function read(stop: string): FormulaNode[] {
     const nodes: FormulaNode[] = [];
-    const addText = (value: string) => {
-      const last = nodes.at(-1);
-      if (last?.type === "text") last.value += value;
-      else nodes.push({ type: "text", value });
-    };
-
-    while (pos < source.length && source[pos] !== stop) {
-      const ch = source[pos]!;
-      if (ch === "{") {
-        const fraction = attempt(() => {
-          const top = until("/");
-          const bottom = top && until("}");
-          return top && bottom ? { type: "fraction" as const, top, bottom } : null;
-        });
-        if (fraction) {
-          nodes.push(fraction);
-          continue;
-        }
-      } else if (ch === "~") {
-        const body = attempt(() => until("~"));
-        if (body) {
-          nodes.push({ type: "root", body });
-          continue;
-        }
-      } else if (ch === "^") {
-        const power = /^\^([−-]?\d+)/.exec(source.slice(pos));
-        if (power) {
-          nodes.push({ type: "power", value: power[1]! });
-          pos += power[0].length;
-          continue;
-        }
-      } else if (ch === "[" || ch === "]") {
-        nodes.push({ type: "bracket", value: ch === "[" ? "(" : ")" });
-        pos++;
+    while (pos < source.length && !(stop && source.startsWith(stop, pos))) {
+      if (stop === "/" && source[pos] === "}") break; // {1; 2} не є дробом
+      const start = pos;
+      const node = construct();
+      if (node) {
+        nodes.push(node);
         continue;
       }
-      addText(ch);
-      pos++;
+      // Не розмітка або її не закрито: показуємо символ як є.
+      pos = start + 1;
+      const last = nodes.at(-1);
+      if (last?.type === "text") last.value += source[start]!;
+      else nodes.push({ type: "text", value: source[start]! });
     }
     return nodes;
   }

@@ -2,7 +2,12 @@ import { formatClock, formatDateTime } from "../lib/format";
 
 // Скрипти Google Apps Script учителя, окремий для кожного класу.
 const ENDPOINTS: Partial<Record<number, string>> = {
+  5: "https://script.google.com/macros/s/AKfycbx6f4OeZGc1y8gxKh-NfdDc2hWHRelgrimVEFuEmGLk1owHLgwwyWiJGlo2mI8iWPVY/exec",
+  6: "https://script.google.com/macros/s/AKfycbzgZwS0eVpRkhIxnx-aijAni8AkP98MB38CIQft51qPuerBWEnYtDRNxk7oRMf4nw-XdA/exec",
+  7: "https://script.google.com/macros/s/AKfycbxvlV2OlgM3s1QaxF4MBqXIl025Z_uPBs4QUumT9KGFg92ES-yxnvY1oKLrAujy2ApLBg/exec",
   8: "https://script.google.com/macros/s/AKfycbxlvfjnjFAO1gKnCQvTUWg0TgUj56teMCl4Ow_i2H2DhjIKUFTy2a20t4mwvJAayFjf/exec",
+  9: "https://script.google.com/macros/s/AKfycbxrkRGQrCYg4m6svSgLsaw-57mRgAv7IsaMj63u2ETmmqR4HUg3pcXhv2TNxgN-IJXf/exec",
+  11: "https://script.google.com/macros/s/AKfycbyupg1yZKe_Nkiy4xy15LlQ9TqDQj3aiAwSXL40feoyxuIfvh-1tctbIFClcOPj0dU-/exec",
 };
 
 export interface Student {

@@ -23,24 +23,38 @@ const matching = z
   })
   .refine((t) => t.rows.every((r) => r.answer < t.options.length), "answer вказує на неіснуючий варіант");
 
+const number = z
+  .string()
+  .regex(/^-?\d+(\.\d+)?$/)
+  .refine((a) => String(parseFloat(a)) === a, "запишіть число без зайвих нулів");
+
 const open = z.strictObject({
   type: z.literal("open"),
   question: text,
-  /** Число з крапкою: "-0.5" */
-  answer: z
-    .string()
-    .regex(/^-?\d+(\.\d+)?$/)
-    .refine((a) => String(parseFloat(a)) === a, "запишіть число без зайвих нулів"),
+  /** Число з крапкою "-0.5", дріб "7/3" або список коренів ["-2", "5"] */
+  answer: z.union([
+    number,
+    z.string().regex(/^-?\d+\/\d+$/),
+    z.array(number).min(2).refine((a) => new Set(a).size === a.length, "корені повторюються"),
+  ]),
+  /** Підказка в полі, наприклад "Наприклад: -2; 5" */
+  placeholder: text.optional(),
 });
 
 export const testSchema = z
   .strictObject({
-    /** Адреса старої сторінки, з якої перенесено тест */
-    legacyPath: text.optional(),
+    /** Адреси старих сторінок: з них робиться перенаправлення */
+    legacyPaths: z.array(text).optional(),
     grade: z.number().int().min(5).max(11),
-    subject: text,
+    subject: z.enum(["Математика", "Алгебра", "Геометрія"]),
+    /** Порядок у каталозі в межах класу; без нього тест стоїть у кінці */
+    order: z.number().optional(),
     title: text,
-    description: text,
+    /** Повніша назва для картки в каталозі */
+    cardTitle: text.optional(),
+    /** Назва теми в таблиці вчителя, якщо відрізняється від title */
+    topic: text.optional(),
+    description: text.optional(),
     minutes: z.number().int().positive(),
     tasks: z.array(z.discriminatedUnion("type", [choice, matching, open])).min(1),
   })

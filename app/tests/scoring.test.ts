@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import raw from "../../content/tests/8/kvadratni-koreni.json";
-import { checkTest, normalizeNumber, pluralPoints, type Answer } from "../src/lib/scoring";
+import { checkTask, checkTest, normalizeNumber, pluralPoints, type Answer } from "../src/lib/scoring";
 import { testSchema } from "../src/lib/testSchema";
 
 const test = testSchema.parse(raw);
 const correct: Answer[] = test.tasks.map((t) =>
-  t.type === "matching" ? t.rows.map((r) => r.answer) : t.answer,
+  t.type === "matching" ? t.rows.map((r) => r.answer) : (t.answer as string | number),
 );
 const score = (answers: Answer[]) => checkTest(test, answers).flat().reduce((a, b) => a + b, 0);
 
@@ -29,9 +29,18 @@ describe("підрахунок балів", () => {
 
 describe("запис числа", () => {
   it.each([
-    ["37", "37"], [" 3 7 ", "37"], ["37,0", "37"], ["0,50", "0.5"],
-    ["−5", "-5"], ["–5", "-5"], ["x=3", "3"], ["Х = 3", "3"], ["", ""], ["abc", "abc"],
+    ["37", "37"], [" 3 7 ", "37"], ["1 000", "1000"], ["37,0", "37"], ["0,50", "0.5"], ["+4", "4"],
+    ["−5", "-5"], ["–5", "-5"], ["x=3", "3"], ["Х = 3", "3"], ["x1 = 3", "3"],
+    ["12 см", "12"], ["12 см²", "12"], ["5%", "5"], ["99/17", "99/17"], ["", ""], ["5x", "5x"], ["5/2", "5/2"],
   ])("%j → %j", (input, expected) => expect(normalizeNumber(input)).toBe(expected));
+});
+
+describe("кілька коренів", () => {
+  const task = { type: "open" as const, question: "?", answer: ["-4.5", "4.5"] };
+  it.each(["-4,5; 4,5", "4,5;−4,5", "4.5 -4.5", "±4,5", "x1 = -4,5; x2 = 4,5", "− 4,5; 4,5"])(
+    "%j правильно", (s) => expect(checkTask(task, s)).toEqual([1]));
+  it.each(["4,5", "-4,5; 4,5; 1", "", "-4,5; 4", "abc"])(
+    "%j неправильно", (s) => expect(checkTask(task, s)).toEqual([0]));
 });
 
 it("відмінювання балів", () => {

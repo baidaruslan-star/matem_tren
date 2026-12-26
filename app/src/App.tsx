@@ -1,11 +1,11 @@
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ThemeButton } from "./components/ThemeButton";
+import { NO_FILTERS } from "./lib/catalog";
+import { HomePage } from "./pages/HomePage";
 import { TestPage } from "./pages/TestPage";
-import { testIds } from "./services/tests";
 
 // Адреси виду #/test/8/kvadratni-koreni: GitHub Pages не потребує для них налаштувань.
-const HOME_URL = "../index.html";
-const ROUTE = "#/test/";
+const TEST_ROUTE = "#/test/";
 
 function useHash() {
   return useSyncExternalStore(
@@ -19,23 +19,19 @@ function useHash() {
 
 export function App() {
   const hash = useHash();
-  const id = hash.startsWith(ROUTE) ? hash.slice(ROUTE.length) : null;
+  // Живуть тут, щоб не скидатися після повернення з тесту.
+  const [filters, setFilters] = useState(NO_FILTERS);
+
+  if (!hash.startsWith(TEST_ROUTE)) return <HomePage filters={filters} onFilters={setFilters} />;
+
+  const id = hash.slice(TEST_ROUTE.length);
   return (
     <div className="wrap">
       <header className="top">
-        <a className="back" href={HOME_URL}>На головну</a>
+        <a className="back" href="#/">На головну</a>
         <ThemeButton />
       </header>
-      {id ? (
-        <TestPage key={id} id={id} homeUrl={HOME_URL} />
-      ) : (
-        <main>
-          <h1>Перенесені тести</h1>
-          <ul className="list">
-            {testIds.map((t) => <li key={t}><a href={ROUTE + t}>{t}</a></li>)}
-          </ul>
-        </main>
-      )}
+      <TestPage key={id} id={id} />
     </div>
   );
 }

@@ -60,6 +60,8 @@ function Node({ node }: { node: FormulaNode }) {
           </span>
         </span>
       );
+    case "blank":
+      return <span className="qbox">?</span>;
     case "figure":
       // SVG беремо лише з content/figures цього репозиторію; tests/content.test.ts
       // перевіряє, що в них немає скриптів.

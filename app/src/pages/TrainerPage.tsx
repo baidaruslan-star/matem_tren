@@ -1,0 +1,18 @@
+import { useEffect } from "react";
+import { loadTrainer } from "../services/trainers";
+import { TrainerView } from "../trainers/core/TrainerView";
+import { useLoaded } from "./useLoaded";
+
+export function TrainerPage({ id }: { id: string }) {
+  const trainer = useLoaded(() => loadTrainer(id));
+
+  const title = typeof trainer === "object" ? `${trainer.title}, тренажер, ${trainer.grade} клас` : "Тренажери з математики";
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  if (trainer === "loading") return <p role="status">Завантажую тренажер…</p>;
+  if (trainer === "missing") return <p role="alert">Такого тренажера немає.</p>;
+  if (trainer === "failed") return <p role="alert">Не вдалося завантажити тренажер. Перевір інтернет і онови сторінку.</p>;
+  return <TrainerView trainer={trainer} />;
+}

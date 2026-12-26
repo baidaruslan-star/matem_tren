@@ -1,9 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildCatalog, readTests, root } from "../scripts/content.mjs";
+import { readCatalog, readTests, root } from "../scripts/content.mjs";
 import { figureIds, parseFormula, type FormulaNode } from "../src/lib/formula";
 import { testSchema } from "../src/lib/testSchema";
 import { checkTest } from "../src/lib/scoring";
+import { trainerIds } from "../src/services/trainers";
 import { taskTexts } from "../src/services/tests";
 
 const tests = readTests();
@@ -14,7 +15,7 @@ function plainText(nodes: FormulaNode[]): string {
     .map((n) => {
       switch (n.type) {
         case "text": return n.value;
-        case "bracket": case "figure": return "";
+        case "bracket": case "figure": case "blank": return "";
         case "fraction": return plainText(n.top) + plainText(n.bottom);
         case "system": return n.rows.map(plainText).join("");
         case "integral": return plainText(n.from) + plainText(n.to);
@@ -56,12 +57,12 @@ describe.each(tests)("$id", ({ id, test }) => {
 });
 
 it("старі адреси не повторюються", () => {
-  const paths = tests.flatMap(({ test }) => test.legacyPaths ?? []);
+  const paths = [...tests.map((t) => t.test), ...readCatalog()].flatMap((t) => t.legacyPaths ?? []);
   expect(new Set(paths).size).toBe(paths.length);
 });
 
 it("тренажери з каталогу існують", () => {
-  const paths = buildCatalog().filter((i) => i.trainer && i.href).map((i) => i.href!);
-  expect(paths.length).toBeGreaterThan(0);
-  expect(paths.filter((p) => !existsSync(root + p))).toEqual([]);
+  const catalog = readCatalog();
+  expect(catalog.flatMap((t) => t.path ?? []).filter((path) => !existsSync(root + path))).toEqual([]);
+  expect(catalog.flatMap((t) => t.id ?? []).sort()).toEqual([...trainerIds].sort());
 });

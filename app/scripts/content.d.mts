@@ -3,4 +3,5 @@ import type { MathTest } from "../src/lib/testSchema";
 
 export const root: string;
 export function readTests(): { id: string; test: MathTest }[];
+export function readCatalog(): { id?: string; path?: string; title: string; legacyPaths?: string[] }[];
 export function buildCatalog(): CatalogItem[];

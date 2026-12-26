@@ -16,7 +16,10 @@
     "title": "Додавання та віднімання звичайних дробів",
     "order": 13,
     "trainer": true,
-    "path": "trenazer_5/dod_vidn_zv_droby.html"
+    "id": "5/dodavannia-vidnimannia-drobiv",
+    "legacyPaths": [
+      "trenazer_5/dod_vidn_zv_droby.html"
+    ]
   },
   {
     "grade": 5,
@@ -24,7 +27,10 @@
     "title": "Десяткові дроби. Додавання та віднімання десяткових дробів",
     "order": 14,
     "trainer": true,
-    "path": "trenazer_5/dod_vidn_des_droby.html"
+    "id": "5/desiatkovi-droby",
+    "legacyPaths": [
+      "trenazer_5/dod_vidn_des_droby.html"
+    ]
   },
   {
     "grade": 5,
@@ -32,7 +38,10 @@
     "title": "Десяткові дроби. Множення десяткових дробів",
     "order": 15,
     "trainer": true,
-    "path": "trenazer_5/mn_des_droby.html"
+    "id": "5/mnozhennia-desiatkovykh",
+    "legacyPaths": [
+      "trenazer_5/mn_des_droby.html"
+    ]
   },
   {
     "grade": 5,
@@ -40,7 +49,10 @@
     "title": "Десяткові дроби. Ділення десяткових дробів",
     "order": 16,
     "trainer": true,
-    "path": "trenazer_5/dil_des_droby.html"
+    "id": "5/dilennia-desiatkovykh",
+    "legacyPaths": [
+      "trenazer_5/dil_des_droby.html"
+    ]
   },
   {
     "grade": 5,
@@ -48,7 +60,10 @@
     "title": "Поняття про відсотки. Знаходження відсотка від числа",
     "order": 17,
     "trainer": true,
-    "path": "trenazer_5/vids_vid_ch.html"
+    "id": "5/vidsotky",
+    "legacyPaths": [
+      "trenazer_5/vids_vid_ch.html"
+    ]
   },
   {
     "grade": 5,
@@ -56,7 +71,10 @@
     "title": "Відсотки. Знаходження числа за його відсотком",
     "order": 18,
     "trainer": true,
-    "path": "trenazer_5/ch_vids.html"
+    "id": "5/chyslo-za-vidsotkom",
+    "legacyPaths": [
+      "trenazer_5/ch_vids.html"
+    ]
   },
   {
     "grade": 6,

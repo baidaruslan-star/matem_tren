@@ -69,7 +69,7 @@ export function useTrainer(trainer: Trainer) {
     save(recordAnswer(progress, right, helped, streak, round.task.record));
 
     let message = "Правильно! Наступне — вже без підказки";
-    if (verdict.result === "wrong") message = verdict.message;
+    if (verdict.message) message = verdict.message;
     else if (!helped) message = pick(PRAISE) + (streak >= 5 && streak % 5 === 0 ? ` Серія ${streak}!` : "");
     setRound({ ...round, input, message, result: verdict.result, solutionShown: round.solutionShown || !right });
   }

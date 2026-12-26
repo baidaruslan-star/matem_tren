@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useState, type MouseEvent, type ReactNode } 
 import { Formula } from "../../components/Formula";
 import { AnswerBox, Keypad } from "./AnswerBox";
 import { fromKeyboard } from "./input";
+import { SolutionLines } from "./solution";
 import { LEVEL_NAMES, LEVELS, type Trainer } from "./types";
 import { useTrainer } from "./useTrainer";
 import "../../styles/trainer.css";
@@ -91,13 +92,13 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
           <span className="pill">{LEVEL_NAMES[progress.level]} рівень</span>
         </div>
         <div className="prompt">{task.prompt}</div>
-        <div className="question"><Formula>{task.question}</Formula></div>
+        <div className={`question ${task.layout ?? ""}`}><Formula>{task.question}</Formula>{task.picture}</div>
         <AnswerBox task={task} input={round.input} result={round.result} onInput={actions.setInput} />
         <div className="message" role="status"><Formula>{round.message}</Formula></div>
         {round.solutionShown && (
           <div className="solution">
             <div><Formula>{task.explanation}</Formula></div>
-            <Formula>{task.solution}</Formula>
+            <SolutionLines lines={task.solution} />
           </div>
         )}
         <Keypad task={task} finished={round.result === "wrong"} onPress={actions.pressKey} />

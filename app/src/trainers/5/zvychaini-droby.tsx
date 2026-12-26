@@ -1,11 +1,9 @@
 import { Formula } from "../../components/Formula";
 import { compareMixed, fractionsToMarkup, numerator, plainMixed, type Mixed } from "../core/fractions";
 import { chance, pick, randomInt } from "../core/random";
+import { line } from "../core/solution";
 import type { ChoiceAnswer, FieldValues, Level, Task, Trainer, Verdict } from "../core/types";
-
-const right: Verdict = { result: "right" };
-const retry = (message: string, focus?: "w" | "n" | "d"): Verdict => ({ result: "retry", message, focus });
-const wrong = (message: string): Verdict => ({ result: "wrong", message });
+import { retry, right, wrong, wrongSeeSolution } from "../core/verdict";
 
 const sign = (a: number, b: number) => (a < b ? "<" : a > b ? ">" : "=");
 const markup = (x: Mixed) => fractionsToMarkup(plainMixed(x));
@@ -157,7 +155,7 @@ function compareTask(level: Level): Task {
     lead: "Яке число більше?",
     hint: fractionsToMarkup(hint),
     explanation: fractionsToMarkup(why),
-    solution: `${markup(a)} ${expected} ${markup(b)}`,
+    solution: [line(`${markup(a)} ${expected} ${markup(b)}`)],
     record: `${plainMixed(a)} ? ${plainMixed(b)}`,
     answer,
   };
@@ -173,13 +171,12 @@ const RANGES: Record<Level, [dMin: number, dMax: number, wMin: number, wMax: num
   4: [10, 25, 10, 30],
 };
 
-const SEE_SOLUTION = "Не зовсім. Подивись розв’язок і натисни Enter / ОК";
 const ZERO_DENOMINATOR = "Знаменник не може дорівнювати нулю";
 
 export function checkToMixed(expected: Mixed, values: FieldValues): Verdict {
   if (!values.w) return retry("Впиши цілу частину", "w");
   const [w, n, d] = [Number(values.w), Number(values.n), Number(values.d)];
-  if (expected.n === 0 && (!(values.n || values.d) || n === 0)) return w === expected.w ? right : wrong(SEE_SOLUTION);
+  if (expected.n === 0 && (!(values.n || values.d) || n === 0)) return w === expected.w ? right : wrongSeeSolution();
   if (!values.n || !values.d) {
     return retry("Заповни чисельник і знаменник дробової частини", values.n ? "d" : "n");
   }
@@ -210,7 +207,7 @@ function toMixedTask(level: Level): Task {
     hint: `${top} : ${d} = ? (остача ?)`,
     explanation:
       "Поділи чисельник на знаменник з остачею: неповна частка — ціла частина, остача — чисельник дробової частини, знаменник той самий",
-    solution: `${top} : ${d} = ${w} (ост. ${n}), тому {${top}/${d}} = ${markup(expected)}`,
+    solution: [line(`${top} : ${d} = ${w} (ост. ${n}), тому {${top}/${d}} = ${markup(expected)}`)],
     record: `${top}/${d}`,
     answer: {
       type: "fraction",
@@ -248,7 +245,7 @@ function toImproperTask(level: Level): Task {
       lead: IMPROPER_LEAD,
       hint: `Чисельник = ${w} · ${d}`,
       explanation: "Будь-яке натуральне число можна записати дробом з будь-яким знаменником: чисельник = число · знаменник",
-      solution: `${w} = {${w}·${d}/${d}} = {${w * d}/${d}}`,
+      solution: [line(`${w} = {${w}·${d}/${d}} = {${w * d}/${d}}`)],
       record: `${w} = ?/${d}`,
       answer: {
         type: "fraction",
@@ -269,7 +266,7 @@ function toImproperTask(level: Level): Task {
     lead: IMPROPER_LEAD,
     hint: `Чисельник = ${source.w} · ${d} + ${source.n}`,
     explanation: "Чисельник = ціла частина · знаменник + чисельник дробової частини, знаменник той самий",
-    solution: `${markup(source)} = {${source.w}·${d} + ${source.n}/${d}} = {${top}/${d}}`,
+    solution: [line(`${markup(source)} = {${source.w}·${d} + ${source.n}/${d}} = {${top}/${d}}`)],
     record: plainMixed(source),
     answer: {
       type: "fraction",

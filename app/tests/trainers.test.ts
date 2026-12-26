@@ -222,3 +222,12 @@ describe("Звичайні дроби: перевірка", () => {
     expect(checkToImproper(e, s, v("", "10", "5"))).toMatchObject({ message: expect.stringContaining("Не забудь додати") });
   });
 });
+
+it("незрозумілий запис в історії не ламає сторінку", async () => {
+  for (const id of trainerIds) {
+    const { recordToMarkup } = (await loadTrainer(id))!;
+    for (const record of ["", "1", "x", "; ", "(((", "{", "}/", "⟦", "$x", "√", "x^", "1/", "a; b; c"]) {
+      expect(() => parseFormula(recordToMarkup(record)), `${id}: ${record}`).not.toThrow();
+    }
+  }
+});

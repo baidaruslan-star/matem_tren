@@ -292,10 +292,9 @@ function generate(level: Level, mode: string): Task {
 
 /** "x + y = 5; x/2 − y = 1" або "y = kx + b; A(1; 2), B(3; 4)" */
 function recordToMarkup(record: string): string {
-  const [first, second] = record.split(/; (.*)/);
-  return [first!, second!].map((part) => (part.startsWith("A(") ? part : textMarkup(`$${part}$`))).join("; ");
+  const parts = record.split(/; (.*)/).filter(Boolean);
+  return parts.map((part) => (part.startsWith("A(") ? part : textMarkup(`$${part}$`))).join("; ");
 }
-
 
 const EXAMPLES: Record<Level, Record<Method, string>> = {
   1: { sub: "$y = 2x − 1$ і $3x + y = 9$", add: "$2x + 3y = 7$ і $4x − 3y = 5$" },

@@ -246,7 +246,10 @@
     "title": "Раціональні рівняння. Степінь із цілим показником. Функція y = k/x",
     "order": 63,
     "trainer": true,
-    "path": "trenazer_8/stepin_tsil_pok.html"
+    "id": "8/stepin-z-tsilym-pokaznykom",
+    "legacyPaths": [
+      "trenazer_8/stepin_tsil_pok.html"
+    ]
   },
   {
     "grade": 8,
@@ -254,7 +257,10 @@
     "title": "Квадратні корені. Властивості арифметичного квадратного кореня. Перетворення виразів, які містять квадратні корені",
     "order": 64,
     "trainer": true,
-    "path": "trenazer_8/kvadratni-koreni.html"
+    "id": "8/kvadratni-koreni",
+    "legacyPaths": [
+      "trenazer_8/kvadratni-koreni.html"
+    ]
   },
   {
     "grade": 8,
@@ -262,7 +268,10 @@
     "title": "Неповні квадратні рівняння",
     "order": 65,
     "trainer": true,
-    "path": "trenazer_8/nep_kv_rivn.html"
+    "id": "8/nepovni-kvadratni-rivniannia",
+    "legacyPaths": [
+      "trenazer_8/nep_kv_rivn.html"
+    ]
   },
   {
     "grade": 8,
@@ -270,7 +279,10 @@
     "title": "Повні квадратні рівняння",
     "order": 66,
     "trainer": true,
-    "path": "trenazer_8/pov_kv_rivn.html"
+    "id": "8/povni-kvadratni-rivniannia",
+    "legacyPaths": [
+      "trenazer_8/pov_kv_rivn.html"
+    ]
   },
   {
     "grade": 8,
@@ -278,7 +290,10 @@
     "title": "Квадратний тричлен. Розв’язування рівнянь, які зводяться до квадратних",
     "order": 67,
     "trainer": true,
-    "path": "trenazer_8/kv_trychlen.html"
+    "id": "8/kvadratnyi-trychlen",
+    "legacyPaths": [
+      "trenazer_8/kv_trychlen.html"
+    ]
   },
   {
     "grade": 9,

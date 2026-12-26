@@ -87,6 +87,32 @@ describe("відповіді правильні", () => {
   });
 });
 
+it("слова узгоджені з числами", async () => {
+  const last = (forms: string) => new RegExp(`(?<![\\d,])(\\d+) (${forms})(?![а-яіїєґ’])`, "g");
+  const one = last("клітинку|сторінк[ау]|цифру|учень|хлопець|дівчина|дерево|книжка");
+  const few = last("клітинки|сторінки|цифри|учні|хлопці|дівчини|дерева|книжки");
+  const many = last("клітинок|сторінок|цифр|учнів|хлопців|дівчат|дерев|книжок");
+  const form = (n: number) => (n % 100 >= 11 && n % 100 <= 14 ? 3 : n % 10 === 1 ? 1 : n % 10 >= 2 && n % 10 <= 4 ? 2 : 3);
+  for (const id of trainerIds) {
+    const trainer = (await loadTrainer(id))!;
+    for (const { id: mode } of trainer.modes) for (const level of LEVELS) for (let i = 0; i < 300; i++) {
+      const task = trainer.generate(level, mode);
+      const parts = task.solution.flatMap((l) => l.parts.filter((p) => typeof p === "string"));
+      const text = [task.question, task.hint, task.explanation, task.record, ...parts].join("\n");
+      [one, few, many].forEach((re, k) => {
+        for (const [found, n] of text.matchAll(re)) expect(form(Number(n)), found).toBe(k + 1);
+      });
+    }
+  }
+});
+
+it("нуль не ділимо", async () => {
+  const trainer = (await loadTrainer("5/dilennia-desiatkovykh"))!;
+  for (const level of LEVELS) for (let i = 0; i < 5000; i++) {
+    expect(trainer.generate(level, "pow").question).not.toMatch(/^0 /);
+  }
+});
+
 describe("Звичайні дроби: перевірка", () => {
   const v = (w: string, n: string, d: string) => ({ w, n, d });
   it("виділення цілої частини", () => {

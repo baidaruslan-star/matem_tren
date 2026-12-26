@@ -4,9 +4,14 @@ import { shuffledIndexes } from "../../lib/shuffle";
 import { add, compare, differsByComma, divide, multiply, normalize, places, shift, subtract } from "../core/decimals";
 import { decimalTask, plainToMarkup, type DecimalDraft } from "../core/decimalTask";
 import { percentOf, percentToDecimal, randomBase, storyDraft, storyFields } from "../core/percent";
+import { plural } from "../core/plural";
 import { pick, randomInt } from "../core/random";
 import { line, note } from "../core/solution";
 import type { Level, Trainer } from "../core/types";
+
+const cells = (n: number) => plural(n, ["клітинку", "клітинки", "клітинок"]);
+const pages = (n: string) => plural(n, ["сторінку", "сторінки", "сторінок"]);
+const pupils = (n: string) => plural(n, ["учень", "учні", "учнів"]);
 
 type Draft = DecimalDraft & { lead: string };
 const IDEA_LEAD = "1% — це сота частина";
@@ -21,7 +26,7 @@ const orComma = (expected: string, diagnose?: DecimalDraft["diagnose"], message 
 /* ---------- поняття про відсоток ---------- */
 
 function Grid({ columns, filled }: { columns: number; filled: boolean[] }): ReactElement {
-  const label = `Квадрат з ${filled.length} клітинок, зафарбовано ${filled.filter(Boolean).length}`;
+  const label = `Фігура з ${filled.length} клітинок, зафарбовано ${filled.filter(Boolean).length}`;
   return (
     <div className="grid" style={{ gridTemplateColumns: `repeat(${columns},1fr)` }} role="img" aria-label={label}>
       {filled.map((on, i) => <i className={on ? "on" : undefined} key={i} />)}
@@ -47,11 +52,11 @@ function gridDraft(level: Level): Draft {
     prefix: "",
     suffix: "%",
     expected,
-    record: `зафарбовано ${count} клітинок ${simple ? "зі" : "із"} ${total} → ${expected}%`,
+    record: `зафарбовано ${cells(count)} ${simple ? "зі" : "із"} ${total} → ${expected}%`,
     explanation: simple
       ? "Уся фігура — 100%, кожна клітинка — 1 сота частина, тобто 1%"
       : `Уся фігура — 100%. Клітинок ${total}, тому одна клітинка — 100% : ${total} = ${each}%`,
-    solution: [line(`Зафарбовано ${count} клітинок: ${simple ? `${count}/100` : `${count} · ${each}%`} = ${expected}%`)],
+    solution: [line(`Зафарбовано ${cells(count)}: ${simple ? `${count}/100` : `${count} · ${each}%`} = ${expected}%`)],
     hint: simple ? "Одна клітинка зі 100 — це 1%" : `Одна клітинка — це 100% : ${total}`,
     diagnose: orComma(expected),
   };
@@ -310,9 +315,9 @@ interface Template {
 }
 
 const TEMPLATES: Template[] = [
-  { text: (n, p) => `У класі ${n} учнів, ${p}% з них — дівчата. Скільки дівчат у класі?`, unit: "", range: [20, 40] },
-  { text: (n, p) => `Книжка має ${n} сторінок. Оля прочитала ${p}% книжки. Скільки сторінок прочитала Оля?`, unit: "", range: [80, 400] },
-  { text: (n, p) => `У саду ростуть ${n} дерев, ${p}% з них — яблуні. Скільки яблунь у саду?`, unit: "", range: [40, 300] },
+  { text: (n, p) => `У класі ${pupils(n)}, ${p}% з них — дівчата. Скільки дівчат у класі?`, unit: "", range: [20, 40] },
+  { text: (n, p) => `Книжка має ${pages(n)}. Оля прочитала ${p}% книжки. Скільки сторінок прочитала Оля?`, unit: "", range: [80, 400] },
+  { text: (n, p) => `У саду ростуть ${plural(n, ["дерево", "дерева", "дерев"])}, ${p}% з них — яблуні. Скільки яблунь у саду?`, unit: "", range: [40, 300] },
   {
     text: (n, p) => `Велосипед коштує ${n} грн. Під час розпродажу його ціну знизили на ${p}%. На скільки гривень знизили ціну?`,
     unit: "грн",
@@ -327,7 +332,7 @@ const TEMPLATES: Template[] = [
     range: [4, 12],
     percents: [90, 92, 94, 95, 96],
   },
-  { text: (n, p) => `У шкільній бібліотеці ${n} книжок, ${p}% з них — підручники. Скільки підручників у бібліотеці?`, unit: "", range: [200, 2000] },
+  { text: (n, p) => `У шкільній бібліотеці ${plural(n, ["книжка", "книжки", "книжок"])}, ${p}% з них — підручники. Скільки підручників у бібліотеці?`, unit: "", range: [200, 2000] },
 ];
 const MEASURED = ["кг", "км", "га"];
 
@@ -366,7 +371,7 @@ function twoStepStory(): DecimalDraft {
       const read = percentOf(n, p);
       const left = subtract(n, read);
       return storyDraft({
-        question: `Книжка має ${n} сторінок. Петрик прочитав ${p}% книжки. Скільки сторінок йому залишилось прочитати?`,
+        question: `Книжка має ${pages(n)}. Петрик прочитав ${p}% книжки. Скільки сторінок йому залишилось прочитати?`,
         expected: left,
         steps: [
           `${p}% від ${n}: ${n} · ${percentToDecimal(p)} = ${read} (стор.) — прочитав`,
@@ -435,7 +440,7 @@ function twoStepStory(): DecimalDraft {
     const girls = percentOf(n, p);
     const boys = subtract(n, girls);
     return storyDraft({
-      question: `У класі ${n} учнів, ${p}% з них — дівчата. Скільки хлопців у класі?`,
+      question: `У класі ${pupils(n)}, ${p}% з них — дівчата. Скільки хлопців у класі?`,
       expected: boys,
       steps: [`${n} · ${percentToDecimal(p)} = ${girls} — дівчат`, `${n} − ${girls} = ${boys} — хлопців`],
       hint: "Спершу знайди кількість дівчат",
@@ -479,7 +484,7 @@ function severalStepStory(): DecimalDraft {
       if (places(first) || places(second)) continue;
       const total = add(first, second);
       return storyDraft({
-        question: `У книжці ${n} сторінок. Першого дня Марійка прочитала ${p}% книжки, а другого — ${q}% решти. Скільки сторінок вона прочитала за два дні?`,
+        question: `У книжці ${plural(n, ["сторінка", "сторінки", "сторінок"])}. Першого дня Марійка прочитала ${p}% книжки, а другого — ${q}% решти. Скільки сторінок вона прочитала за два дні?`,
         expected: total,
         steps: [
           `${n} · ${percentToDecimal(p)} = ${first} (стор.) — першого дня`,

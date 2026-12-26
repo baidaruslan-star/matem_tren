@@ -54,6 +54,12 @@ function shiftDraft(a: string, m: number): Draft {
   };
 }
 
+/** Ділене не може бути нулем: у «0 : ? = 0» підходить будь-який дільник. */
+function nonZeroDecimal(max: number, decimals: number): string {
+  const n = randomDecimal(0, max, decimals);
+  return withoutComma(n) ? n : nonZeroDecimal(max, decimals);
+}
+
 function powersDraft(level: Level): Draft {
   if (level === 1) {
     const m = randomInt(1, 3);
@@ -66,16 +72,16 @@ function powersDraft(level: Level): Draft {
   if (level === 3) {
     if (chance(0.5)) {
       const m = randomInt(2, 3);
-      return shiftDraft(randomDecimal(0, 9 * 10 ** (m - 2) + 9, randomInt(0, 2)), m);
+      return shiftDraft(nonZeroDecimal(9 * 10 ** (m - 2) + 9, randomInt(0, 2)), m);
     }
     const m = randomInt(1, 3);
-    return shiftDraft(randomDecimal(0, 30, randomInt(0, m - 1)), -m);
+    return shiftDraft(nonZeroDecimal(30, randomInt(0, m - 1)), -m);
   }
   const type = randomInt(0, 2);
   if (type === 0) return shiftAndMultiplyDraft();
   if (type === 1) {
     const m = pick([1, 2, 3, -1, -2, -3]);
-    const a = randomDecimal(0, m > 0 ? 999 : 30, randomInt(0, 2));
+    const a = nonZeroDecimal(m > 0 ? 999 : 30, randomInt(0, 2));
     return places(shift(a, -m)) > 5 ? powersDraft(level) : missingDivisorDraft(a, m);
   }
   const m = pick([1, 2, 3, -1, -2]);
@@ -93,7 +99,7 @@ function powersDraft(level: Level): Draft {
 /** Ділення на 10^m і множення на 10^n в одному виразі. */
 function shiftAndMultiplyDraft(): Draft {
   for (;;) {
-    const a = randomDecimal(0, 999, randomInt(0, 3));
+    const a = nonZeroDecimal(999, randomInt(0, 3));
     const m = randomInt(1, 3);
     const n = randomInt(1, 3);
     if (m === n) continue;

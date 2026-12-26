@@ -5,7 +5,10 @@
     "title": "Звичайні дроби. Правильні та неправильні дроби",
     "order": 12,
     "trainer": true,
-    "path": "trenazer_5/zv_droby.html"
+    "id": "5/zvychaini-droby",
+    "legacyPaths": [
+      "trenazer_5/zv_droby.html"
+    ]
   },
   {
     "grade": 5,

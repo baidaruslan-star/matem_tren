@@ -1,0 +1,69 @@
+import type { ReactNode } from "react";
+
+export type Level = 1 | 2 | 3 | 4;
+export const LEVELS: Level[] = [1, 2, 3, 4];
+export const LEVEL_NAMES: Record<Level, string> = { 1: "Початковий", 2: "Середній", 3: "Достатній", 4: "Високий" };
+
+/** Клітинки мішаного числа: ціла частина, чисельник, знаменник. */
+export type Field = "w" | "n" | "d";
+export type FieldValues = Record<Field, string>;
+
+export type Verdict =
+  | { result: "right" }
+  | { result: "wrong"; message: string }
+  /** Відповідь неповна або не в тому вигляді: помилку не рахуємо, даємо виправити. */
+  | { result: "retry"; message: string; focus?: Field };
+
+/** Вибір одного з варіантів; перевіряється одразу після натискання. */
+export interface ChoiceAnswer {
+  type: "choice";
+  options: { key: string; name?: string }[];
+  placeholder: string;
+  /** Що показати в полі відповіді після вибору */
+  display: (key: string) => string;
+  check: (key: string) => Verdict;
+}
+
+/** Число з клітинками: "= 2 3/5". */
+export interface FractionAnswer {
+  type: "fraction";
+  fields: Field[];
+  /** Заповнені наперед клітинки */
+  preset?: Partial<FieldValues>;
+  maxDigits: number;
+  check: (values: FieldValues) => Verdict;
+}
+
+/** Завдання. Усі тексти, крім record, у розмітці з lib/formula.ts. */
+export interface Task {
+  /** Що зробити: "Порівняй" */
+  prompt: string;
+  question: string;
+  /** Підказка під полем, поки учень не відповів */
+  lead: string;
+  /** Текст кнопки «Підказка» */
+  hint: string;
+  /** Пояснення та сам розв'язок */
+  explanation: string;
+  solution: string;
+  /** Запис для історії у localStorage: простий текст, як у старих тренажерах */
+  record: string;
+  answer: ChoiceAnswer | FractionAnswer;
+}
+
+export interface Trainer {
+  /** Ключ localStorage. Не змінювати: під ним збережено прогрес учнів. */
+  storageKey: string;
+  grade: number;
+  subject: string;
+  title: string;
+  intro: string;
+  modes: { id: string; label: string }[];
+  defaultMode: string;
+  /** Приклади завдань кожного рівня */
+  examples: Record<Level, string>;
+  rules: ReactNode;
+  generate: (level: Level, mode: string) => Task;
+  /** Перетворює record на розмітку */
+  recordToMarkup: (record: string) => string;
+}

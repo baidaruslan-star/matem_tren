@@ -2,26 +2,14 @@ import { useEffect, useState } from "react";
 import { FiguresContext, Formula } from "../components/Formula";
 import { Quiz } from "../components/Quiz";
 import { StartForm } from "../components/StartForm";
-import { loadTest, type LoadedTest } from "../services/tests";
-
-type LoadState = LoadedTest | "loading" | "missing" | "failed";
+import { loadTest } from "../services/tests";
+import { useLoaded } from "./useLoaded";
 
 export function TestPage({ id }: { id: string }) {
-  const [state, setState] = useState<LoadState>("loading");
+  const state = useLoaded(() => loadTest(id));
   const [student, setStudent] = useState({ surname: "", name: "", cls: "" });
   const [attempt, setAttempt] = useState(0);
   const [running, setRunning] = useState(false);
-
-  useEffect(() => {
-    let current = true;
-    loadTest(id).then(
-      (loaded) => current && setState(loaded ?? "missing"),
-      () => current && setState("failed"),
-    );
-    return () => {
-      current = false;
-    };
-  }, [id]);
 
   const title = typeof state === "object" ? `${state.test.title}, ${state.test.grade} клас` : "Тести з математики";
   useEffect(() => {

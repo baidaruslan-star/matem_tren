@@ -13,6 +13,8 @@ export function readTests() {
   });
 }
 
+export const readCatalog = () => readJson("content/catalog.json");
+
 export function buildCatalog() {
   const tests = readTests().map(({ id, test }) => ({
     order: test.order ?? Infinity,
@@ -23,7 +25,11 @@ export function buildCatalog() {
     trainer: false,
     href: `#/test/${id}`,
   }));
-  const others = readJson("content/catalog.json").map(({ path, ...item }) => ({ ...item, href: path }));
+  // id — перенесений тренажер, path — стара сторінка, без обох — «Скоро буде».
+  const others = readCatalog().map(({ id, path, legacyPaths: _, ...item }) => ({
+    ...item,
+    href: id ? `#/trainer/${id}` : path,
+  }));
   return [...tests, ...others]
     .sort(
       (a, b) =>

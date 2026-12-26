@@ -1,4 +1,4 @@
-// Переносить завдання зі старих HTML-сторінок у content/.
+// Переносить завдання тестів зі старих HTML-сторінок у content/.
 //   npm run migrate              створити або оновити файли
 //   npm run migrate -- --check   лише показати, що розійшлося зі старими сторінками
 //
@@ -135,18 +135,6 @@ for (const path of pages) {
   seen.set(read(path), test);
   output.set(`content/tests/${id}.json`, test);
 }
-
-// Старі адреси, за якими файлу немає через помилку в назві.
-const FIXED = { "trenazer_5/ ch_vids.html": "trenazer_5/ch_vids.html" };
-output.set(
-  "content/catalog.json",
-  cards.flatMap((c, order) => {
-    const path = FIXED[c.path] ?? c.path;
-    const exists = !!path && existsSync(join(root, path));
-    if (!c.tr && exists) return [];
-    return [{ grade: c.g, subject: c.s, title: clean(c.t), order, trainer: !!c.tr, ...(exists && { path }) }];
-  }),
-);
 
 let changed = 0;
 for (const [file, content] of output) {

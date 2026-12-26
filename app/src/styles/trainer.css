@@ -1,0 +1,83 @@
+/* Стилі тренажерів. Вкладені в .trainer, щоб не змінювати інші сторінки. */
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.trainer{
+.panel{margin-bottom:20px}
+.panel:last-child{margin-bottom:60px}
+.part{margin-top:0}
+.btn.sm{padding:10px 18px; font-size:.95rem}
+.btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
+
+/* рівень і тип завдань */
+.row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.row+.row{margin-top:12px}
+.row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}
+
+/* завдання */
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:6px}
+.pill{border:1.5px solid var(--line); background:var(--paper); border-radius:999px; padding:3px 14px; font-weight:500; font-size:.95rem}
+.pill b{color:var(--ink); font-variant-numeric:tabular-nums}
+.prompt{text-align:center; color:var(--muted); margin:10px 0 4px}
+.question{text-align:center; font:600 clamp(1.7rem,6vw,2.6rem)/1.3 var(--body); color:var(--ink); padding:8px 0 14px}
+.ans{text-align:center; min-height:3.6rem; padding:10px 14px; font:600 clamp(1.5rem,5vw,2.2rem)/1.3 var(--body); color:var(--ink);
+  background:var(--paper); border:2px solid var(--line); border-radius:8px; overflow-wrap:anywhere; transition:background .25s,border-color .25s}
+.ph{color:var(--muted); font-weight:400}
+.shake{animation:sh .35s}
+.ok{background:var(--ok)!important; border-color:var(--ok-b)!important}
+.bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
+.message{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
+.solution{background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
+.solution div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
+.k:hover{border-color:var(--ink)}
+.k:active{transform:translateY(2px)}
+.k.op{background:var(--card)}
+.k.enter{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+.pad{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:460px; margin:0 auto 18px}
+.tools{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+
+/* формула */
+.fr{margin:0 .12em; line-height:1.15; font-weight:inherit}
+.fr>span:first-child{border-bottom-width:2px; padding:0 .25em 1px}
+.fr>span:last-child{padding:1px .25em 0}
+.question .fr,.lvex .fr,.note .fr{font-size:.85em}
+.solution .fr,.message .fr,.hist .fr{font-size:.95em}
+.f{font:500 1.05rem/1.5 var(--body); color:var(--ink); margin-bottom:4px}
+.f b{color:var(--red); font-weight:600}
+.note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
+.note b{color:var(--ink)}
+
+/* успіхи */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; text-align:center}
+.stats div{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:10px 4px}
+.stats b{display:block; font:700 1.4rem/1.2 var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted); font-size:.82rem}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{margin-top:16px; display:grid; gap:8px; font-size:.95rem}
+.bar{display:grid; grid-template-columns:6.5em minmax(0,1fr) 3.2em; gap:10px; align-items:center}
+.bar i{display:block; height:12px; border-radius:6px; background:var(--paper); border:1px solid var(--line); overflow:hidden}
+.bar i i{background:var(--ok-b); height:100%; border:0; border-radius:0}
+.bar span:last-child{text-align:right; color:var(--muted)}
+.hist{list-style:none; margin:14px 0 0; padding:0; font-size:1.05rem}
+.hist li{display:flex; gap:10px; border-top:1px dashed var(--line); padding:4px 0}
+.hist .y{color:var(--ok-b); font-weight:600}
+.hist .n{color:var(--bad-b); font-weight:600}
+.link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0 0}
+@media (prefers-reduced-motion:reduce){.shake{animation:none} .k,.chip,.btn{transition:none}}
+.qbox{display:inline-block; min-width:1.4em; border:2px dashed var(--line); border-radius:8px; color:var(--muted); margin:0 .2em}
+.ans{display:flex; align-items:center; justify-content:center; gap:.3em; flex-wrap:wrap}
+.ans .eqs{color:var(--muted); margin-right:.2em}
+.fld{font:inherit; color:var(--ink); background:var(--card); border:2px dashed var(--line); border-radius:8px; min-width:2.4em; min-height:1.35em; padding:0 .25em; cursor:pointer; line-height:1.2}
+.fr .fld{min-width:2.4em}
+.fld.act{border-style:solid; border-color:var(--ink); box-shadow:0 0 0 3px var(--grid)}
+.ans.ok .fld,.ans.bad .fld{border-style:solid; background:transparent}
+.pad.choice{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:360px}
+.pad.choice .k{font-size:2rem; min-height:64px}
+.k.wide{grid-column:span 2}
+.ans .ph{font-size:.7em}
+.ans .fr>span{padding:0}
+.fr .fld{margin:2px 0}
+}

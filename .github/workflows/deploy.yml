@@ -1,6 +1,8 @@
-# Запускається лише вручну. Перед першим запуском: Settings → Pages → Source → GitHub Actions.
+# Публікує сайт після кожного злиття в main, якщо тести пройшли. Можна запустити й вручну.
 name: Deploy to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,6 +12,7 @@ permissions:
 
 concurrency:
   group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy:

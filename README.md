@@ -6,7 +6,7 @@
 - `content/figures/`: графіки та діаграми до завдань (SVG).
 - `content/catalog.json`: тренажери й картки «Скоро буде» на головній.
 - `app/`: застосунок (Vite + React + TypeScript), який показує ці завдання.
-- `index.html`, `test_*`, `trenazer_*`: старий сайт. Тести з нього вже перенесено, тренажери ще ні.
+- `index.html`, `test_*`, `trenazer_*`: старі сторінки. Тренажери публікуються звідси, а тести вже перенесено: зміни в `index.html` і старих тестах на сайт не потрапляють.
 
 ## Розробка
 Потрібен Node.js 22.12 або новіший.
@@ -50,6 +50,5 @@ npm run dev
 Адреси скриптів учителя для кожного класу вказані в `app/src/services/results.ts`. Для 10 класу адреси ще немає.
 
 ## Публікація
-Зараз GitHub Pages публікує гілку `main` напряму, тобто старий сайт. Щоб перейти на новий:
-1. Settings → Pages → Source → **GitHub Actions**.
-2. Actions → **Deploy to GitHub Pages** → Run workflow.
+Після кожного злиття в `main` GitHub Actions перевіряє тести, збирає сайт і публікує його на https://baidaruslan-star.github.io/matem_tren/.
+Якщо тести не пройшли, на сайті лишається попередня версія. Запустити публікацію вручну: Actions → **Deploy to GitHub Pages** → Run workflow.

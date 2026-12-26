@@ -1,0 +1,354 @@
+[
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Звичайні дроби. Правильні та неправильні дроби",
+    "order": 12,
+    "trainer": true,
+    "path": "trenazer_5/zv_droby.html"
+  },
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Додавання та віднімання звичайних дробів",
+    "order": 13,
+    "trainer": true,
+    "path": "trenazer_5/dod_vidn_zv_droby.html"
+  },
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Десяткові дроби. Додавання та віднімання десяткових дробів",
+    "order": 14,
+    "trainer": true,
+    "path": "trenazer_5/dod_vidn_des_droby.html"
+  },
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Десяткові дроби. Множення десяткових дробів",
+    "order": 15,
+    "trainer": true,
+    "path": "trenazer_5/mn_des_droby.html"
+  },
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Десяткові дроби. Ділення десяткових дробів",
+    "order": 16,
+    "trainer": true,
+    "path": "trenazer_5/dil_des_droby.html"
+  },
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Поняття про відсотки. Знаходження відсотка від числа",
+    "order": 17,
+    "trainer": true,
+    "path": "trenazer_5/vids_vid_ch.html"
+  },
+  {
+    "grade": 5,
+    "subject": "Математика",
+    "title": "Відсотки. Знаходження числа за його відсотком",
+    "order": 18,
+    "trainer": true,
+    "path": "trenazer_5/ch_vids.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Ознаки подільності. НСД. НСК",
+    "order": 28,
+    "trainer": true,
+    "path": "trenazer_6/nsd_nsk_pod.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Додавання та віднімання звичайних дробів",
+    "order": 29,
+    "trainer": true,
+    "path": "trenazer_6/sk_dr_dod_vid_dr.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Множення та ділення звичайних дробів",
+    "order": 30,
+    "trainer": true,
+    "path": "trenazer_6/mn_dil_zv_dr.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Відношення та пропорції",
+    "order": 31,
+    "trainer": true,
+    "path": "trenazer_6/vid_prop.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Координатна пряма. Модуль числа. Раціональні числа. Порівняння раціональних чисел",
+    "order": 32,
+    "trainer": true,
+    "path": "trenazer_6/koord_pr_mod_ch.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Додавання і віднімання раціональних чисел",
+    "order": 33,
+    "trainer": true,
+    "path": "trenazer_6/dod_vid_rats_ch.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Множення і ділення раціональних чисел",
+    "order": 34,
+    "trainer": true,
+    "path": "trenazer_6/mn_dil_rats_ch.html"
+  },
+  {
+    "grade": 6,
+    "subject": "Математика",
+    "title": "Рівняння. Розв’язування задач складанням рівнянь",
+    "order": 35,
+    "trainer": true,
+    "path": "trenazer_6/rivn.html"
+  },
+  {
+    "grade": 7,
+    "subject": "Алгебра",
+    "title": "Множення многочленів",
+    "order": 48,
+    "trainer": true,
+    "path": "trenazer_7/mn_mnog.html"
+  },
+  {
+    "grade": 7,
+    "subject": "Алгебра",
+    "title": "Квадрат суми і різниці",
+    "order": 49,
+    "trainer": true,
+    "path": "trenazer_7/tren_rvadrat_sumy_rizn.html"
+  },
+  {
+    "grade": 7,
+    "subject": "Алгебра",
+    "title": "Різниця квадратів",
+    "order": 50,
+    "trainer": true,
+    "path": "trenazer_7/rizn_kv.html"
+  },
+  {
+    "grade": 7,
+    "subject": "Алгебра",
+    "title": "Сума та різниця кубів",
+    "order": 51,
+    "trainer": true
+  },
+  {
+    "grade": 7,
+    "subject": "Алгебра",
+    "title": "Функція. Лінійна функція",
+    "order": 52,
+    "trainer": true,
+    "path": "trenazer_7/func_lin_func.html"
+  },
+  {
+    "grade": 7,
+    "subject": "Алгебра",
+    "title": "Системи лінійних рівнянь з двома змінними",
+    "order": 53,
+    "trainer": true,
+    "path": "trenazer_7/systemy-rivnyan.html"
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Раціональні дроби. Додавання та віднімання раціональних дробів",
+    "order": 61,
+    "trainer": true
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Раціональні дроби. Множення та ділення раціональних дробів",
+    "order": 62,
+    "trainer": true
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Раціональні рівняння. Степінь із цілим показником. Функція y = k/x",
+    "order": 63,
+    "trainer": true,
+    "path": "trenazer_8/stepin_tsil_pok.html"
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Квадратні корені. Властивості арифметичного квадратного кореня. Перетворення виразів, які містять квадратні корені",
+    "order": 64,
+    "trainer": true,
+    "path": "trenazer_8/kvadratni-koreni.html"
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Неповні квадратні рівняння",
+    "order": 65,
+    "trainer": true,
+    "path": "trenazer_8/nep_kv_rivn.html"
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Повні квадратні рівняння",
+    "order": 66,
+    "trainer": true,
+    "path": "trenazer_8/pov_kv_rivn.html"
+  },
+  {
+    "grade": 8,
+    "subject": "Алгебра",
+    "title": "Квадратний тричлен. Розв’язування рівнянь, які зводяться до квадратних",
+    "order": 67,
+    "trainer": true,
+    "path": "trenazer_8/kv_trychlen.html"
+  },
+  {
+    "grade": 9,
+    "subject": "Алгебра",
+    "title": "Нерівності та системи нерівностей з однією змінною",
+    "order": 84,
+    "trainer": true,
+    "path": "trenazer_9/nerivnosti.html"
+  },
+  {
+    "grade": 9,
+    "subject": "Алгебра",
+    "title": "Функції. Властивості функцій. Перетворення графіків функцій",
+    "order": 85,
+    "trainer": true,
+    "path": "trenazer_9/funkciyi.html"
+  },
+  {
+    "grade": 9,
+    "subject": "Алгебра",
+    "title": "Квадратична функція. Квадратні нерівності",
+    "order": 86,
+    "trainer": true,
+    "path": "trenazer_9/kvadratychna.html"
+  },
+  {
+    "grade": 9,
+    "subject": "Алгебра",
+    "title": "Системи рівнянь з двома змінними. Системи рівнянь з двома змінними, як математична модель прикладної задачі",
+    "order": 87,
+    "trainer": true,
+    "path": "trenazer_9/systemy-9.html"
+  },
+  {
+    "grade": 9,
+    "subject": "Алгебра",
+    "title": "Числові послідовності. Арифметична та геометричні прогресії",
+    "order": 88,
+    "trainer": true,
+    "path": "trenazer_9/progresiyi.html"
+  },
+  {
+    "grade": 10,
+    "subject": "Алгебра",
+    "title": "Тригонометричні функції числового аргументу",
+    "order": 89,
+    "trainer": false
+  },
+  {
+    "grade": 10,
+    "subject": "Алгебра",
+    "title": "Формули зведення",
+    "order": 90,
+    "trainer": false
+  },
+  {
+    "grade": 11,
+    "subject": "Алгебра",
+    "title": "Логарифмічна функція",
+    "order": 94,
+    "trainer": false
+  },
+  {
+    "grade": 11,
+    "subject": "Геометрія",
+    "title": "Куля та сфера",
+    "order": 101,
+    "trainer": false
+  },
+  {
+    "grade": 9,
+    "subject": "Геометрія",
+    "title": "Тренажер 9-3 (назву буде додано)",
+    "order": 102,
+    "trainer": true
+  },
+  {
+    "grade": 7,
+    "subject": "Геометрія",
+    "title": "Паралельні прямі. Ознаки паралельності",
+    "order": 103,
+    "trainer": false
+  },
+  {
+    "grade": 7,
+    "subject": "Геометрія",
+    "title": "Тренажер 7-3 (назву буде додано)",
+    "order": 104,
+    "trainer": true
+  },
+  {
+    "grade": 8,
+    "subject": "Геометрія",
+    "title": "Подібність трикутників",
+    "order": 105,
+    "trainer": false
+  },
+  {
+    "grade": 8,
+    "subject": "Геометрія",
+    "title": "Застосування подібності",
+    "order": 106,
+    "trainer": false
+  },
+  {
+    "grade": 8,
+    "subject": "Геометрія",
+    "title": "Площі фігур",
+    "order": 107,
+    "trainer": false
+  },
+  {
+    "grade": 8,
+    "subject": "Геометрія",
+    "title": "Розв’язування прямокутних трикутників",
+    "order": 108,
+    "trainer": false
+  },
+  {
+    "grade": 9,
+    "subject": "Геометрія",
+    "title": "Правильні многокутники. Довжина кола. Площа круга",
+    "order": 109,
+    "trainer": false
+  },
+  {
+    "grade": 10,
+    "subject": "Геометрія",
+    "title": "Перпендикулярність прямої та площини",
+    "order": 110,
+    "trainer": false
+  }
+]

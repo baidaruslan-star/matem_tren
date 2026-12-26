@@ -9,6 +9,7 @@
  *   ∫_{0}^{2}      інтеграл із межами
  *   `…`            не переносити на новий рядок
  *   **…**          виділення
+ *   $x$            змінна курсивом
  *   [?]            порожня клітинка для відповіді
  *   ![11/plot-1]   малюнок content/figures/11/plot-1.svg
  */
@@ -17,7 +18,7 @@ export type FormulaNode =
   | { type: "fraction"; top: FormulaNode[]; bottom: FormulaNode[] }
   | { type: "system"; rows: [FormulaNode[], FormulaNode[]] }
   | { type: "integral"; from: FormulaNode[]; to: FormulaNode[] }
-  | { type: "root" | "power" | "index" | "nowrap" | "emphasis"; body: FormulaNode[] }
+  | { type: "root" | "power" | "index" | "variable" | "nowrap" | "emphasis"; body: FormulaNode[] }
   | { type: "bracket"; value: "(" | ")" }
   | { type: "blank" }
   | { type: "figure"; id: string };
@@ -85,6 +86,10 @@ export function parseFormula(source: string): FormulaNode[] {
       case "~": {
         const body = group("~", "~");
         return body && { type: "root", body };
+      }
+      case "$": {
+        const body = group("$", "$");
+        return body && { type: "variable", body };
       }
       case "`": {
         const body = group("`", "`");

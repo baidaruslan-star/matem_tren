@@ -19,6 +19,8 @@ function Node({ node }: { node: FormulaNode }) {
       return <sub><Nodes nodes={node.body} /></sub>;
     case "nowrap":
       return <span className="nw"><Nodes nodes={node.body} /></span>;
+    case "variable":
+      return <i className="vx"><Nodes nodes={node.body} /></i>;
     case "emphasis":
       return <em><Nodes nodes={node.body} /></em>;
     case "bracket":

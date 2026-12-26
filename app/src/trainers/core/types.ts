@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
+import type { SolutionLine } from "./solution";
 
 export type Level = 1 | 2 | 3 | 4;
 export const LEVELS: Level[] = [1, 2, 3, 4];
@@ -9,7 +10,7 @@ export type Field = "w" | "n" | "d";
 export type FieldValues = Record<Field, string>;
 
 export type Verdict =
-  | { result: "right" }
+  | { result: "right"; message?: string }
   | { result: "wrong"; message: string }
   /** Відповідь неповна або не в тому вигляді: помилку не рахуємо, даємо виправити. */
   | { result: "retry"; message: string; focus?: Field };
@@ -24,10 +25,27 @@ export interface ChoiceAnswer {
   check: (key: string) => Verdict;
 }
 
+/** Число з комою. */
+export interface DecimalAnswer {
+  type: "decimal";
+  /** Текст перед полем: "=", "$x$ =" або порожньо */
+  prefix: string;
+  /** Текст після поля: "%", "грн" */
+  suffix: string;
+  placeholder: string;
+  /** Клавіша «−» замість «Стерти все» */
+  minus: boolean;
+  check: (text: string) => Verdict;
+}
+
 /** Число з клітинками: "= 2 3/5". */
 export interface FractionAnswer {
   type: "fraction";
+  /** Текст перед клітинками, типово "=" */
+  prefix?: string;
   fields: Field[];
+  /** Клітинка, з якої починає учень; типово перша */
+  start?: Field;
   /** Заповнені наперед клітинки */
   preset?: Partial<FieldValues>;
   maxDigits: number;
@@ -39,16 +57,19 @@ export interface Task {
   /** Що зробити: "Порівняй" */
   prompt: string;
   question: string;
+  /** story — текстова задача, words — число словами, picture — підпис до малюнка */
+  layout?: "story" | "words" | "picture";
+  picture?: ReactElement;
   /** Підказка під полем, поки учень не відповів */
   lead: string;
   /** Текст кнопки «Підказка» */
   hint: string;
   /** Пояснення та сам розв'язок */
   explanation: string;
-  solution: string;
+  solution: SolutionLine[];
   /** Запис для історії у localStorage: простий текст, як у старих тренажерах */
   record: string;
-  answer: ChoiceAnswer | FractionAnswer;
+  answer: ChoiceAnswer | DecimalAnswer | FractionAnswer;
 }
 
 export interface Trainer {

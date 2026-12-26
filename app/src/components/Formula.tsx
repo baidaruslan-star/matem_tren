@@ -66,6 +66,10 @@ function Node({ node }: { node: FormulaNode }) {
       );
     case "blank":
       return <span className="qbox">?</span>;
+    case "caret":
+      return <span className="caret" aria-hidden="true" />;
+    case "hole":
+      return <span className="hole" />;
     case "star":
       return <span className="star">*</span>;
     case "figure":

@@ -170,7 +170,10 @@
     "title": "Множення многочленів",
     "order": 48,
     "trainer": true,
-    "path": "trenazer_7/mn_mnog.html"
+    "id": "7/mnozhennia-mnohochleniv",
+    "legacyPaths": [
+      "trenazer_7/mn_mnog.html"
+    ]
   },
   {
     "grade": 7,
@@ -178,7 +181,10 @@
     "title": "Квадрат суми і різниці",
     "order": 49,
     "trainer": true,
-    "path": "trenazer_7/tren_rvadrat_sumy_rizn.html"
+    "id": "7/kvadrat-sumy-i-riznytsi",
+    "legacyPaths": [
+      "trenazer_7/tren_rvadrat_sumy_rizn.html"
+    ]
   },
   {
     "grade": 7,
@@ -186,7 +192,10 @@
     "title": "Різниця квадратів",
     "order": 50,
     "trainer": true,
-    "path": "trenazer_7/rizn_kv.html"
+    "id": "7/riznytsia-kvadrativ",
+    "legacyPaths": [
+      "trenazer_7/rizn_kv.html"
+    ]
   },
   {
     "grade": 7,
@@ -201,7 +210,10 @@
     "title": "Функція. Лінійна функція",
     "order": 52,
     "trainer": true,
-    "path": "trenazer_7/func_lin_func.html"
+    "id": "7/liniina-funktsiia",
+    "legacyPaths": [
+      "trenazer_7/func_lin_func.html"
+    ]
   },
   {
     "grade": 7,
@@ -209,7 +221,10 @@
     "title": "Системи лінійних рівнянь з двома змінними",
     "order": 53,
     "trainer": true,
-    "path": "trenazer_7/systemy-rivnyan.html"
+    "id": "7/systemy-liniinykh-rivnian",
+    "legacyPaths": [
+      "trenazer_7/systemy-rivnyan.html"
+    ]
   },
   {
     "grade": 8,

@@ -2,10 +2,31 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { check, emptyInput, OK, press, type Input } from "./input";
 import { emptyProgress, parseProgress, recordAnswer, type Progress } from "./progress";
 import { pick } from "./random";
+import type { Step, StepDone } from "./steps";
 import type { Level, Task, Trainer } from "./types";
+import { SEE_SOLUTION } from "./verdict";
 
 const PRAISE = ["Чудово!", "Правильно!", "Супер!", "Молодець!", "Так тримати!"];
 const NEXT_DELAY = 1100;
+const PRESS_OK = " Enter / ОК — далі";
+
+const asSentence = (text: string) => (/[.?!]$/.test(text) ? text : `${text}.`);
+
+/** Скільки разів можна помилитися в одному кроці */
+const STEP_ATTEMPTS = 2;
+
+/** Покрокове розв'язування */
+interface Solving {
+  /** null, коли всі кроки виконано */
+  step: Step | null;
+  number: number;
+  /** Записане на дошці; isShown — правильний запис показав тренажер */
+  board: { lines: string[]; isShown: boolean }[];
+  mistakes: number;
+  /** Показано правильний запис кроку, чекаємо на «ОК» */
+  isRevealed: boolean;
+}
+const startStep = (step: Step | null): Omit<Solving, "number" | "board"> => ({ step, mistakes: 0, isRevealed: false });
 
 interface Round {
   task: Task;
@@ -15,15 +36,22 @@ interface Round {
   result: "right" | "wrong" | null;
   /** Учень скористався підказкою: відповідь не йде в статистику */
   helped: boolean;
+  /** Скільки разів учень помилився в цьому завданні */
+  mistakes: number;
   solutionShown: boolean;
+  /** null, якщо учень записує одразу відповідь */
+  solving: Solving | null;
 }
+const answerOf = ({ task, solving }: Round) => solving?.step?.answer ?? task.answer;
 
-const newRound = (task: Task): Round => ({
+const newRound = (task: Task, withSteps: boolean): Round => ({
   task,
-  input: emptyInput(task.answer),
-  message: task.lead,
+  solving: withSteps && task.steps ? { ...startStep(task.steps.first), number: 1, board: [] } : null,
+  input: emptyInput((withSteps && task.steps?.first.answer) || task.answer),
+  message: withSteps && task.steps ? "" : task.lead,
   result: null,
   helped: false,
+  mistakes: 0,
   solutionShown: false,
 });
 
@@ -39,7 +67,7 @@ function read(trainer: Trainer): Progress {
 
 export function useTrainer(trainer: Trainer) {
   const [progress, setProgress] = useState(() => read(trainer));
-  const [round, setRound] = useState(() => newRound(trainer.generate(progress.level, progress.mode)));
+  const [round, setRound] = useState(() => newRound(trainer.generate(progress.level, progress.mode), progress.way !== "ans"));
   const [session, setSession] = useState({ ok: 0, bad: 0, streak: 0 });
 
   function save(next: Progress) {
@@ -51,10 +79,65 @@ export function useTrainer(trainer: Trainer) {
     }
   }
 
-  const next = ({ level, mode }: Pick<Progress, "level" | "mode"> = progress) =>
-    setRound(newRound(trainer.generate(level, mode)));
+  /** Нове завдання, за можливості не таке, як щойно було. */
+  function generate(level: Level, mode: string): Task {
+    let task = trainer.generate(level, mode);
+    for (let i = 0; i < 7 && trainer.attempts && task.question === round.task.question; i++) task = trainer.generate(level, mode);
+    return task;
+  }
+  const next = ({ level, mode, way }: Pick<Progress, "level" | "mode" | "way"> = progress) =>
+    setRound(newRound(generate(level, mode), way !== "ans"));
+
+  /** У статистику йде лише перша відповідь на завдання. */
+  function record(right: boolean) {
+    if (round.mistakes) return;
+    const { helped } = round;
+    const streak = helped ? session.streak : right ? session.streak + 1 : 0;
+    if (!helped) setSession({ ok: session.ok + (right ? 1 : 0), bad: session.bad + (right ? 0 : 1), streak });
+    save(recordAnswer(progress, right, helped, streak, round.task.record));
+  }
+  function praise(): string {
+    if (round.mistakes) return "Правильно! Наступне спробуй без помилок і підказок";
+    if (round.helped) return "Правильно! Наступне — вже без підказки";
+    const streak = session.streak + 1;
+    return pick(PRAISE) + (streak >= 5 && streak % 5 === 0 ? ` Серія ${streak}!` : "");
+  }
+
+  /** Записує виконаний крок на дошку й переходить до наступного */
+  function advance(solving: Solving, { lines, next: step, count = 1 }: StepDone, isShown: boolean) {
+    const done = { ...startStep(step), number: solving.number + count, board: [...solving.board, { lines, isShown }] };
+    if (step) {
+      setRound({ ...round, solving: done, input: emptyInput(step.answer), message: isShown ? "" : "Правильно!" });
+      return;
+    }
+    record(true);
+    setRound({
+      ...round,
+      solving: done,
+      input: { type: "text", text: round.task.steps!.answer },
+      message: asSentence(praise()) + PRESS_OK,
+      result: "right",
+    });
+  }
+  function submitStep(solving: Solving, step: Step, input: Input) {
+    const verdict = check(step.answer, input);
+    if (!verdict || input.type !== "text") return;
+    if (verdict.result === "right") return advance(solving, step.complete(input.text), false);
+    if (verdict.result === "retry") return setRound({ ...round, input, message: verdict.message });
+    record(false);
+    const mistakes = solving.mistakes + 1;
+    const isRevealed = mistakes >= STEP_ATTEMPTS;
+    setRound({
+      ...round,
+      input,
+      mistakes: round.mistakes + 1,
+      solving: { ...solving, mistakes, isRevealed },
+      message: isRevealed ? "Ось правильний запис. Enter / ОК — далі" : `${asSentence(verdict.message)} Спробуй ще раз`,
+    });
+  }
 
   function submit(input: Input) {
+    if (round.solving?.step) return submitStep(round.solving, round.solving.step, input);
     const verdict = check(round.task.answer, input);
     if (!verdict) return;
     if (verdict.result === "retry") {
@@ -63,15 +146,19 @@ export function useTrainer(trainer: Trainer) {
       return;
     }
     const right = verdict.result === "right";
-    const { helped } = round;
-    const streak = helped ? session.streak : right ? session.streak + 1 : 0;
-    if (!helped) setSession({ ok: session.ok + (right ? 1 : 0), bad: session.bad + (right ? 0 : 1), streak });
-    save(recordAnswer(progress, right, helped, streak, round.task.record));
+    record(right);
+    const mistakes = round.mistakes + (right ? 0 : 1);
+    const { attempts = 1 } = trainer;
+    if (!right && mistakes < attempts && round.task.answer.type !== "choice") {
+      setRound({ ...round, input, mistakes, message: `${asSentence(verdict.message!)} Спробуй ще раз` });
+      return;
+    }
 
-    let message = "Правильно! Наступне — вже без підказки";
-    if (verdict.message) message = verdict.message;
-    else if (!helped) message = pick(PRAISE) + (streak >= 5 && streak % 5 === 0 ? ` Серія ${streak}!` : "");
-    setRound({ ...round, input, message, result: verdict.result, solutionShown: round.solutionShown || !right });
+    let message = verdict.message ?? praise();
+    if (verdict.message && !right && attempts > 1) message = `${asSentence(verdict.message)} ${SEE_SOLUTION}`;
+    if (right && round.task.explainsRight) message = asSentence(message) + PRESS_OK;
+    const solutionShown = round.solutionShown || !right || !!round.task.explainsRight;
+    setRound({ ...round, input, mistakes, message, result: verdict.result, solutionShown });
   }
 
   /** Повертає true, якщо клавіша щось зробила. */
@@ -80,41 +167,63 @@ export function useTrainer(trainer: Trainer) {
       if (key === OK) next();
       return key === OK;
     }
-    const pressed = press(round.task.answer, round.input, key);
+    if (round.solving?.isRevealed) {
+      const { step } = round.solving;
+      if (key === OK) advance(round.solving, { ...step!.complete(step!.model.text), lines: step!.model.lines }, true);
+      return key === OK;
+    }
+    const pressed = press(answerOf(round), round.input, key);
     if (!pressed) return false;
     if (pressed.submit) submit(pressed.input);
     else setRound({ ...round, input: pressed.input });
     return true;
   }
 
-  // Після правильної відповіді наступне завдання з'являється саме.
+  // Після правильної відповіді наступне завдання з'являється саме, якщо не лишилося чого читати.
+  const isWaiting = round.result === "wrong" || (round.result === "right" && (!!round.solving || !!round.task.explainsRight));
   const autoNext = useEffectEvent(() => next());
   useEffect(() => {
-    if (round.result !== "right") return;
+    if (round.result !== "right" || isWaiting) return;
     const id = setTimeout(() => autoNext(), NEXT_DELAY);
     return () => clearTimeout(id);
-  }, [round.result, round.task]);
+  }, [round.result, round.task, isWaiting]);
 
   return {
     progress,
     round,
     session,
+    answer: answerOf(round),
+    /** Завдання завершено, далі — за натисканням «ОК» */
+    isWaiting,
     pressKey,
     skip: () => next(),
     setInput: (input: Input) => !round.result && setRound({ ...round, input }),
     setLevel(level: Level) {
       save({ ...progress, level });
       setSession({ ...session, streak: 0 });
-      next({ level, mode: progress.mode });
+      next({ ...progress, level });
     },
     setMode(mode: string) {
       save({ ...progress, mode });
-      next({ level: progress.level, mode });
+      next({ ...progress, mode });
     },
-    hint: () => !round.result && setRound({ ...round, helped: true, message: round.task.hint }),
+    setWay(way: "steps" | "ans") {
+      save({ ...progress, way });
+      next({ ...progress, way });
+    },
+    hint() {
+      if (round.result || round.solving?.isRevealed) return;
+      setRound({ ...round, helped: true, message: round.solving?.step?.hint ?? round.task.hint });
+    },
     showSolution() {
-      if (round.result) return;
+      const { solving } = round;
+      if (round.result || solving?.isRevealed) return;
       setSession({ ...session, streak: 0 });
+      if (solving) {
+        const message = "Розбери цей крок. Enter / ОК — далі";
+        setRound({ ...round, helped: true, solving: { ...solving, isRevealed: true }, message });
+        return;
+      }
       setRound({
         ...round,
         helped: true,
@@ -123,8 +232,8 @@ export function useTrainer(trainer: Trainer) {
       });
     },
     reset() {
-      const { level, mode } = progress;
-      save({ ...emptyProgress(mode), level });
+      const { level, mode, way } = progress;
+      save({ ...emptyProgress(mode), level, ...(way && { way }) });
       setSession({ ok: 0, bad: 0, streak: 0 });
     },
   };

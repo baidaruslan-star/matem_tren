@@ -5,6 +5,8 @@ import { LEVELS, type Level } from "./types";
 export interface Progress {
   level: Level;
   mode: string;
+  /** Розв'язувати за кроками чи записувати лише відповідь; є тільки в тренажерах із кроками */
+  way?: "steps" | "ans";
   /** Рекорд серії */
   best: number;
   lv: Record<Level, { ok: number; bad: number }>;
@@ -31,6 +33,7 @@ export function parseProgress(json: string | null, modes: string[], defaultMode:
   if (!saved || typeof saved !== "object") return progress;
   if (LEVELS.includes(saved.level as Level)) progress.level = saved.level as Level;
   if (modes.includes(saved.mode as string)) progress.mode = saved.mode as string;
+  if (saved.way === "steps" || saved.way === "ans") progress.way = saved.way;
   progress.best = count(saved.best);
   const levels = saved.lv as Record<number, { ok?: unknown; bad?: unknown } | undefined> | undefined;
   for (const l of LEVELS) progress.lv[l] = { ok: count(levels?.[l]?.ok), bad: count(levels?.[l]?.bad) };

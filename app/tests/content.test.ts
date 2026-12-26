@@ -15,7 +15,7 @@ function plainText(nodes: FormulaNode[]): string {
     .map((n) => {
       switch (n.type) {
         case "text": return n.value;
-        case "bracket": case "figure": case "blank": case "star": return "";
+        case "bracket": case "figure": case "blank": case "star": case "caret": case "hole": return "";
         case "fraction": return plainText(n.top) + plainText(n.bottom);
         case "system": return n.rows.map(plainText).join("");
         case "integral": return plainText(n.from) + plainText(n.to);

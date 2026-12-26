@@ -9,6 +9,8 @@ import { checkToImproper, checkToMixed } from "../src/trainers/5/zvychaini-droby
 // Спільні вимоги до кожного тренажера: багато випадкових завдань на кожному рівні й типі.
 describe.each(trainerIds)("%s", async (id) => {
   const trainer = (await loadTrainer(id))!;
+  // У розв'язках зі степенями дроби навмисно записано через скісну риску: 1/2³
+  const broken = id === "8/stepin-z-tsilym-pokaznykom" ? /[{}]\w/ : /[{}]\w|\d\/\d/;
   const cases = trainer.modes.flatMap((m) => LEVELS.map((level) => ({ mode: m.id, level })));
 
   it.each(cases)("$mode, рівень $level", ({ mode, level }) => {
@@ -20,7 +22,9 @@ describe.each(trainerIds)("%s", async (id) => {
       for (const text of texts) {
         expect(text).toBeTruthy();
         expect(text).not.toMatch(/undefined|NaN|Infinity|null/);
-        expect(JSON.stringify(parseFormula(text).filter((n) => n.type === "text"))).not.toMatch(/[{}]\w|\d\/\d/);
+        const plain = parseFormula(text).filter((n) => n.type === "text").map((n) => n.value);
+        // {2} і {−1; 3} — множини чисел, інші дужки й «/» — зіпсована розмітка
+        expect(plain.join("\n").replace(/\{−?[\d,]+(; −?[\d,]+)*\}/g, "")).not.toMatch(broken);
       }
       if (task.answer.type === "choice") {
         const { options, check } = task.answer;

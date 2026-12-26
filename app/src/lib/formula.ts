@@ -3,7 +3,7 @@
  *   {а/б}          дріб
  *   x^2, x^n, x^{2x + 1}   степінь
  *   a_1, a_n, log_{1/2}    індекс
- *   ~a~            корінь
+ *   ~a~, √{a}      корінь
  *   [[ … ]]        великі круглі дужки
  *   ⟦р1|р2⟧        система з фігурною дужкою
  *   ∫_{0}^{2}      інтеграл із межами
@@ -13,6 +13,7 @@
  *   [?]            порожня клітинка для відповіді
  *   [*]            зірочка замість цифри
  *   ⟨…⟩            закреслений (скорочений) множник
+ *   ‸, □           курсор і порожнє місце у відповіді учня
  *   ![11/plot-1]   малюнок content/figures/11/plot-1.svg
  */
 export type FormulaNode =
@@ -22,7 +23,7 @@ export type FormulaNode =
   | { type: "integral"; from: FormulaNode[]; to: FormulaNode[] }
   | { type: "root" | "power" | "index" | "variable" | "nowrap" | "emphasis" | "cancelled"; body: FormulaNode[] }
   | { type: "bracket"; value: "(" | ")" }
-  | { type: "blank" | "star" }
+  | { type: "blank" | "star" | "caret" | "hole" }
   | { type: "figure"; id: string };
 
 const FIGURE = /!\[([\w/-]+)\]/;
@@ -89,6 +90,16 @@ export function parseFormula(source: string): FormulaNode[] {
         const body = group("~", "~");
         return body && { type: "root", body };
       }
+      case "√": {
+        const body = group("√{", "}");
+        return body && { type: "root", body };
+      }
+      case "‸":
+        pos++;
+        return { type: "caret" };
+      case "□":
+        pos++;
+        return { type: "hole" };
       case "$": {
         const body = group("$", "$");
         return body && { type: "variable", body };

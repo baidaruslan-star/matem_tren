@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import type { SolutionLine } from "./solution";
+import type { StepByStep } from "./steps";
 
 export type Level = 1 | 2 | 3 | 4;
 export const LEVELS: Level[] = [1, 2, 3, 4];
@@ -18,8 +19,8 @@ export type Verdict =
 /** Вибір одного з варіантів; перевіряється одразу після натискання. */
 export interface ChoiceAnswer {
   type: "choice";
-  /** key — напис на кнопці, shortcuts — клавіші клавіатури для цього варіанта */
-  options: { key: string; name?: string; shortcuts?: string }[];
+  /** key — напис на кнопці (або назва малюнка), shortcuts — клавіші клавіатури для цього варіанта */
+  options: { key: string; name?: string; shortcuts?: string; picture?: ReactElement }[];
   /** Кнопки з текстом, а не зі знаками */
   wide?: boolean;
   placeholder: string;
@@ -41,13 +42,15 @@ export interface DecimalAnswer {
   check: (text: string) => Verdict;
 }
 
-/** Невід'ємне ціле число. */
+/** Ціле число. */
 export interface IntegerAnswer {
   type: "integer";
   prefix: string;
   suffix: string;
   placeholder: string;
   maxDigits: number;
+  /** Клавіша «−» замість «Стерти все» */
+  signed?: boolean;
   check: (value: number) => Verdict;
 }
 
@@ -68,6 +71,63 @@ export interface FractionAnswer {
   check: (values: FieldValues, negative: boolean) => Verdict;
 }
 
+/** Одне або кілька чисел, кожне у своєму полі: "x = 2, y = −1/2". Дріб вводять через «/». */
+export interface NumbersAnswer {
+  type: "numbers";
+  /** before — розмітка перед полем; next — напис на клавіші переходу з цього поля */
+  fields: { before: string; next?: string }[];
+  /** Розмітка після останнього поля */
+  after?: string;
+  check: (texts: string[]) => Verdict;
+}
+
+/** Клавіша на екранній клавіатурі. */
+export interface PadKey {
+  key: string;
+  /** Напис у розмітці, якщо він не збігається з key */
+  label?: string;
+  name?: string;
+  /** Скільки стовпчиків займає */
+  span?: number;
+  /** Клавіша-відповідь («Коренів немає») замінює все введене; це її текст у полі відповіді */
+  whole?: string;
+  disabled?: boolean;
+}
+export interface TextKeypad {
+  columns: number;
+  keys: PadKey[];
+  /** Додаткові клавіші клавіатури: символ → key */
+  keyboard?: Record<string, string>;
+}
+
+/** Вираз, проміжок, кілька чисел через «;». */
+export interface TextAnswer {
+  type: "text";
+  prefix?: string;
+  placeholder: string;
+  keypad: TextKeypad;
+  /** Букви, які можуть бути у відповіді */
+  letters?: string[];
+  /** Готові відповіді, які перевіряються одразу: «Коренів немає» */
+  shortcuts?: { key: string; label: string }[];
+  maxLength: number;
+  /** Нестандартна реакція на клавішу; null — звичайна */
+  edit?: (text: string, key: string) => string | null;
+  /** Як показати введене; у тексті може бути CARET */
+  toMarkup: (text: string) => string;
+  /** Малюнок відповіді під полем */
+  preview?: (text: string) => ReactElement;
+  check: (text: string) => Verdict;
+}
+
+/** Правила однієї теми тренажера. */
+export interface Topic {
+  title: string;
+  rules: string[];
+  /** Правила — це план дій: нумеруємо їх */
+  isPlan?: boolean;
+}
+
 /** Завдання. Усі тексти, крім record, у розмітці з lib/formula.ts. */
 export interface Task {
   /** Що зробити: "Порівняй" */
@@ -85,7 +145,15 @@ export interface Task {
   solution: SolutionLine[];
   /** Запис для історії у localStorage; на розмітку його перетворює Trainer.recordToMarkup */
   record: string;
-  answer: ChoiceAnswer | DecimalAnswer | IntegerAnswer | FractionAnswer;
+  answer: ChoiceAnswer | DecimalAnswer | IntegerAnswer | FractionAnswer | TextAnswer | NumbersAnswer;
+  /** Умова під питанням: "якщо x > 0" */
+  condition?: string;
+  /** Тема, правила якої показуємо; потрібна, якщо в тренажера є topics */
+  topic?: string;
+  /** Те саме завдання за кроками */
+  steps?: StepByStep;
+  /** Розв'язок показуємо і після правильної відповіді */
+  explainsRight?: boolean;
 }
 
 export interface Trainer {
@@ -94,12 +162,18 @@ export interface Trainer {
   grade: number;
   subject: string;
   title: string;
-  intro: string;
+  intro: ReactNode;
   modes: { id: string; label: string }[];
   defaultMode: string;
+  /** Для тренажера, у якому розв'язують за кроками: напис на кнопці, що вимикає кроки */
+  withoutSteps?: string;
   /** Приклади завдань кожного рівня */
-  examples: Record<Level, string>;
-  rules: ReactNode;
+  examples: Record<Level, string> | ((level: Level, mode: string) => string);
+  /** Правила або однакові для всього тренажера, або свої в кожної теми */
+  rules?: ReactNode;
+  topics?: Record<string, Topic>;
+  /** Скільки разів можна помилитися, перш ніж з'явиться розв'язок; типово 1 */
+  attempts?: number;
   generate: (level: Level, mode: string) => Task;
   /** Перетворює record на розмітку */
   recordToMarkup: (record: string) => string;

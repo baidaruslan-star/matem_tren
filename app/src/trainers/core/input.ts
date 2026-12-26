@@ -1,10 +1,11 @@
-import type { ChoiceAnswer, DecimalAnswer, Field, FieldValues, FractionAnswer, Task } from "./types";
+import type { ChoiceAnswer, DecimalAnswer, Field, FieldValues, FractionAnswer, IntegerAnswer, Task } from "./types";
 
 /** Те, що учень уже ввів. */
 export type Input =
   | { type: "choice"; chosen: string | null }
   | { type: "decimal"; text: string }
-  | { type: "fraction"; values: FieldValues; active: Field };
+  | { type: "integer"; text: string }
+  | { type: "fraction"; negative: boolean; values: FieldValues; active: Field };
 
 export const OK = "ОК";
 export const ERASE = "⌫";
@@ -22,9 +23,12 @@ export function emptyInput(answer: Task["answer"]): Input {
       return { type: "choice", chosen: null };
     case "decimal":
       return { type: "decimal", text: "" };
+    case "integer":
+      return { type: "integer", text: "" };
     case "fraction":
       return {
         type: "fraction",
+        negative: false,
         values: { w: "", n: "", d: "", ...answer.preset },
         active: answer.start ?? answer.fields[0]!,
       };
@@ -62,8 +66,19 @@ function pressDecimal(answer: DecimalAnswer, text: string, key: string): PressRe
   }
 }
 
+function pressInteger({ maxDigits }: IntegerAnswer, text: string, key: string): PressResult | null {
+  const set = (next: string): PressResult => ({ input: { type: "integer", text: next } });
+  if (/^\d$/.test(key)) return text.length < maxDigits && text !== "0" ? set(text + key) : null;
+  switch (key) {
+    case CLEAR: return set("");
+    case ERASE: return set(text.slice(0, -1));
+    case OK: return { input: { type: "integer", text }, submit: true };
+    default: return null;
+  }
+}
+
 function pressFraction(
-  { fields, maxDigits }: FractionAnswer,
+  { fields, maxDigits, signed }: FractionAnswer,
   input: Extract<Input, { type: "fraction" }>,
   key: string,
 ): PressResult | null {
@@ -84,6 +99,8 @@ function pressFraction(
       return next ? { input: { ...input, active: next } } : null;
     case PREVIOUS:
       return previous ? { input: { ...input, active: previous } } : null;
+    case MINUS:
+      return signed ? { input: { ...input, negative: !input.negative } } : null;
     case OK:
       return { input, submit: true };
     default:
@@ -95,6 +112,7 @@ function pressFraction(
 export function press(answer: Task["answer"], input: Input, key: string): PressResult | null {
   if (answer.type === "choice") return pressChoice(answer, key);
   if (answer.type === "decimal") return input.type === "decimal" ? pressDecimal(answer, input.text, key) : null;
+  if (answer.type === "integer") return input.type === "integer" ? pressInteger(answer, input.text, key) : null;
   return input.type === "fraction" ? pressFraction(answer, input, key) : null;
 }
 
@@ -102,11 +120,16 @@ export function press(answer: Task["answer"], input: Input, key: string): PressR
 export function check(answer: Task["answer"], input: Input) {
   if (answer.type === "choice") return input.type === "choice" && input.chosen !== null ? answer.check(input.chosen) : null;
   if (answer.type === "decimal") return input.type === "decimal" && /\d/.test(input.text) ? answer.check(input.text) : null;
-  return input.type === "fraction" ? answer.check(input.values) : null;
+  if (answer.type === "integer") return input.type === "integer" && input.text ? answer.check(Number(input.text)) : null;
+  return input.type === "fraction" ? answer.check(input.values, input.negative) : null;
 }
 
 /** Клавіша фізичної клавіатури → клавіша тренажера. */
-export function fromKeyboard({ key, shiftKey }: { key: string; shiftKey: boolean }): string | null {
+export function fromKeyboard(answer: Task["answer"], { key, shiftKey }: { key: string; shiftKey: boolean }): string | null {
+  if (answer.type === "choice") {
+    const option = answer.options.find((o) => o.shortcuts?.includes(key));
+    if (option) return option.key;
+  }
   if (/^[\d<>=]$/.test(key)) return key;
   switch (key) {
     case "Enter": return OK;

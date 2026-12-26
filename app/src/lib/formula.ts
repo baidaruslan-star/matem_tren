@@ -11,6 +11,8 @@
  *   **…**          виділення
  *   $x$            змінна курсивом
  *   [?]            порожня клітинка для відповіді
+ *   [*]            зірочка замість цифри
+ *   ⟨…⟩            закреслений (скорочений) множник
  *   ![11/plot-1]   малюнок content/figures/11/plot-1.svg
  */
 export type FormulaNode =
@@ -18,9 +20,9 @@ export type FormulaNode =
   | { type: "fraction"; top: FormulaNode[]; bottom: FormulaNode[] }
   | { type: "system"; rows: [FormulaNode[], FormulaNode[]] }
   | { type: "integral"; from: FormulaNode[]; to: FormulaNode[] }
-  | { type: "root" | "power" | "index" | "variable" | "nowrap" | "emphasis"; body: FormulaNode[] }
+  | { type: "root" | "power" | "index" | "variable" | "nowrap" | "emphasis" | "cancelled"; body: FormulaNode[] }
   | { type: "bracket"; value: "(" | ")" }
-  | { type: "blank" }
+  | { type: "blank" | "star" }
   | { type: "figure"; id: string };
 
 const FIGURE = /!\[([\w/-]+)\]/;
@@ -99,7 +101,12 @@ export function parseFormula(source: string): FormulaNode[] {
         const body = group("**", "**");
         return body && { type: "emphasis", body };
       }
+      case "⟨": {
+        const body = group("⟨", "⟩");
+        return body && { type: "cancelled", body };
+      }
       case "[":
+        if (take("[*]")) return { type: "star" };
         if (take("[?]")) return { type: "blank" };
         return take("[[") ? { type: "bracket", value: "(" } : null;
       case "]":

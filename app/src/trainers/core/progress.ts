@@ -1,3 +1,4 @@
+import { legacyHtmlToMarkup } from "./legacyHistory";
 import { LEVELS, type Level } from "./types";
 
 // Формат, у якому прогрес зберігали старі тренажери: зміниться він, і учні втратять свої успіхи.
@@ -34,7 +35,10 @@ export function parseProgress(json: string | null, modes: string[], defaultMode:
   const levels = saved.lv as Record<number, { ok?: unknown; bad?: unknown } | undefined> | undefined;
   for (const l of LEVELS) progress.lv[l] = { ok: count(levels?.[l]?.ok), bad: count(levels?.[l]?.bad) };
   if (Array.isArray(saved.hist)) {
-    progress.hist = saved.hist.filter((h) => typeof h?.t === "string").map((h) => ({ y: !!h.y, t: h.t })).slice(0, HISTORY);
+    progress.hist = saved.hist
+      .map((h) => ({ y: !!h?.y, t: typeof h?.h === "string" ? legacyHtmlToMarkup(h.h) : h?.t }))
+      .filter((h) => typeof h.t === "string")
+      .slice(0, HISTORY);
   }
   return progress;
 }

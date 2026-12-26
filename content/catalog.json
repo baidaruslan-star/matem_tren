@@ -82,7 +82,10 @@
     "title": "Ознаки подільності. НСД. НСК",
     "order": 28,
     "trainer": true,
-    "path": "trenazer_6/nsd_nsk_pod.html"
+    "id": "6/podilnist-nsd-nsk",
+    "legacyPaths": [
+      "trenazer_6/nsd_nsk_pod.html"
+    ]
   },
   {
     "grade": 6,
@@ -90,7 +93,10 @@
     "title": "Додавання та віднімання звичайних дробів",
     "order": 29,
     "trainer": true,
-    "path": "trenazer_6/sk_dr_dod_vid_dr.html"
+    "id": "6/dodavannia-vidnimannia-drobiv",
+    "legacyPaths": [
+      "trenazer_6/sk_dr_dod_vid_dr.html"
+    ]
   },
   {
     "grade": 6,
@@ -98,7 +104,10 @@
     "title": "Множення та ділення звичайних дробів",
     "order": 30,
     "trainer": true,
-    "path": "trenazer_6/mn_dil_zv_dr.html"
+    "id": "6/mnozhennia-dilennia-drobiv",
+    "legacyPaths": [
+      "trenazer_6/mn_dil_zv_dr.html"
+    ]
   },
   {
     "grade": 6,
@@ -106,7 +115,10 @@
     "title": "Відношення та пропорції",
     "order": 31,
     "trainer": true,
-    "path": "trenazer_6/vid_prop.html"
+    "id": "6/vidnoshennia-i-proportsii",
+    "legacyPaths": [
+      "trenazer_6/vid_prop.html"
+    ]
   },
   {
     "grade": 6,
@@ -114,7 +126,10 @@
     "title": "Координатна пряма. Модуль числа. Раціональні числа. Порівняння раціональних чисел",
     "order": 32,
     "trainer": true,
-    "path": "trenazer_6/koord_pr_mod_ch.html"
+    "id": "6/koordynatna-priama",
+    "legacyPaths": [
+      "trenazer_6/koord_pr_mod_ch.html"
+    ]
   },
   {
     "grade": 6,
@@ -122,7 +137,10 @@
     "title": "Додавання і віднімання раціональних чисел",
     "order": 33,
     "trainer": true,
-    "path": "trenazer_6/dod_vid_rats_ch.html"
+    "id": "6/dodavannia-vidnimannia-ratsionalnykh",
+    "legacyPaths": [
+      "trenazer_6/dod_vid_rats_ch.html"
+    ]
   },
   {
     "grade": 6,
@@ -130,7 +148,10 @@
     "title": "Множення і ділення раціональних чисел",
     "order": 34,
     "trainer": true,
-    "path": "trenazer_6/mn_dil_rats_ch.html"
+    "id": "6/mnozhennia-dilennia-ratsionalnykh",
+    "legacyPaths": [
+      "trenazer_6/mn_dil_rats_ch.html"
+    ]
   },
   {
     "grade": 6,
@@ -138,7 +159,10 @@
     "title": "Рівняння. Розв’язування задач складанням рівнянь",
     "order": 35,
     "trainer": true,
-    "path": "trenazer_6/rivn.html"
+    "id": "6/rivniannia",
+    "legacyPaths": [
+      "trenazer_6/rivn.html"
+    ]
   },
   {
     "grade": 7,

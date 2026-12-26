@@ -18,7 +18,10 @@ export type Verdict =
 /** Вибір одного з варіантів; перевіряється одразу після натискання. */
 export interface ChoiceAnswer {
   type: "choice";
-  options: { key: string; name?: string }[];
+  /** key — напис на кнопці, shortcuts — клавіші клавіатури для цього варіанта */
+  options: { key: string; name?: string; shortcuts?: string }[];
+  /** Кнопки з текстом, а не зі знаками */
+  wide?: boolean;
   placeholder: string;
   /** Що показати в полі відповіді після вибору */
   display: (key: string) => string;
@@ -38,18 +41,31 @@ export interface DecimalAnswer {
   check: (text: string) => Verdict;
 }
 
+/** Невід'ємне ціле число. */
+export interface IntegerAnswer {
+  type: "integer";
+  prefix: string;
+  suffix: string;
+  placeholder: string;
+  maxDigits: number;
+  check: (value: number) => Verdict;
+}
+
 /** Число з клітинками: "= 2 3/5". */
 export interface FractionAnswer {
   type: "fraction";
   /** Текст перед клітинками, типово "=" */
   prefix?: string;
+  suffix?: string;
+  /** Чи можна поставити перед числом «−» */
+  signed?: boolean;
   fields: Field[];
   /** Клітинка, з якої починає учень; типово перша */
   start?: Field;
   /** Заповнені наперед клітинки */
   preset?: Partial<FieldValues>;
   maxDigits: number;
-  check: (values: FieldValues) => Verdict;
+  check: (values: FieldValues, negative: boolean) => Verdict;
 }
 
 /** Завдання. Усі тексти, крім record, у розмітці з lib/formula.ts. */
@@ -65,11 +81,11 @@ export interface Task {
   /** Текст кнопки «Підказка» */
   hint: string;
   /** Пояснення та сам розв'язок */
-  explanation: string;
+  explanation?: string;
   solution: SolutionLine[];
-  /** Запис для історії у localStorage: простий текст, як у старих тренажерах */
+  /** Запис для історії у localStorage; на розмітку його перетворює Trainer.recordToMarkup */
   record: string;
-  answer: ChoiceAnswer | DecimalAnswer | FractionAnswer;
+  answer: ChoiceAnswer | DecimalAnswer | IntegerAnswer | FractionAnswer;
 }
 
 export interface Trainer {

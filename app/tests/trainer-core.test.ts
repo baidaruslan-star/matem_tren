@@ -1,12 +1,19 @@
+import { bracket, constant, fractionTerm, rootOf, xTerm, type Term } from "../src/trainers/core/linear";
+import { fractionTask, type FractionDraft } from "../src/trainers/core/fractionTask";
+import { right } from "../src/trainers/core/verdict";
 import { describe, expect, it } from "vitest";
 import { add, differsByComma, divide, fromScaled, multiply, normalize, padPlaces, parseDecimal, powerOfTen, shift, subtract } from "../src/trainers/core/decimals";
 import { compareMixed, fractionsToMarkup, plainMixed } from "../src/trainers/core/fractions";
-import { emptyInput, ERASE, fromKeyboard, NEXT, OK, press, PREVIOUS, type Input } from "../src/trainers/core/input";
+import { CLEAR, emptyInput, ERASE, fromKeyboard, NEXT, OK, press, PREVIOUS, type Input } from "../src/trainers/core/input";
 import { emptyProgress, parseProgress, recordAnswer } from "../src/trainers/core/progress";
-import type { DecimalAnswer, FractionAnswer } from "../src/trainers/core/types";
+import type { DecimalAnswer, FractionAnswer, Task } from "../src/trainers/core/types";
 
 describe("прогрес", () => {
   const modes = ["cmp", "all"];
+  it("історія старих тренажерів 6 класу у HTML", () => {
+    const h = '<span class="vx">x</span> · 2<span class="fr"><b>1</b><i></i><b>3</b></span> &lt; 5&nbsp;м (−2)<sup>3</sup> <b>7</b>';
+    expect(parseProgress(JSON.stringify({ hist: [{ y: true, h }] }), ["a"], "a").hist).toEqual([{ y: true, t: "$x$ · 2{1/3} < 5\u00a0м (−2)^{3} 7" }]);
+  });
   it("читає запис старого тренажера", () => {
     const old = {
       level: 3, mode: "all", best: 7,
@@ -41,7 +48,7 @@ describe("введення дробу", () => {
     keys.reduce<Input>((input, key) => press(answer, input, key)?.input ?? input, emptyInput(answer));
 
   it("цифри, перехід і стирання", () => {
-    expect(type("2", NEXT, "3", NEXT, "5")).toEqual({ type: "fraction", active: "d", values: { w: "2", n: "3", d: "5" } });
+    expect(type("2", NEXT, "3", NEXT, "5")).toEqual({ type: "fraction", negative: false, active: "d", values: { w: "2", n: "3", d: "5" } });
     expect(type("1", "2", "3")).toMatchObject({ values: { w: "12" } });
     expect(type("1", "2", NEXT, ERASE)).toMatchObject({ active: "w", values: { w: "1" } });
     expect(type(PREVIOUS, ERASE)).toEqual(emptyInput(answer));
@@ -51,9 +58,55 @@ describe("введення дробу", () => {
     expect(press(answer, emptyInput(answer), OK)?.submit).toBe(true);
   });
   it("фізична клавіатура", () => {
-    const key = (k: string, shiftKey = false) => fromKeyboard({ key: k, shiftKey });
+    const key = (k: string, shiftKey = false) => fromKeyboard(answer, { key: k, shiftKey });
     expect([key("7"), key("/"), key("Tab"), key("Tab", true), key("Enter"), key("a")]).toEqual(["7", NEXT, NEXT, PREVIOUS, OK, null]);
   });
+});
+
+it("вибір зі словами: клавіші варіантів", () => {
+  const answer = { type: "choice", options: [{ key: "Так", shortcuts: "т+" }, { key: "Ні", shortcuts: "н" }], placeholder: "", display: String, check: () => right } as const;
+  expect(["т", "н", "q", "Enter"].map((key) => fromKeyboard({ ...answer, options: [...answer.options] }, { key, shiftKey: false }))).toEqual(["Так", "Ні", null, OK]);
+});
+
+it("ціле число: без зайвих нулів, до maxDigits цифр", () => {
+  const answer: Task["answer"] = { type: "integer", prefix: "", suffix: "", placeholder: "", maxDigits: 3, check: () => right };
+  const type = (...keys: string[]) => keys.reduce<Input>((input, key) => press(answer, input, key)?.input ?? input, emptyInput(answer));
+  expect([type("0", "5"), type("1", "2", "3", "4"), type("1", "2", ERASE), type("1", CLEAR)]).toEqual(["0", "123", "1", ""].map((text) => ({ type: "integer", text })));
+});
+
+describe("дріб зі знаком", () => {
+  const task = (changes: Partial<FractionDraft> = {}) =>
+    fractionTask({ prompt: "", lead: "", question: "", hint: "", record: "", solution: [], signed: true, expected: { top: -7, bottom: 4 }, ...changes });
+  const answer = (w: string, n: string, d: string, negative = false, changes?: Partial<FractionDraft>) => {
+    const a = task(changes).answer as FractionAnswer;
+    return a.check({ w, n, d }, negative);
+  };
+  it("клавіша «−» змінює знак", () => {
+    const a = task().answer;
+    const once = press(a, emptyInput(a), "−")!.input;
+    expect(once).toMatchObject({ negative: true });
+    expect(press(a, once, "−")!.input).toMatchObject({ negative: false });
+  });
+  it("перевірка", () => {
+    expect(answer("1", "3", "4", true).result).toBe("right");
+    expect(answer("1", "3", "4")).toMatchObject({ result: "wrong", message: expect.stringContaining("Перевір знак") });
+    expect(answer("", "7", "4", true)).toMatchObject({ result: "retry", focus: "w" });
+    expect(answer("1", "6", "8", true)).toMatchObject({ result: "retry", focus: "n" });
+    expect(answer("1", "3", "", true)).toMatchObject({ result: "retry", focus: "d" });
+    expect(answer("1", "3", "0", true).result).toBe("retry");
+    expect(answer("", "", "").result).toBe("retry");
+    expect(answer("", "7", "4", true, { form: "reduced" }).result).toBe("right");
+    expect(answer("", "14", "8", true, { form: "any" }).result).toBe("right");
+    expect(answer("2", "", "", false, { traps: [{ top: 2, bottom: 1, message: "типова" }] })).toMatchObject({ message: expect.stringContaining("типова") });
+  });
+});
+
+it("лінійні рівняння: корінь", () => {
+  const equation = (left: Term[], right: Term[]) => rootOf({ left, right });
+  expect(equation([bracket(3, [xTerm(1), constant(-9)])], [constant(0)])).toEqual({ top: 9, bottom: 1 });
+  expect(equation([fractionTerm(1, [xTerm(1), constant(-3)], 7)], [fractionTerm(1, [xTerm(1), constant(5)], 3)])).toEqual({ top: -11, bottom: 1 });
+  expect(equation([xTerm(2), constant(1)], [xTerm(2), constant(3)])).toBe("none");
+  expect(equation([xTerm(2)], [xTerm(2)])).toBe("any");
 });
 
 it("дроби", () => {

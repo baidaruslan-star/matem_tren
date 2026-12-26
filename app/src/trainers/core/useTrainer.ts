@@ -119,7 +119,7 @@ export function useTrainer(trainer: Trainer) {
         ...round,
         helped: true,
         solutionShown: true,
-        message: "Розбери розв’язок і спробуй записати відповідь сам",
+        message: "Розбери розв’язок і спробуй записати відповідь самостійно",
       });
     },
     reset() {

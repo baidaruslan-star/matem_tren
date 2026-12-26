@@ -1,96 +1,23 @@
 import { Formula } from "../../components/Formula";
 import { plainToMarkup } from "../core/decimalTask";
 import { compareMixed, fractionsToMarkup, numerator, plainMixed, type Mixed } from "../core/fractions";
+import { addSameDenominator, borrowed, MINUS, type AddSign as Sign } from "../core/fractionSteps";
+import { frac, fromImproper, markup, mixed, proper } from "../core/rational";
 import { chance, pick, randomInt } from "../core/random";
 import { line, note, type SolutionLine } from "../core/solution";
 import type { FieldValues, Level, Task, Trainer, Verdict } from "../core/types";
 import { retry, right, wrongSeeSolution } from "../core/verdict";
 
-const MINUS = "−";
-type Sign = "+" | typeof MINUS;
-
-const mixed = (w: number, n: number, d: number): Mixed => ({ w, n, d });
-const fraction = (n: number, d: number) => mixed(0, n, d);
-/** Неправильний дріб top/d → мішане число. */
-const fromImproper = (top: number, d: number) => mixed(Math.floor(top / d), top % d, d);
+const fraction = proper;
 const properFraction = (d: number) => fraction(randomInt(1, d - 1), d);
 const randomMixed = (d: number, min: number, max: number) => mixed(randomInt(min, max), randomInt(1, d - 1), d);
 
 const calculate = (a: Mixed, sign: Sign, b: Mixed) =>
   fromImproper(sign === "+" ? numerator(a) + numerator(b) : numerator(a) - numerator(b), a.d);
 
-const fr = (top: number | string, d: number) => `{${top}/${d}}`;
-const markup = (x: Mixed) => (x.n || x.w ? (x.n ? `${x.w || ""}${fr(x.n, x.d)}` : `${x.w}`) : "0");
-/** Мішане число з цілою частиною, яка може дорівнювати нулю: 0 цілих не пишемо. */
-const borrowed = (w: number, n: number, d: number) => `${w ? `${w} ` : ""}${n}/${d}`;
-
-/* ---------- розв'язання дії з двома числами ---------- */
-
-interface Steps {
-  /** Ланцюжок "a + b = … = результат" */
-  chain: string;
-  why: string;
-  result: Mixed;
-}
-
-function solve(a: Mixed, sign: Sign, b: Mixed): Steps {
-  const { d } = a;
-  const result = calculate(a, sign, b);
-  const start = `${markup(a)} ${sign} ${markup(b)}`;
-
-  if (!a.w && !b.w && a.n && b.n) {
-    const top = sign === "+" ? a.n + b.n : a.n - b.n;
-    const why = `Чисельники ${sign === "+" ? "додаємо" : "віднімаємо"}, знаменник лишається той самий`;
-    const chain = `${start} = ${fr(`${a.n} ${sign} ${b.n}`, d)} = ${fr(top, d)}`;
-    return top >= d
-      ? { chain: `${chain} = ${markup(result)}`, why: `${why}. Вийшов неправильний дріб — виділяємо цілу частину`, result }
-      : { chain, why, result };
-  }
-  return sign === "+" ? solveSum(start, a, b, result) : solveDifference(start, a, b, result);
-}
-
-function solveSum(start: string, a: Mixed, b: Mixed, result: Mixed): Steps {
-  const { d } = a;
-  const w = a.w + b.w;
-  const n = a.n + b.n;
-  const twoWholes = a.w > 0 && b.w > 0;
-  const twoFractions = a.n > 0 && b.n > 0;
-  const steps = [start];
-  if (twoWholes || twoFractions || !a.w) {
-    steps.push(`${twoWholes ? `(${a.w} + ${b.w})` : w} + ${twoFractions ? `(${fr(a.n, d)} + ${fr(b.n, d)})` : fr(n, d)}`);
-  }
-  if (!twoFractions || n < d) steps.push(`${w}${fr(n, d)}`);
-  else if (n === d) steps.push(`${w} + ${fr(n, d)}`, `${w} + 1`, `${w + 1}`);
-  else steps.push(`${w} + ${fr(n, d)}`, `${w} + 1${fr(n - d, d)}`, `${w + 1}${fr(n - d, d)}`);
-  const why =
-    n >= d
-      ? "Додаємо окремо цілі й дробові частини. Дробова частина вийшла неправильним дробом — виділяємо з неї цілу частину"
-      : "Додаємо окремо цілі частини і окремо дробові частини";
-  return { chain: steps.join(" = "), why, result };
-}
-
-function solveDifference(start: string, a: Mixed, b: Mixed, result: Mixed): Steps {
-  const { d } = a;
-  const steps = [start];
-  let top = a;
-  let why = "Віднімаємо окремо цілі частини і окремо дробові частини";
-  if (a.n < b.n) {
-    // позичаємо 1 цілу
-    top = mixed(a.w - 1, a.n + d, d);
-    steps.push(`${markup(top)} ${MINUS} ${markup(b)}`);
-    why = a.n
-      ? `Дробова частина зменшуваного менша, тому беремо 1 цілу: ${plainMixed(a)} = ${borrowed(top.w, top.n, d)}`
-      : `Записуємо ціле число як мішане: ${a.w} = ${borrowed(top.w, d, d)}`;
-  }
-  if (!top.w && !b.w) {
-    steps.push(fr(`${top.n} ${MINUS} ${b.n}`, d), fr(top.n - b.n, d));
-  } else {
-    const wholes = b.w ? `(${top.w} ${MINUS} ${b.w})` : `${top.w}`;
-    const fractions = b.n ? `(${fr(top.n, d)} ${MINUS} ${fr(b.n, d)})` : top.n ? fr(top.n, d) : "";
-    steps.push(wholes + (fractions && ` + ${fractions}`), markup(result));
-  }
-  return { chain: steps.join(" = "), why, result };
-}
+const fr = frac;
+const solve = (a: Mixed, sign: Sign, b: Mixed) =>
+  addSameDenominator(a, sign, b, "Вийшов неправильний дріб — виділяємо цілу частину");
 
 /* ---------- перевірка ---------- */
 
@@ -212,7 +139,7 @@ const EQUATIONS: EquationKind[] = ["x+B", "B+x", "x-B", "A-x"];
 
 /** Рівняння складаємо від готових чисел: для "x − b = c" перше число є різницею c, в інших випадках коренем. */
 function equation(kind: EquationKind, x: Mixed, b: Mixed): Draft {
-  const make = (question: string, expected: Mixed, rule: string, steps: Steps, mistake: number): Draft => ({
+  const make = (question: string, expected: Mixed, rule: string, steps: ReturnType<typeof solve>, mistake: number): Draft => ({
     question,
     expected,
     explanation: rule,

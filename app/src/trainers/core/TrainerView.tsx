@@ -41,7 +41,7 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
 
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const key = fromKeyboard(e);
+    const key = fromKeyboard(task.answer, e);
     if (!key) return;
     // На інших кнопках і посиланнях Enter, пробіл і Tab працюють звичайно.
     const control = e.target instanceof Element ? e.target.closest("a, button") : null;
@@ -97,7 +97,7 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
         <div className="message" role="status"><Formula>{round.message}</Formula></div>
         {round.solutionShown && (
           <div className="solution">
-            <div><Formula>{task.explanation}</Formula></div>
+            {task.explanation && <div className="why"><Formula>{task.explanation}</Formula></div>}
             <SolutionLines lines={task.solution} />
           </div>
         )}

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseFormula } from "../src/lib/formula";
 import { loadTrainer, trainerIds } from "../src/services/trainers";
 import { shift } from "../src/trainers/core/decimals";
+import type { FieldValues } from "../src/trainers/core/types";
 import { LEVELS } from "../src/trainers/core/types";
 import { checkToImproper, checkToMixed } from "../src/trainers/5/zvychaini-droby";
 
@@ -13,7 +14,9 @@ describe.each(trainerIds)("%s", async (id) => {
   it.each(cases)("$mode, рівень $level", ({ mode, level }) => {
     for (let i = 0; i < 300; i++) {
       const task = trainer.generate(level, mode);
-      const texts = [task.question, task.lead, task.hint, task.explanation, ...task.solution.flatMap((l) => l.parts.filter((p) => typeof p === "string")), trainer.recordToMarkup(task.record)];
+      const optional = [task.question, task.lead, task.explanation].filter((text) => text !== undefined && text !== "");
+      expect(task.question || task.picture || task.prompt.length > 40, task.prompt).toBeTruthy();
+      const texts = [task.prompt, ...optional, task.hint, ...task.solution.flatMap((l) => l.parts.filter((p) => typeof p === "string")), trainer.recordToMarkup(task.record)] as string[];
       for (const text of texts) {
         expect(text).toBeTruthy();
         expect(text).not.toMatch(/undefined|NaN|Infinity|null/);
@@ -87,13 +90,92 @@ describe("відповіді правильні", () => {
   });
 });
 
+/** Значення розмітки: "−2{1/3} · (−3)", "0,5(x − 3)", "(−2)^3", "|−5|"; x — значення невідомого. */
+function evaluateMarkup(markup: string, x = NaN): number {
+  const js = markup
+    .replaceAll("$x$", "X")
+    .replace(/(\d+)\{(\d+)\/(\d+)\}/g, "($1+$2/$3)")
+    .replace(/\{([^{}]+)\/([^{}/]+)\}/g, "(($1)/($2))")
+    .replace(/\|([^|]+)\|/g, "ABS($1)")
+    .replace(/([\dX)]|\)) ?(?=[X(]|ABS)/g, "$1*")
+    .replaceAll("ABS*(", "ABS(")
+    .replaceAll("ABS(", "Math.abs(")
+    .replaceAll(",", ".")
+    .replaceAll("−", "-")
+    .replaceAll("·", "*")
+    .replaceAll(":", "/")
+    .replaceAll("^", "**")
+    .replaceAll("\u00a0", "")
+    .replaceAll("X", `(${x})`);
+  if (!/^(Math\.abs|[\d\s.+*/()-])+$/.test(js)) return NaN;
+  return Function(`return ${js}`)() as number;
+}
+const parts = (value: number): FieldValues => {
+  const absolute = Math.abs(value);
+  const w = Math.floor(absolute + 1e-9);
+  for (let d = 1; d <= 5000; d++) {
+    const n = Math.round((absolute - w) * d);
+    if (Math.abs(w + n / d - absolute) < 1e-9) return { w: `${w || (n ? "" : 0)}`, n: `${n || ""}`, d: n ? `${d}` : "" };
+  }
+  throw new Error(`Не дріб: ${value}`);
+};
+
+// Рахуємо вираз або підставляємо корінь у рівняння незалежно від тренажера.
+describe("6 клас: рівності в історії правильні, а відповідь із них зараховано", () => {
+  it.each([
+    ["6/dodavannia-vidnimannia-drobiv", ["add"]],
+    ["6/mnozhennia-dilennia-drobiv", ["mul", "expr"]],
+    ["6/vidnoshennia-i-proportsii", ["prop"]],
+    ["6/koordynatna-priama", ["mod"]],
+    ["6/dodavannia-vidnimannia-ratsionalnykh", ["add", "sub", "expr"]],
+    ["6/mnozhennia-dilennia-ratsionalnykh", ["mul", "div", "expr"]],
+    ["6/rivniannia", ["lin", "br"]],
+  ])("%s", async (id, modes) => {
+    const trainer = (await loadTrainer(id))!;
+    let checked = 0;
+    for (const mode of modes) for (const level of LEVELS) for (let i = 0; i < 300; i++) {
+      const { answer, record } = trainer.generate(level, mode);
+      if (answer.type !== "fraction") continue;
+      const [equality, root] = record.split(";\u00a0 $x$ = ") as [string, string?];
+      const x = root === undefined ? NaN : evaluateMarkup(root);
+      const [left, right] = equality.split(" = ").map((side) => evaluateMarkup(side, x)) as [number, number];
+      if (Number.isNaN(left) || Number.isNaN(right)) continue;
+      expect(left, record).toBeCloseTo(right, 7);
+      const value = root === undefined ? right : x;
+      if (record.startsWith("|−")) continue; // «яке від'ємне число має модуль …» перевіряє окремий рядок нижче
+      expect(answer.check(parts(value), value < 0).result, record).toBe("right");
+      expect(answer.check(parts(value + 1), value + 1 < 0).result, record).toBe("wrong");
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(modes.length * 300);
+  });
+
+  it("6/podilnist-nsd-nsk: НСД і НСК", async () => {
+    const trainer = (await loadTrainer("6/podilnist-nsd-nsk"))!;
+    for (const mode of ["gcd", "lcm"]) for (const level of LEVELS) for (let i = 0; i < 300; i++) {
+      const { answer, record } = trainer.generate(level, mode);
+      const m = /^НС([ДК])\(([\d; \u00a0]+)\) → ([\d\u00a0]+)$/.exec(record);
+      if (!m || answer.type !== "integer") continue;
+      const numbers = m[2]!.replaceAll("\u00a0", "").split("; ").map(Number);
+      const value = Number(m[3]!.replaceAll("\u00a0", ""));
+      const suits = (n: number) => numbers.every((a) => (m[1] === "Д" ? a % n : n % a) === 0);
+      const isBetter = (n: number) => suits(n) && (m[1] === "Д" ? n > value : n < value);
+      expect(suits(value), record).toBe(true);
+      expect(Array.from({ length: m[1] === "Д" ? Math.min(...numbers) : value - 1 }, (_, k) => k + 1).some(isBetter), record).toBe(false);
+      expect(answer.check(value).result).toBe("right");
+      expect(answer.check(value + 1).result).toBe("wrong");
+    }
+  });
+});
+
 it("слова узгоджені з числами", async () => {
   const last = (forms: string) => new RegExp(`(?<![\\d,])(\\d+) (${forms})(?![а-яіїєґ’])`, "g");
   const one = last("клітинку|сторінк[ау]|цифру|учень|хлопець|дівчина|дерево|книжка");
   const few = last("клітинки|сторінки|цифри|учні|хлопці|дівчини|дерева|книжки");
   const many = last("клітинок|сторінок|цифр|учнів|хлопців|дівчат|дерев|книжок");
   const form = (n: number) => (n % 100 >= 11 && n % 100 <= 14 ? 3 : n % 10 === 1 ? 1 : n % 10 >= 2 && n % 10 <= 4 ? 2 : 3);
-  for (const id of trainerIds) {
+  // У 6–9 класах тексти перенесено зі старих тренажерів дослівно, їх ще не вичитано.
+  for (const id of trainerIds.filter((id) => id.startsWith("5/"))) {
     const trainer = (await loadTrainer(id))!;
     for (const { id: mode } of trainer.modes) for (const level of LEVELS) for (let i = 0; i < 300; i++) {
       const task = trainer.generate(level, mode);

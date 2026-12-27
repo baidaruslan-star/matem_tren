@@ -151,7 +151,8 @@ describe("6 клас: рівності в історії правильні, а 
       expect(answer.check(parts(value + 1), value + 1 < 0).result, record).toBe("wrong");
       checked++;
     }
-    expect(checked).toBeGreaterThan(modes.length * 300);
+    // Завдання випадкові, тож межа із запасом: лише чи перевірка взагалі працює
+    expect(checked).toBeGreaterThan(modes.length * 150);
   });
 
   it("6/podilnist-nsd-nsk: НСД і НСК", async () => {

@@ -20,5 +20,5 @@ export function TrainerPage({ id }: { id: string }) {
   if (trainer === "loading") return <p role="status">Завантажую тренажер…</p>;
   if (trainer === "missing") return <p role="alert">Такого тренажера немає.</p>;
   if (trainer === "failed") return <p role="alert">Не вдалося завантажити тренажер. Перевір інтернет і онови сторінку.</p>;
-  return <TrainerView trainer={trainer} />;
+  return <TrainerView id={id} trainer={trainer} />;
 }

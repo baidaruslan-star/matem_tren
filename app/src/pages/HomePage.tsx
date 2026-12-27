@@ -1,10 +1,13 @@
 import { useEffect, type PointerEvent, type ReactNode } from "react";
 import catalog from "virtual:catalog";
+import { GameStrip } from "../components/GamePanel";
 import { Header } from "../components/Header";
+import { Stars } from "../components/Stars";
 import { filterCatalog, gradeOfClass, type CatalogItem, type Filters } from "../lib/catalog";
 import { plural } from "../lib/scoring";
 import { useAuth } from "../services/auth";
 import { readDraft } from "../services/drafts";
+import { useGame } from "../services/game";
 import { readRecent } from "../services/recent";
 import "../styles/home.css";
 
@@ -36,6 +39,7 @@ function resetTilt(e: PointerEvent<HTMLElement>) {
 }
 
 function Card({ item }: { item: CatalogItem }) {
+  const { summary } = useGame();
   const content = (
     <>
       <span className="cell" aria-hidden="true">{item.grade}</span>
@@ -49,6 +53,7 @@ function Card({ item }: { item: CatalogItem }) {
         <span className="go">
           {!item.href ? "Скоро буде" : item.trainer ? "Розпочати тренажер" : "Розпочати тест"}
         </span>
+        {summary && item.href && <Stars count={summary.stars[item.href] ?? 0} />}
       </div>
     </>
   );
@@ -109,6 +114,7 @@ function Recent() {
 
 export function HomePage({ filters, onFilters }: Props) {
   const auth = useAuth();
+  const { summary } = useGame();
   const group = auth.status === "ready" ? auth.profile.group : null;
   // Поки учень не обрав клас сам, беремо клас його групи.
   const grade = filters.grade ?? (group && gradeOfClass(group.class_name));
@@ -134,6 +140,12 @@ export function HomePage({ filters, onFilters }: Props) {
       </div>
       <main className="wrap">
         <h1>Тести й тренажери з математики</h1>
+        {summary && (auth.status === "ready" || summary.xp > 0) && (
+          <section className="progress" aria-label="Мій поступ">
+            <GameStrip summary={summary} />
+            <a href="#/me">Мої відзнаки: {summary.badges.filter((b) => b.earned).length} з {summary.badges.length}</a>
+          </section>
+        )}
         <Recent />
         <section aria-labelledby="t-title">
           <h2 id="t-title">{grade === null ? "Обери свій клас" : "Твій клас"}</h2>

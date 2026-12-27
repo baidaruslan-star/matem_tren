@@ -6,6 +6,9 @@ import type { MathTest, Task } from "../lib/testSchema";
 import type { Profile } from "../services/auth";
 import { removeDraft, saveDraft } from "../services/drafts";
 import { submitResult, type Attempt, type SubmitStatus } from "../services/results";
+import { testStars } from "../lib/game";
+import { useGame } from "../services/game";
+import { Stars } from "./Stars";
 import { TaskCard } from "./TaskCard";
 
 const PARTS: Record<Task["type"], string> = {
@@ -60,6 +63,8 @@ export function Quiz({ id: testId, test, profile, draft, practice, onRestart }: 
   const [status, setStatus] = useState<SubmitStatus | "sending" | "preview">("sending");
   const resultRef = useRef<HTMLDivElement>(null);
   const finishedRef = useRef(false);
+  const game = useGame();
+  const [gained, setGained] = useState(0);
   const finished = result !== null;
 
   function finish(auto: boolean) {
@@ -78,6 +83,7 @@ export function Quiz({ id: testId, test, profile, draft, practice, onRestart }: 
     };
     removeDraft(profile.id, testId);
     setResult({ points, auto, attempt });
+    if (profile.role === "student") setGained(game.finished(attempt));
     send(attempt);
   }
 
@@ -166,6 +172,12 @@ export function Quiz({ id: testId, test, profile, draft, practice, onRestart }: 
       ) : (
         <div className="panel result" ref={resultRef}>
           <p className="score">{score} з {total}</p>
+          {profile.role === "student" && (
+            <p className="won">
+              <Stars count={testStars(score)} />
+              {gained > 0 && <span className="gain">+{gained} досвіду</span>}
+            </p>
+          )}
           <p>
             Оцінка: {score} {pluralPoints(score)} за 12-бальною шкалою.
             {result.auto && " Час вичерпано, тест завершено автоматично."}

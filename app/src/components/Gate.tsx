@@ -21,7 +21,8 @@ export function useAction() {
   return { busy, error, run };
 }
 
-export function CopyButton({ text, children }: { text: string; children: ReactNode }) {
+/** label — назва для читача екрана, коли на сторінці багато однакових кнопок */
+export function CopyButton({ text, label, children }: { text: string; label?: string; children: ReactNode }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   async function copy() {
     try {
@@ -34,7 +35,7 @@ export function CopyButton({ text, children }: { text: string; children: ReactNo
   }
   return (
     <>
-      <button className="btn ghost sm" type="button" onClick={() => void copy()}>
+      <button className="btn ghost sm" type="button" aria-label={state === "copied" ? undefined : label} onClick={() => void copy()}>
         {state === "copied" ? "Скопійовано" : children}
       </button>
       {state === "failed" && <span className="hint">Скопіюй сам: {text}</span>}

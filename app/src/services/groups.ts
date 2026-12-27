@@ -44,7 +44,10 @@ export async function readAll<T>(query: () => Pageable<T>): Promise<T[]> {
   }
 }
 
-export const joinLink = (code: string) => `${window.location.origin}${window.location.pathname}#/join/${code}`;
+/** Повна адреса сторінки сайту, щоб надіслати її іншим */
+export const siteLink = (href: string) => new URL(href, window.location.origin + window.location.pathname).href;
+
+export const joinLink = (code: string) => siteLink(`#/join/${code}`);
 
 export const listGroups = (teacherId: string) => call<GroupSummary[]>("group_list", { p_teacher: teacherId });
 

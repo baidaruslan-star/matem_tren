@@ -1,6 +1,8 @@
 export type Route =
   | { page: "home" }
-  | { page: "test" | "trainer" | "join" | "group" | "owner-teacher"; id: string }
+  | { page: "test" | "trainer" | "join" | "owner-teacher"; id: string }
+  /** student — сторінка учня цієї групи */
+  | { page: "group"; id: string; student?: string }
   | { page: "welcome" | "me" | "teacher" | "owner" | "privacy" };
 
 const SIMPLE = ["welcome", "me", "teacher", "owner", "privacy"] as const;
@@ -17,6 +19,8 @@ export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#\//, "");
   const simple = SIMPLE.find((page) => page === path);
   if (simple) return { page: simple };
+  const student = /^teacher\/group\/([^/]+)\/student\/([^/]+)$/.exec(path);
+  if (student) return { page: "group", id: student[1]!, student: student[2]! };
   for (const [pattern, page] of WITH_ID) {
     const id = pattern.exec(path)?.[1];
     if (id) return { page, id };

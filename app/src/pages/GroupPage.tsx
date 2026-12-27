@@ -4,11 +4,14 @@ import { CopyButton, Gate, NameForm, useAction } from "../components/Gate";
 import { downloadCsv } from "../lib/csv";
 import { formatClock, formatDateTime } from "../lib/format";
 import { buildMatrix, byName, type Student } from "../lib/grades";
+import { average, formatAverage, scoreLevel } from "../lib/insights";
 import { fullName } from "../lib/people";
 import { joinLink, loadGroup, updateGroup, type GroupData } from "../services/groups";
 import { call } from "../services/supabase";
+import { OverviewTab, studentHref, StudentView, TestsTab } from "./GroupInsights";
 import { GroupForm, teacherProblem } from "./TeacherPage";
 import { useReload } from "./useReload";
+import "../styles/insights.css";
 
 type Reload = () => Promise<void>;
 
@@ -71,13 +74,18 @@ function Settings({ group, reload }: { group: GroupData["group"]; reload: Reload
   );
 }
 
-function Grades({ data, name }: { data: GroupData; name: string }) {
+const LEVELS = ["1–3", "4–6", "7–9", "10–12"];
+
+function Grades({ data, name, onTest }: { data: GroupData; name: string; onTest: (id: string) => void }) {
   const { tests, rows } = buildMatrix(data.students, data.attempts);
   if (!tests.length) return <p>Поки що ніхто не здав жодного тесту.</p>;
   return (
     <>
       <div className="bar-row">
-        <p className="hint">Найкращий бал із 12. У дужках кількість спроб, якщо їх більше однієї.</p>
+        <div>
+          <p className="hint">Жирним найкращий бал із 12. Якщо спроб кілька, перед ним бал першої.</p>
+          <p className="legend">{LEVELS.map((label, i) => <span key={label}><i className={`l${i}`} />{label}</span>)}</p>
+        </div>
         <button
           className="btn ghost sm"
           type="button"
@@ -91,17 +99,33 @@ function Grades({ data, name }: { data: GroupData; name: string }) {
       </div>
       <div className="scroll">
         <table className="matrix">
-          <thead><tr><th scope="col">Учень</th>{tests.map((t) => <th scope="col" key={t.id}>{t.topic}</th>)}</tr></thead>
+          <thead>
+            <tr>
+              <th scope="col">Учень</th>
+              <th scope="col">Середній</th>
+              {tests.map((t) => <th scope="col" key={t.id}><button className="link" type="button" onClick={() => onTest(t.id)}>{t.topic}</button></th>)}
+            </tr>
+          </thead>
           <tbody>
             {rows.map(({ student, cells }) => (
               <tr key={student.id}>
-                <th scope="row">{fullName(student)}</th>
+                <th scope="row"><a href={studentHref(data.group.id, student.id)}>{fullName(student)}</a></th>
+                <td className="n">{formatAverage(average(cells.flatMap((c) => c?.best ?? [])))}</td>
                 {cells.map((c, i) => (
-                  <td className="n" key={tests[i]!.id}>{c ? <><b>{c.best}</b>{c.count > 1 && ` (${c.count})`}</> : "–"}</td>
+                  <td className={`n${c ? ` l${scoreLevel(c.best)}` : ""}`} key={tests[i]!.id} title={c ? `Спроб: ${c.count}` : undefined}>
+                    {c ? <>{c.count > 1 && <small>{c.first} → </small>}<b>{c.best}</b></> : "–"}
+                  </td>
                 ))}
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Середній</th>
+              <td />
+              {tests.map((t, i) => <td className="n" key={t.id}>{formatAverage(average(rows.flatMap((r) => r.cells[i]?.best ?? [])))}</td>)}
+            </tr>
+          </tfoot>
         </table>
       </div>
     </>
@@ -160,7 +184,7 @@ function StudentRow({ student, reload }: { student: Student; reload: Reload }) {
   return (
     <li>
       <div className="inline">
-        <span className="grow">{fullName(student)}</span>
+        <span className="grow">{student.group_id ? <a href={studentHref(student.group_id, student.id)}>{fullName(student)}</a> : fullName(student)}</span>
         {mode === "view" ? (
           <>
             <button className="btn ghost sm" type="button" onClick={() => setMode("rename")}>Виправити ім’я</button>
@@ -195,44 +219,61 @@ function Students({ data, reload }: { data: GroupData; reload: Reload }) {
   );
 }
 
-const TABS = { grades: "Оцінки", attempts: "Усі спроби", students: "Учні" };
+const TABS = { overview: "Огляд", grades: "Оцінки", tests: "Тести", attempts: "Усі спроби", students: "Учні" };
 
-function GroupView({ id }: { id: string }) {
+function GroupView({ id, student }: { id: string; student?: string }) {
   const [data, reload] = useReload(() => loadGroup(id));
-  const [tab, setTab] = useState<keyof typeof TABS>("grades");
+  const [tab, setTab] = useState<keyof typeof TABS>("overview");
+  const [testId, setTestId] = useState<string | null>(null);
+  const openTest = (test: string) => {
+    setTestId(test);
+    setTab("tests");
+  };
   const name = typeof data === "object" ? `${data.group.class_name}, ${data.group.school}` : "Група";
   useEffect(() => {
     document.title = name;
   }, [name]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [student]);
+
   if (data === "loading") return <p role="status">Завантажую групу…</p>;
   if (data === "missing") return <p role="alert">Такої групи немає або вона належить іншому вчителю.</p>;
   if (data === "failed") return <p role="alert">Не вдалося завантажити групу. Перевір інтернет і онови сторінку.</p>;
+  if (student) return <StudentView data={data} id={student} />;
   return (
     <>
       <h1>{data.group.class_name}</h1>
       <p className="sub">{data.group.school}</p>
-      <Settings group={data.group} reload={reload} />
       <div className="row tabs" role="group" aria-label="Розділ">
         {(Object.keys(TABS) as (keyof typeof TABS)[]).map((key) => (
           <button className="chip" type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)}>{TABS[key]}</button>
         ))}
         <button className="chip" type="button" onClick={() => void reload()}>Оновити</button>
       </div>
-      {tab === "grades" && <Grades data={data} name={name} />}
+      {tab === "overview" && <OverviewTab data={data} onTest={openTest} />}
+      {tab === "grades" && <Grades data={data} name={name} onTest={openTest} />}
+      {tab === "tests" && <TestsTab data={data} testId={testId} onTest={setTestId} />}
       {tab === "attempts" && <Attempts data={data} name={name} />}
       {tab === "students" && <Students data={data} reload={reload} />}
+      {(tab === "overview" || tab === "students") && (
+        <>
+          <h2 className="part">Посилання й налаштування групи</h2>
+          <Settings group={data.group} reload={reload} />
+        </>
+      )}
     </>
   );
 }
 
-export default function GroupPage({ id }: { id: string }) {
+export default function GroupPage({ id, student }: { id: string; student?: string }) {
   return (
     <main>
       <Gate reason="Увійди, щоб побачити групу.">
         {(profile) => {
           const problem = teacherProblem(profile);
-          return problem ? <p role="alert">{problem}</p> : <GroupView key={profile.id} id={id} />;
+          return problem ? <p role="alert">{problem}</p> : <GroupView key={profile.id} id={id} student={student} />;
         }}
       </Gate>
     </main>

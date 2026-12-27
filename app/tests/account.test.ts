@@ -11,6 +11,7 @@ it("адреси", () => {
   expect(parseRoute("#/join/abc123")).toEqual({ page: "join", id: "abc123" });
   expect(parseRoute("#/teacher")).toEqual({ page: "teacher" });
   expect(parseRoute("#/teacher/group/7")).toEqual({ page: "group", id: "7" });
+  expect(parseRoute("#/teacher/group/7/student/9")).toEqual({ page: "group", id: "7", student: "9" });
   expect(parseRoute("#/owner/teacher/7")).toEqual({ page: "owner-teacher", id: "7" });
   expect(parseRoute("#/teacher/щось")).toEqual({ page: "home" });
 });
@@ -18,18 +19,18 @@ it("CSV: формули знешкоджено, лапки й роздільни
   expect(toCsv([["=1+1", 'а"б', "в;г", 5, null], ["-x", "звичайний"]]))
     .toBe("\uFEFF'=1+1;\"а\"\"б\";\"в;г\";5;\r\n'-x;звичайний");
 });
-it("таблиця оцінок: найкращий бал, кількість спроб, учні без спроб", () => {
+it("таблиця оцінок: перший і найкращий бал, кількість спроб, учні без спроб", () => {
   const student = (id: string, last_name: string) => ({ id, last_name, first_name: "І", group_id: "g" });
-  const attempt = (student_id: string, test_id: string, score: number) =>
-    ({ student_id, test_id, topic: test_id, grade: 8, score }) as AttemptRow;
+  const attempt = (student_id: string, test_id: string, score: number, finished_at = "2") =>
+    ({ student_id, test_id, topic: test_id, grade: 8, score, finished_at }) as AttemptRow;
   const { tests, rows } = buildMatrix(
     [student("1", "Яременко"), student("2", "Іваненко")],
-    [attempt("1", "б", 5), attempt("1", "б", 9), attempt("1", "б", 7), attempt("1", "а", 0)],
+    [attempt("1", "б", 5), attempt("1", "б", 9), attempt("1", "б", 7, "1"), attempt("1", "а", 0)],
   );
   expect(tests.map((t) => t.id)).toEqual(["а", "б"]);
   expect(rows.map((r) => [r.student.last_name, r.cells])).toEqual([
     ["Іваненко", [null, null]],
-    ["Яременко", [{ best: 0, count: 1 }, { best: 9, count: 3 }]],
+    ["Яременко", [{ best: 0, first: 0, count: 1 }, { best: 9, first: 7, count: 3 }]],
   ]);
 });
 it("ім'я з Google", () => {

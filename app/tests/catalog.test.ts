@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { filterCatalog, NO_FILTERS, type CatalogItem } from "../src/lib/catalog";
+import { filterCatalog, gradeOfClass, NO_FILTERS, type CatalogItem } from "../src/lib/catalog";
 import { plural } from "../src/lib/scoring";
 
 const items: CatalogItem[] = [
@@ -10,12 +10,18 @@ const items: CatalogItem[] = [
 const titles = (change: object) => filterCatalog(items, { ...NO_FILTERS, ...change }).map((i) => i.title);
 
 it("фільтри", () => {
-  expect(titles({})).toHaveLength(3);
+  expect(titles({})).toEqual([]);
   expect(titles({ grade: 7 })).toEqual(["Одночлен"]);
   expect(titles({ grade: 7, trainers: true })).toEqual(["Різниця квадратів"]);
-  expect(titles({ subject: "Геометрія" })).toEqual(["Площі фігур"]);
+  expect(titles({ grade: 8, subject: "Геометрія" })).toEqual(["Площі фігур"]);
   expect(titles({ query: " СТАНДАРТНИЙ " })).toEqual(["Одночлен"]);
   expect(titles({ query: "немає" })).toEqual([]);
+});
+it("пошук охоплює всі класи й тренажери", () => {
+  expect(titles({ grade: 8, query: "алгебра" })).toEqual(["Одночлен", "Різниця квадратів"]);
+});
+it("клас із назви групи", () => {
+  expect(["8-А", "11 клас", " 5б", "Гурток", "12-А", "2026"].map(gradeOfClass)).toEqual([8, 11, 5, null, null, null]);
 });
 it("відмінювання", () => {
   const f = (n: number) => plural(n, ["тест", "тести", "тестів"]);

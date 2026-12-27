@@ -1,8 +1,10 @@
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
 import { formatClock } from "../lib/format";
-import { checkTest, pluralPoints, type Answer } from "../lib/scoring";
+import { unanswered, type Draft } from "../lib/draft";
+import { checkTest, pluralPoints } from "../lib/scoring";
 import type { MathTest, Task } from "../lib/testSchema";
 import type { Profile } from "../services/auth";
+import { removeDraft, saveDraft } from "../services/drafts";
 import { submitResult, type Attempt, type SubmitStatus } from "../services/results";
 import { TaskCard } from "./TaskCard";
 
@@ -20,22 +22,42 @@ const STATUS: Record<SubmitStatus | "sending" | "preview", string> = {
   preview: "Ти вчитель, тому результат не збережено.",
 };
 
+/** Номери завдань, кожен веде до свого завдання. */
+function TaskLinks({ numbers }: { numbers: number[] }) {
+  const go = (n: number) =>
+    document.getElementById(`task-${n}`)?.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth",
+      block: "center",
+    });
+  return (
+    <span className="links">
+      {numbers.map((n) => (
+        <button key={n} type="button" aria-label={`До завдання ${n}`} onClick={() => go(n)}>{n}</button>
+      ))}
+    </span>
+  );
+}
+
 interface Props {
   id: string;
   test: MathTest;
   profile: Profile;
+  /** Новий або раніше розпочатий тест */
+  draft: Draft;
+  /** Адреса тренажера з цієї теми */
+  practice?: string;
   onRestart: () => void;
 }
 
 /** Одна спроба. Для нової спроби компонент створюється заново (key={attempt}). */
-export function Quiz({ id: testId, test, profile, onRestart }: Props) {
+export function Quiz({ id: testId, test, profile, draft, practice, onRestart }: Props) {
   const maxSeconds = test.minutes * 60;
-  const [start] = useState(() => new Date());
+  const [start] = useState(() => new Date(draft.startedAt));
   const [left, setLeft] = useState(maxSeconds);
-  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [answers, setAnswers] = useState(draft.answers);
+  const [asked, setAsked] = useState(false);
   const [result, setResult] = useState<{ points: number[][]; auto: boolean; attempt: Attempt } | null>(null);
-  const [status, setStatus] = useState<SubmitStatus | "sending" | "preview">("sending")
-  const [attemptId] = useState(() => crypto.randomUUID());
+  const [status, setStatus] = useState<SubmitStatus | "sending" | "preview">("sending");
   const resultRef = useRef<HTMLDivElement>(null);
   const finishedRef = useRef(false);
   const finished = result !== null;
@@ -46,7 +68,7 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
     const points = checkTest(test, answers);
     const end = new Date();
     const attempt: Attempt = {
-      id: attemptId,
+      id: draft.id,
       testId,
       topic: test.topic ?? test.title,
       grade: test.grade,
@@ -54,6 +76,7 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
       seconds: Math.min(maxSeconds, Math.max(0, Math.round((end.getTime() - start.getTime()) / 1000))),
       finishedAt: end.toISOString(),
     };
+    removeDraft(profile.id, testId);
     setResult({ points, auto, attempt });
     send(attempt);
   }
@@ -64,6 +87,11 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
     void submitResult(profile.id, attempt).then(setStatus);
   }
 
+  // Відповіді переживають оновлення сторінки. Час при цьому йде далі.
+  useEffect(() => {
+    if (!finishedRef.current) saveDraft(profile.id, testId, { ...draft, answers });
+  }, [profile.id, testId, draft, answers]);
+
   const tick = useEffectEvent(() => {
     const seconds = Math.max(0, maxSeconds - Math.floor((Date.now() - start.getTime()) / 1000));
     setLeft(seconds);
@@ -72,6 +100,7 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
 
   useEffect(() => {
     if (finished) return;
+    tick(); // розпочатий раніше тест одразу показує справжній залишок
     const id = setInterval(() => tick(), 1000);
     return () => clearInterval(id);
   }, [finished]);
@@ -88,14 +117,18 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
   const score = result?.points.flat().reduce((a, b) => a + b, 0) ?? 0;
   const total = result?.points.flat().length ?? 0;
   const textKeyboard = test.tasks.some((t) => t.type === "open" && !/^[\d.]+$/.test(String(t.answer)));
+  const missing = unanswered(test, answers);
+  const done = test.tasks.length - missing.length;
+  const mistakes = result?.points.flatMap((p, i) => (p.includes(0) ? [i + 1] : [])) ?? [];
   let part = 0;
 
   return (
     <section>
-      <div className={`timer${left <= 300 ? " low" : ""}`}>
-        <span>Залишилось часу</span>
-        <b>{formatClock(left)}</b>
-      </div>
+      {!finished && <div className={`timer${left <= 300 ? " low" : ""}`}>
+        <span>Виконано <b>{done}</b> з {test.tasks.length}</span>
+        <span className="clock"><span>Залишилось </span><b>{formatClock(left)}</b></span>
+        <progress max={test.tasks.length} value={done} aria-label="Виконано завдань" />
+      </div>}
       {test.tasks.map((task, i) => (
         <Fragment key={i}>
           {task.type !== test.tasks[i - 1]?.type && (
@@ -114,9 +147,22 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
         </Fragment>
       ))}
       {!result ? (
-        <div className="actions">
-          <button className="btn" type="button" onClick={() => finish(false)}>Завершити та відправити</button>
-        </div>
+        asked && missing.length > 0 ? (
+          <div className="panel stack confirm" role="alert">
+            <p><b>Є завдання без відповіді.</b> Натисни на номер, щоб повернутися:</p>
+            <TaskLinks numbers={missing} />
+            <div className="inline">
+              <button className="btn" type="button" onClick={() => setAsked(false)}>Продовжити тест</button>
+              <button className="btn ghost" type="button" onClick={() => finish(false)}>Здати так</button>
+            </div>
+          </div>
+        ) : (
+          <div className="actions">
+            <button className="btn" type="button" onClick={() => (missing.length ? setAsked(true) : finish(false))}>
+              Завершити та відправити
+            </button>
+          </div>
+        )
       ) : (
         <div className="panel result" ref={resultRef}>
           <p className="score">{score} з {total}</p>
@@ -125,6 +171,15 @@ export function Quiz({ id: testId, test, profile, onRestart }: Props) {
             {result.auto && " Час вичерпано, тест завершено автоматично."}
           </p>
           <p role="status">{STATUS[status]}</p>
+          {mistakes.length > 0 && (
+            <div className="review">
+              <p>Переглянь помилки, там є правильні відповіді:</p>
+              <TaskLinks numbers={mistakes} />
+            </div>
+          )}
+          {mistakes.length > 0 && practice && (
+            <p><a href={practice}>Потренуватися з цієї теми</a> і спробувати ще раз.</p>
+          )}
           <div className="actions">
             {status === "failed" && (
               <button className="btn" type="button" onClick={() => send(result.attempt)}>Надіслати ще раз</button>

@@ -16,6 +16,9 @@ export function readTests() {
 export const readCatalog = () => readJson("content/catalog.json");
 
 export function buildCatalog() {
+  const catalog = readCatalog();
+  // Де потренуватися перед повторною спробою: тренажер сам перелічує свої тести.
+  const practice = new Map(catalog.flatMap(({ id, tests = [] }) => tests.map((test) => [test, `#/trainer/${id}`])));
   const tests = readTests().map(({ id, test }) => ({
     order: test.order ?? Infinity,
     grade: test.grade,
@@ -24,9 +27,10 @@ export function buildCatalog() {
     description: test.description,
     trainer: false,
     href: `#/test/${id}`,
+    practice: practice.get(id),
   }));
   // id — перенесений тренажер, path — стара сторінка, без обох — «Скоро буде».
-  const others = readCatalog().map(({ id, path, legacyPaths: _, ...item }) => ({
+  const others = catalog.map(({ id, path, legacyPaths: _, tests: __, ...item }) => ({
     ...item,
     href: id ? `#/trainer/${id}` : path,
   }));

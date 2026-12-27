@@ -66,3 +66,9 @@ it("тренажери з каталогу існують", () => {
   expect(catalog.flatMap((t) => t.path ?? []).filter((path) => !existsSync(root + path))).toEqual([]);
   expect(catalog.flatMap((t) => t.id ?? []).sort()).toEqual([...trainerIds].sort());
 });
+
+it("тренажери посилаються на наявні тести, кожен тест має один тренажер", () => {
+  const linked = readCatalog().flatMap((t) => t.tests ?? []);
+  expect(linked.filter((id) => !tests.some((t) => t.id === id))).toEqual([]);
+  expect(new Set(linked).size).toBe(linked.length);
+});

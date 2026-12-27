@@ -14,7 +14,7 @@ function Account() {
       {profile.is_owner && <a className="back" href="#/owner">Адмін</a>}
       {profile.role === "teacher"
         ? <a className="back" href="#/teacher">Мої групи</a>
-        : <a className="back" href="#/me">Мої результати</a>}
+        : <a className="back" href="#/me"><span className="wide-only">Мої </span>результати</a>}
       <button
         className="theme"
         type="button"

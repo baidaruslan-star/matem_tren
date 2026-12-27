@@ -68,3 +68,16 @@ npm run dev
 ## Публікація
 Після кожного злиття в `main` GitHub Actions перевіряє тести, збирає сайт і публікує його на https://baidaruslan-star.github.io/matem_tren/.
 Якщо тести не пройшли, на сайті лишається попередня версія. Запустити публікацію вручну: Actions → **Deploy to GitHub Pages** → Run workflow.
+
+### Копія на FTP-хостингу
+Після GitHub Pages та сама збірка завантажується на FTP. Дані задаються в Settings → Secrets and variables → Actions:
+
+| Де | Назва | Значення |
+|---|---|---|
+| Secrets | `FTP_HOST` | адреса FTP-сервера, без `ftp://` |
+| Secrets | `FTP_USER` | логін |
+| Secrets | `FTP_PASSWORD` | пароль |
+| Variables | `FTP_DIR` | папка сайту на сервері, має вже існувати |
+| Variables | `FTP_ALLOW_PLAIN` | `true`, лише якщо хостинг не підтримує FTP із шифруванням: пароль тоді передається відкрито |
+
+Без `FTP_HOST` цей крок пропускається. Файли з такими самими назвами перезаписуються, решта на хостингу лишається.

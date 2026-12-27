@@ -82,7 +82,10 @@
     "title": "Ознаки подільності. НСД. НСК",
     "order": 28,
     "trainer": true,
-    "path": "trenazer_6/nsd_nsk_pod.html"
+    "id": "6/podilnist-nsd-nsk",
+    "legacyPaths": [
+      "trenazer_6/nsd_nsk_pod.html"
+    ]
   },
   {
     "grade": 6,
@@ -90,7 +93,10 @@
     "title": "Додавання та віднімання звичайних дробів",
     "order": 29,
     "trainer": true,
-    "path": "trenazer_6/sk_dr_dod_vid_dr.html"
+    "id": "6/dodavannia-vidnimannia-drobiv",
+    "legacyPaths": [
+      "trenazer_6/sk_dr_dod_vid_dr.html"
+    ]
   },
   {
     "grade": 6,
@@ -98,7 +104,10 @@
     "title": "Множення та ділення звичайних дробів",
     "order": 30,
     "trainer": true,
-    "path": "trenazer_6/mn_dil_zv_dr.html"
+    "id": "6/mnozhennia-dilennia-drobiv",
+    "legacyPaths": [
+      "trenazer_6/mn_dil_zv_dr.html"
+    ]
   },
   {
     "grade": 6,
@@ -106,7 +115,10 @@
     "title": "Відношення та пропорції",
     "order": 31,
     "trainer": true,
-    "path": "trenazer_6/vid_prop.html"
+    "id": "6/vidnoshennia-i-proportsii",
+    "legacyPaths": [
+      "trenazer_6/vid_prop.html"
+    ]
   },
   {
     "grade": 6,
@@ -114,7 +126,10 @@
     "title": "Координатна пряма. Модуль числа. Раціональні числа. Порівняння раціональних чисел",
     "order": 32,
     "trainer": true,
-    "path": "trenazer_6/koord_pr_mod_ch.html"
+    "id": "6/koordynatna-priama",
+    "legacyPaths": [
+      "trenazer_6/koord_pr_mod_ch.html"
+    ]
   },
   {
     "grade": 6,
@@ -122,7 +137,10 @@
     "title": "Додавання і віднімання раціональних чисел",
     "order": 33,
     "trainer": true,
-    "path": "trenazer_6/dod_vid_rats_ch.html"
+    "id": "6/dodavannia-vidnimannia-ratsionalnykh",
+    "legacyPaths": [
+      "trenazer_6/dod_vid_rats_ch.html"
+    ]
   },
   {
     "grade": 6,
@@ -130,7 +148,10 @@
     "title": "Множення і ділення раціональних чисел",
     "order": 34,
     "trainer": true,
-    "path": "trenazer_6/mn_dil_rats_ch.html"
+    "id": "6/mnozhennia-dilennia-ratsionalnykh",
+    "legacyPaths": [
+      "trenazer_6/mn_dil_rats_ch.html"
+    ]
   },
   {
     "grade": 6,
@@ -138,7 +159,10 @@
     "title": "Рівняння. Розв’язування задач складанням рівнянь",
     "order": 35,
     "trainer": true,
-    "path": "trenazer_6/rivn.html"
+    "id": "6/rivniannia",
+    "legacyPaths": [
+      "trenazer_6/rivn.html"
+    ]
   },
   {
     "grade": 7,
@@ -146,7 +170,10 @@
     "title": "Множення многочленів",
     "order": 48,
     "trainer": true,
-    "path": "trenazer_7/mn_mnog.html"
+    "id": "7/mnozhennia-mnohochleniv",
+    "legacyPaths": [
+      "trenazer_7/mn_mnog.html"
+    ]
   },
   {
     "grade": 7,
@@ -154,7 +181,10 @@
     "title": "Квадрат суми і різниці",
     "order": 49,
     "trainer": true,
-    "path": "trenazer_7/tren_rvadrat_sumy_rizn.html"
+    "id": "7/kvadrat-sumy-i-riznytsi",
+    "legacyPaths": [
+      "trenazer_7/tren_rvadrat_sumy_rizn.html"
+    ]
   },
   {
     "grade": 7,
@@ -162,7 +192,10 @@
     "title": "Різниця квадратів",
     "order": 50,
     "trainer": true,
-    "path": "trenazer_7/rizn_kv.html"
+    "id": "7/riznytsia-kvadrativ",
+    "legacyPaths": [
+      "trenazer_7/rizn_kv.html"
+    ]
   },
   {
     "grade": 7,
@@ -177,7 +210,10 @@
     "title": "Функція. Лінійна функція",
     "order": 52,
     "trainer": true,
-    "path": "trenazer_7/func_lin_func.html"
+    "id": "7/liniina-funktsiia",
+    "legacyPaths": [
+      "trenazer_7/func_lin_func.html"
+    ]
   },
   {
     "grade": 7,
@@ -185,7 +221,10 @@
     "title": "Системи лінійних рівнянь з двома змінними",
     "order": 53,
     "trainer": true,
-    "path": "trenazer_7/systemy-rivnyan.html"
+    "id": "7/systemy-liniinykh-rivnian",
+    "legacyPaths": [
+      "trenazer_7/systemy-rivnyan.html"
+    ]
   },
   {
     "grade": 8,
@@ -207,7 +246,10 @@
     "title": "Раціональні рівняння. Степінь із цілим показником. Функція y = k/x",
     "order": 63,
     "trainer": true,
-    "path": "trenazer_8/stepin_tsil_pok.html"
+    "id": "8/stepin-z-tsilym-pokaznykom",
+    "legacyPaths": [
+      "trenazer_8/stepin_tsil_pok.html"
+    ]
   },
   {
     "grade": 8,
@@ -215,7 +257,10 @@
     "title": "Квадратні корені. Властивості арифметичного квадратного кореня. Перетворення виразів, які містять квадратні корені",
     "order": 64,
     "trainer": true,
-    "path": "trenazer_8/kvadratni-koreni.html"
+    "id": "8/kvadratni-koreni",
+    "legacyPaths": [
+      "trenazer_8/kvadratni-koreni.html"
+    ]
   },
   {
     "grade": 8,
@@ -223,7 +268,10 @@
     "title": "Неповні квадратні рівняння",
     "order": 65,
     "trainer": true,
-    "path": "trenazer_8/nep_kv_rivn.html"
+    "id": "8/nepovni-kvadratni-rivniannia",
+    "legacyPaths": [
+      "trenazer_8/nep_kv_rivn.html"
+    ]
   },
   {
     "grade": 8,
@@ -231,7 +279,10 @@
     "title": "Повні квадратні рівняння",
     "order": 66,
     "trainer": true,
-    "path": "trenazer_8/pov_kv_rivn.html"
+    "id": "8/povni-kvadratni-rivniannia",
+    "legacyPaths": [
+      "trenazer_8/pov_kv_rivn.html"
+    ]
   },
   {
     "grade": 8,
@@ -239,7 +290,10 @@
     "title": "Квадратний тричлен. Розв’язування рівнянь, які зводяться до квадратних",
     "order": 67,
     "trainer": true,
-    "path": "trenazer_8/kv_trychlen.html"
+    "id": "8/kvadratnyi-trychlen",
+    "legacyPaths": [
+      "trenazer_8/kv_trychlen.html"
+    ]
   },
   {
     "grade": 9,
@@ -247,7 +301,10 @@
     "title": "Нерівності та системи нерівностей з однією змінною",
     "order": 84,
     "trainer": true,
-    "path": "trenazer_9/nerivnosti.html"
+    "id": "9/nerivnosti",
+    "legacyPaths": [
+      "trenazer_9/nerivnosti.html"
+    ]
   },
   {
     "grade": 9,
@@ -255,7 +312,10 @@
     "title": "Функції. Властивості функцій. Перетворення графіків функцій",
     "order": 85,
     "trainer": true,
-    "path": "trenazer_9/funkciyi.html"
+    "id": "9/funktsii",
+    "legacyPaths": [
+      "trenazer_9/funkciyi.html"
+    ]
   },
   {
     "grade": 9,
@@ -263,7 +323,10 @@
     "title": "Квадратична функція. Квадратні нерівності",
     "order": 86,
     "trainer": true,
-    "path": "trenazer_9/kvadratychna.html"
+    "id": "9/kvadratychna",
+    "legacyPaths": [
+      "trenazer_9/kvadratychna.html"
+    ]
   },
   {
     "grade": 9,
@@ -271,7 +334,10 @@
     "title": "Системи рівнянь з двома змінними. Системи рівнянь з двома змінними, як математична модель прикладної задачі",
     "order": 87,
     "trainer": true,
-    "path": "trenazer_9/systemy-9.html"
+    "id": "9/systemy-rivnian",
+    "legacyPaths": [
+      "trenazer_9/systemy-9.html"
+    ]
   },
   {
     "grade": 9,
@@ -279,7 +345,10 @@
     "title": "Числові послідовності. Арифметична та геометричні прогресії",
     "order": 88,
     "trainer": true,
-    "path": "trenazer_9/progresiyi.html"
+    "id": "9/prohresii",
+    "legacyPaths": [
+      "trenazer_9/progresiyi.html"
+    ]
   },
   {
     "grade": 10,

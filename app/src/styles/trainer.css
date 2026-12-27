@@ -32,7 +32,8 @@
 .bad{background:var(--bad)!important; border-color:var(--bad-b)!important}
 .message{text-align:center; min-height:1.6em; margin:12px 0; color:var(--muted)}
 .solution{background:var(--paper); border:1.5px dashed var(--line); border-radius:8px; padding:12px 16px; margin-bottom:14px; font:500 1.15rem/1.5 var(--body)}
-.solution>div:first-child{color:var(--muted); font-size:.95rem; margin-bottom:4px}
+.sys{text-align:left}
+.solution .why{color:var(--muted); font-size:.95rem; margin-bottom:4px}
 .k{font:600 1.35rem var(--body); color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:10px; min-height:52px; cursor:pointer; transition:border-color .15s,transform .05s}
 .k:hover{border-color:var(--ink)}
 .k:active{transform:translateY(2px)}
@@ -49,6 +50,7 @@
 .solution .fr,.message .fr,.hist .fr{font-size:.95em}
 .f{font:500 1.05rem/1.5 var(--body); color:var(--ink); margin-bottom:4px}
 .f b{color:var(--red); font-weight:600}
+.f em,.note em{font-style:normal; font-weight:600; color:var(--ink)}
 .note{margin:10px 0 0; color:var(--muted); font-size:.98rem}
 .note b{color:var(--ink)}
 
@@ -79,6 +81,9 @@
 .pad.choice{grid-template-columns:repeat(3,minmax(0,1fr)); max-width:360px}
 .pad.choice .k{font-size:2rem; min-height:64px}
 .k.wide{grid-column:span 2}
+.pad.choice.wide{grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); max-width:460px}
+.pad.choice.wide .k{font-size:clamp(1rem,4vw,1.15rem); min-height:58px}
+.ans .unit{color:var(--muted); font-size:.75em; margin-left:.25em}
 .ans .ph{font-size:.7em}
 .ans .fr>span{padding:0}
 .fr .fld{margin:2px 0}
@@ -86,10 +91,31 @@
 .solution .ln{margin:3px 0}
 .solution .nt{color:var(--muted); font-size:.95rem}
 
+/* системи рівнянь */
+.question:has(.sys){font-size:clamp(1.3rem,5vw,2.6rem)}
+.pad.choice.wide:has(.sys){grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); max-width:560px}
+.pad.choice.wide:has(.sys) .k{padding:8px}
+
 /* текстові задачі, числа словами, клітинки */
 .question.story{font:500 clamp(1.05rem,3.4vw,1.35rem)/1.55 var(--body); text-align:left; max-width:640px; margin:0 auto}
 .question.words{font-size:clamp(1.15rem,3.6vw,1.6rem)}
 .question.picture{font:500 clamp(1rem,3.2vw,1.2rem)/1.4 var(--body); color:var(--muted)}
+.solution em{color:var(--red); font-style:normal; font-weight:700}
+.cx{text-decoration-color:var(--red); text-decoration-thickness:2px; color:var(--muted)}
+.star{display:inline-block; min-width:.8em; border-bottom:3px solid var(--red); color:var(--red); text-align:center}
+.factors{display:flex; flex-wrap:wrap; gap:6px 26px; align-items:flex-start; margin:6px 0}
+.factors>span{display:inline-grid; grid-template-columns:auto auto; font-variant-numeric:tabular-nums}
+.factors>span>span:nth-child(odd){text-align:right; padding-right:.45em}
+.factors>span>span:nth-child(even){border-left:2px solid currentColor; padding-left:.45em; min-width:1.2em}
+.number-line{display:block; width:100%; max-width:600px; margin:4px auto 0; color:var(--ink)}
+.number-line .axis{stroke:currentColor; stroke-width:2.5}
+.number-line .tick{stroke:currentColor; stroke-width:1.5}
+.number-line .tick.major{stroke-width:2.5}
+.number-line .arrow{fill:currentColor}
+.number-line .label{font:600 24px var(--body); fill:currentColor; text-anchor:middle}
+.number-line .label.vx{font-style:italic}
+.number-line .point{fill:var(--red)}
+.number-line .name{font:700 26px var(--display); fill:var(--red); text-anchor:middle}
 .question sup{font-size:.6em}
 .grid{display:grid; gap:2px; width:min(230px,62vw); margin:10px auto 0; padding:3px; border:2px solid var(--ink); border-radius:4px}
 .grid i{aspect-ratio:1; background:var(--paper); outline:1px solid var(--line)}
@@ -113,3 +139,88 @@
 .ld .d{border-bottom:2px solid currentColor; height:1.45em; box-sizing:border-box}
 .ld .qq{color:var(--ink); font-weight:600}
 }
+/* відповідь-вираз */
+.letters{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 auto 10px; max-width:460px}
+.k.var{min-width:64px; font-style:italic}
+.k.word{font-size:1rem; padding:6px 14px}
+.pad .k{padding:0 2px}
+.pad .k.text{font-size:clamp(.85rem,3.6vw,1.1rem); line-height:1.2}
+.pad .k sup{font-size:.6em}
+.ans sup{font-size:.65em}
+.hole{display:inline-block; width:.6em; height:.7em; border:1.5px dashed var(--muted); border-radius:3px; vertical-align:-.05em}
+.condition{text-align:center; color:var(--muted); margin:-8px 0 12px}
+.topic{margin:0; padding-left:1.2em}
+.topic li{margin:.35em 0}
+.plane{display:block; box-sizing:border-box; width:330px; max-width:100%; height:auto; margin:10px auto 2px; background:var(--card); border:1.5px solid var(--line); border-radius:8px}
+.plane .grid line{stroke:var(--grid); stroke-width:1}
+.plane .axis line{stroke:var(--text); stroke-width:1.6}
+.plane .arrow{fill:var(--text)}
+.plane .graph{stroke-width:2.6}
+.plane .graph-1{stroke:var(--red)}
+.plane .graph-2{stroke:var(--ink)}
+.plane text{fill:var(--muted); font:13px var(--body)}
+.plane .name{fill:var(--text); font:italic 15px Georgia,serif}
+.plane .point{fill:var(--ink)}
+.plane .point-name{fill:var(--ink); font:italic 600 14px Georgia,serif}
+/* графіки функцій */
+.chart{display:block; width:340px; max-width:100%; height:auto; margin:10px auto 2px}
+.chart path{fill:none}
+.chart .cells{stroke:var(--grid); stroke-width:.8}
+.chart .axes{stroke:var(--text); stroke-width:1.5}
+.chart .curve{stroke:var(--ink); stroke-width:3; stroke-linejoin:round}
+.chart .curve.second{stroke:var(--red)}
+.chart .curve.faded{stroke:var(--muted); stroke-width:2; stroke-dasharray:5 5}
+.chart circle{fill:var(--ink)}
+.chart text{fill:var(--muted); font:11px var(--body); text-anchor:middle; paint-order:stroke; stroke:var(--card); stroke-width:3px}
+.chart .side{text-anchor:end}
+.chart .name{font:italic 14px Georgia,serif; fill:var(--text)}
+.chart.mini text{font-size:19px}
+.chart.mini .curve{stroke-width:4}
+.solution .chart{width:290px; margin-left:0}
+.pad.pictures{grid-template-columns:1fr 1fr; max-width:560px}
+.pad.pictures .k:not(.enter){padding:6px; height:auto}
+.pad.pictures .k.enter{grid-column:1/-1}
+.pad.pictures .chart{width:100%; margin:0}
+.pad.pictures .yes{outline:3px solid var(--ok-b)}
+.pad.pictures .no{outline:3px solid var(--red)}
+/* проміжки на числовій прямій */
+.interval-line{display:block; width:100%; max-width:440px; height:auto; margin:0 auto; font:500 16px var(--body)}
+.interval-line text{fill:var(--text); text-anchor:middle; paint-order:stroke; stroke:var(--card); stroke-width:4px}
+.interval-line .name{font-style:italic}
+.interval-line path{fill:none}
+.interval-line .axis{stroke:var(--text); stroke-width:1.6}
+.interval-line .hatch{stroke:var(--ink); stroke-width:1.5}
+.interval-line .hatch.second{stroke:var(--red)}
+.interval-line .result{stroke:var(--ok-b); stroke-width:4.5}
+.interval-line .signs{stroke:var(--ink); stroke-width:2.4}
+.interval-line .sign{font-size:22px; font-weight:600; fill:var(--red)}
+.interval-line circle{stroke:var(--ink); stroke-width:2.2; fill:var(--ink)}
+.interval-line .excluded{fill:var(--card)}
+.solution .interval-line{max-width:400px; margin:6px 0 0}
+@media(max-width:560px){.interval-line{font-size:19px}}
+
+/* Члени прогресії зі стрибками між ними */
+.jumps{display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 5px; padding-top:4px}
+.jumps .step{display:inline-flex; align-items:flex-end; gap:5px}
+.jumps .step > span{min-width:1.2em; text-align:center; font-weight:600}
+.jumps i{min-width:40px; margin-bottom:1.75em; font-size:.8em; font-style:normal; text-align:center; color:var(--red)}
+.jumps.tall i{margin-bottom:3.4em}
+.jumps i::after{content:""; display:block; height:10px; margin:3px -14px 0; border:2px solid var(--ink); border-bottom:0; border-radius:50% 50% 0 0/100% 100% 0 0}
+.jumps b{font-weight:600; white-space:nowrap}
+@media(max-width:560px){.jumps i{min-width:26px} .jumps i::after{margin-inline:-10px}}
+
+/* розв'язування за кроками */
+.stage{display:grid; gap:14px 24px; align-items:center}
+.board{list-style:none; margin:0 0 12px; padding:0; font:500 1.2rem/1.45 var(--body); overflow-wrap:anywhere}
+.board li{padding:6px 0}
+.board li+li{border-top:1px solid var(--grid)}
+.board .shown{color:var(--red)}
+.board .conclusion{color:var(--ok-b); font-weight:600}
+.step-prompt{margin:4px auto 10px; max-width:560px; text-align:center; font-weight:600; text-wrap:balance}
+@media(min-width:680px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stage .question{font-size:1.6rem}
+  .board{border-left:2px solid var(--red); padding-left:20px}
+}
+.topic [aria-current]{color:var(--ink); font-weight:600}
+.topic [aria-current]::marker{color:var(--red)}

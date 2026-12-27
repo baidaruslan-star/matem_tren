@@ -23,6 +23,8 @@ function Node({ node }: { node: FormulaNode }) {
       return <i className="vx"><Nodes nodes={node.body} /></i>;
     case "emphasis":
       return <em><Nodes nodes={node.body} /></em>;
+    case "cancelled":
+      return <s className="cx"><Nodes nodes={node.body} /></s>;
     case "bracket":
       return <span className="bp">{node.value}</span>;
     case "fraction":
@@ -64,6 +66,12 @@ function Node({ node }: { node: FormulaNode }) {
       );
     case "blank":
       return <span className="qbox">?</span>;
+    case "caret":
+      return <span className="caret" aria-hidden="true" />;
+    case "hole":
+      return <span className="hole" />;
+    case "star":
+      return <span className="star">*</span>;
     case "figure":
       // SVG беремо лише з content/figures цього репозиторію; tests/content.test.ts
       // перевіряє, що в них немає скриптів.

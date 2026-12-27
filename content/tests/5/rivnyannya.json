@@ -6,7 +6,7 @@
   "subject": "Математика",
   "order": 2,
   "title": "Рівняння",
-  "minutes": 35,
+  "minutes": 45,
   "tasks": [
     {
       "type": "choice",

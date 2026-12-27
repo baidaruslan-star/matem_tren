@@ -7,7 +7,7 @@
   "order": 72,
   "title": "Перетворення графіків функцій",
   "description": "Паралельне перенесення та розтяг графіків, графіки y = f(x) + b, y = f(x + a), y = kf(x).",
-  "minutes": 35,
+  "minutes": 45,
   "tasks": [
     {
       "type": "choice",

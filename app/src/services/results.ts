@@ -1,67 +1,66 @@
-import { formatClock, formatDateTime } from "../lib/format";
-
-// Скрипти Google Apps Script учителя, окремий для кожного класу.
-const ENDPOINTS: Partial<Record<number, string>> = {
-  5: "https://script.google.com/macros/s/AKfycbx6f4OeZGc1y8gxKh-NfdDc2hWHRelgrimVEFuEmGLk1owHLgwwyWiJGlo2mI8iWPVY/exec",
-  6: "https://script.google.com/macros/s/AKfycbzgZwS0eVpRkhIxnx-aijAni8AkP98MB38CIQft51qPuerBWEnYtDRNxk7oRMf4nw-XdA/exec",
-  7: "https://script.google.com/macros/s/AKfycbxvlV2OlgM3s1QaxF4MBqXIl025Z_uPBs4QUumT9KGFg92ES-yxnvY1oKLrAujy2ApLBg/exec",
-  8: "https://script.google.com/macros/s/AKfycbxlvfjnjFAO1gKnCQvTUWg0TgUj56teMCl4Ow_i2H2DhjIKUFTy2a20t4mwvJAayFjf/exec",
-  9: "https://script.google.com/macros/s/AKfycbxrkRGQrCYg4m6svSgLsaw-57mRgAv7IsaMj63u2ETmmqR4HUg3pcXhv2TNxgN-IJXf/exec",
-  11: "https://script.google.com/macros/s/AKfycbyupg1yZKe_Nkiy4xy15LlQ9TqDQj3aiAwSXL40feoyxuIfvh-1tctbIFClcOPj0dU-/exec",
-};
-
-export interface Student {
-  surname: string;
-  name: string;
-  cls: string;
-}
+import { ApiError, call, supabase } from "./supabase";
 
 export interface Attempt {
-  student: Student;
+  /** Створює браузер, щоб повторне надсилання не записало спробу двічі */
+  id: string;
+  testId: string;
   topic: string;
-  attempt: number;
-  start: Date;
-  end: Date;
-  maxSeconds: number;
+  grade: number;
   points: number[];
+  seconds: number;
+  finishedAt: string;
 }
 
-/** Формат, який очікує скрипт учителя. Не змінювати без зміни самого скрипта. */
-export function buildPayload({ student, topic, attempt, start, end, maxSeconds, points }: Attempt) {
-  const seconds = Math.min(maxSeconds, Math.round((end.getTime() - start.getTime()) / 1000));
-  const score = points.reduce((a, b) => a + b, 0);
-  return {
-    start: formatDateTime(start),
-    end: formatDateTime(end),
-    duration: formatClock(seconds),
-    surname: student.surname.trim(),
-    name: student.name.trim(),
-    cls: student.cls.trim(),
-    topic,
-    attempt,
-    score,
-    grade: score,
-    tasks: points,
-  };
-}
+export type SubmitStatus = "sent" | "failed" | "rejected";
 
-export type SubmitStatus = "sent" | "failed" | "no-endpoint" | "dev";
+// Ненадіслані спроби чекають у браузері окремо для кожного учня.
+const pendingKey = (userId: string) => `pending-attempts:${userId}`;
+const MAX_PENDING = 20;
 
-export async function submitResult(grade: number, attempt: Attempt): Promise<SubmitStatus> {
-  // Під час розробки не засмічуємо таблицю вчителя.
-  if (import.meta.env.DEV) return "dev";
-  const url = ENDPOINTS[grade];
-  if (!url) return "no-endpoint";
+export function readPending(userId: string): Attempt[] {
   try {
-    // no-cors: відповідь скрипта прочитати не можна, "sent" означає лише, що запит пішов.
-    await fetch(url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(buildPayload(attempt)),
+    const saved: unknown = JSON.parse(localStorage.getItem(pendingKey(userId)) ?? "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function writePending(userId: string, attempts: Attempt[]) {
+  try {
+    if (attempts.length) localStorage.setItem(pendingKey(userId), JSON.stringify(attempts.slice(-MAX_PENDING)));
+    else localStorage.removeItem(pendingKey(userId));
+  } catch {
+    // сховище недоступне
+  }
+}
+
+async function send(userId: string, attempt: Attempt): Promise<SubmitStatus> {
+  try {
+    // В іншій вкладці міг увійти хтось інший: чужу спробу під його ім'ям не надсилаємо.
+    const session = await supabase?.auth.getSession();
+    if (session?.data.session?.user.id !== userId) return "failed";
+    await call("submit_attempt", {
+      p_id: attempt.id, p_test_id: attempt.testId, p_topic: attempt.topic, p_grade: attempt.grade,
+      p_points: attempt.points, p_duration_s: attempt.seconds, p_finished_at: attempt.finishedAt,
     });
     return "sent";
-  } catch {
-    return "failed";
+  } catch (error) {
+    return error instanceof ApiError && ["bad_attempt", "no_group", "too_many"].includes(error.code) ? "rejected" : "failed";
+  }
+}
+
+/** Спершу зберігає спробу в браузері: вона не зникне, навіть якщо закрити вкладку без інтернету. */
+export async function submitResult(userId: string, attempt: Attempt): Promise<SubmitStatus> {
+  writePending(userId, [...readPending(userId).filter((a) => a.id !== attempt.id), attempt]);
+  const status = await send(userId, attempt);
+  if (status !== "failed") writePending(userId, readPending(userId).filter((a) => a.id !== attempt.id));
+  return status;
+}
+
+/** Донадсилає те, що не дійшло раніше. */
+export async function flushPending(userId: string): Promise<void> {
+  for (const attempt of readPending(userId)) {
+    if ((await submitResult(userId, attempt)) === "failed") return;
   }
 }

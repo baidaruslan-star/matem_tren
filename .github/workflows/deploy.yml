@@ -38,3 +38,32 @@ jobs:
           path: app/dist
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Копія сайту на FTP-хостингу. Поки секрет FTP_HOST не задано, крок пропускається.
+  ftp:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+    steps:
+      - if: env.FTP_HOST == ''
+        run: echo "::notice::FTP_HOST не задано, завантаження на FTP пропущено"
+      - if: env.FTP_HOST != ''
+        uses: actions/checkout@v7
+      - if: env.FTP_HOST != ''
+        uses: actions/download-artifact@v5
+        with:
+          name: github-pages
+          path: pages
+      - if: env.FTP_HOST != ''
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          FTP_ALLOW_PLAIN: ${{ vars.FTP_ALLOW_PLAIN }}
+        run: |
+          mkdir site
+          tar -xf pages/artifact.tar -C site
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          .github/scripts/ftp-deploy.sh site

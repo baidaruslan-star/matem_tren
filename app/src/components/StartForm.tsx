@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { unanswered, type Draft } from "../lib/draft";
 import { taskPoints } from "../lib/scoring";
 import type { MathTest, Task } from "../lib/testSchema";
 
@@ -23,11 +25,33 @@ interface Props {
   test: MathTest;
   /** Хто проходить і куди піде результат */
   note: string;
+  /** Розпочатий раніше тест */
+  draft: Draft | null;
+  onContinue: (draft: Draft) => void;
   onStart: () => void;
 }
 
-export function StartForm({ test, note, onStart }: Props) {
+export function StartForm({ test, note, draft, onContinue, onStart }: Props) {
   const total = test.tasks.reduce((n, t) => n + taskPoints(t), 0);
+  // Час читаємо один раз: сторінка не мусить оновлюватися щосекунди.
+  const [openedAt] = useState(() => Date.now());
+  if (draft) {
+    const isOver = openedAt - draft.startedAt >= test.minutes * 60_000;
+    return (
+      <div className="panel stack">
+        <h2 className="part">Тест не завершено</h2>
+        <p>
+          Відповіді збережено: {test.tasks.length - unanswered(test, draft.answers).length} з {test.tasks.length}.{" "}
+          {isOver ? "Час уже вийшов, але збережене можна здати." : "Час іде далі."}
+        </p>
+        <p>{note}</p>
+        <div className="inline">
+          <button className="btn" type="button" onClick={() => onContinue(draft)}>{isOver ? "Здати збережене" : "Продовжити тест"}</button>
+          <button className="btn ghost" type="button" onClick={onStart}>Почати заново</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="panel stack">
       <ul className="rules">

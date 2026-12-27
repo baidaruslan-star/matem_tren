@@ -32,7 +32,8 @@ export function ThemeButton() {
 
   return (
     <button className="theme" type="button" aria-label="Змінити тему оформлення" onClick={toggle}>
-      {theme === "dark" ? "Світла тема" : "Темна тема"}
+      <span className="wide-only">{theme === "dark" ? "Світла тема" : "Темна тема"}</span>
+      <span className="narrow-only" aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
     </button>
   );
 }

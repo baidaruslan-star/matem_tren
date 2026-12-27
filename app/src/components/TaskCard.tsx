@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isAnswered, openAnswerMarkup } from "../lib/draft";
 import type { Answer } from "../lib/scoring";
 import { taskPoints } from "../lib/scoring";
 import { shuffledIndexes } from "../lib/shuffle";
@@ -33,12 +34,12 @@ function Question({ task }: { task: Task }) {
 function Choice({ task, number, answer, result, onAnswer }: Props<ChoiceTask>) {
   const [order] = useState(() => shuffledIndexes(task.options.length));
   return (
-    <div className={`q${mark(result?.[0])}`}>
+    <div className={`q${mark(result?.[0])}`} id={`task-${number}`}>
       <span className="num">{number}</span>
       <div className="body">
         <Question task={task} />
         {order.map((option, i) => (
-          <label className="opt" key={option}>
+          <label className={`opt${result && option === task.answer ? " right" : ""}`} key={option}>
             <input
               type="radio"
               name={`task-${number}`}
@@ -49,8 +50,10 @@ function Choice({ task, number, answer, result, onAnswer }: Props<ChoiceTask>) {
             <span>
               {LETTERS[i]}) <Formula>{task.options[option]!}</Formula>
             </span>
+            {result && option === task.answer && <small>Правильна відповідь</small>}
           </label>
         ))}
+        {result && !isAnswered(answer) && <p className="correct">Без відповіді.</p>}
       </div>
     </div>
   );
@@ -59,7 +62,7 @@ function Choice({ task, number, answer, result, onAnswer }: Props<ChoiceTask>) {
 function Matching({ task, number, answer, result, onAnswer }: Props<MatchingTask>) {
   const selected = Array.isArray(answer) ? answer : task.rows.map(() => null);
   return (
-    <div className="q">
+    <div className="q" id={`task-${number}`}>
       <span className="num">{number}</span>
       <div className="body">
         <Question task={task} />
@@ -89,6 +92,7 @@ function Matching({ task, number, answer, result, onAnswer }: Props<MatchingTask
                 <option value={k} key={k}>{LETTERS[k]}</option>
               ))}
             </select>
+            {result?.[i] === 0 && <span className="correct">Правильно: <b>{LETTERS[row.answer]}</b></span>}
           </div>
         ))}
       </div>
@@ -98,7 +102,7 @@ function Matching({ task, number, answer, result, onAnswer }: Props<MatchingTask
 
 function Open({ task, number, textKeyboard, answer, result, onAnswer }: Props<OpenTask>) {
   return (
-    <div className={`q${mark(result?.[0])}`}>
+    <div className={`q${mark(result?.[0])}`} id={`task-${number}`}>
       <span className="num">{number}</span>
       <div className="body">
         <Question task={task} />
@@ -112,6 +116,9 @@ function Open({ task, number, textKeyboard, answer, result, onAnswer }: Props<Op
           disabled={!!result}
           onChange={(e) => onAnswer(e.target.value)}
         />
+        {result?.[0] === 0 && (
+          <p className="correct">Правильна відповідь: <b><Formula>{openAnswerMarkup(task.answer)}</Formula></b></p>
+        )}
       </div>
     </div>
   );

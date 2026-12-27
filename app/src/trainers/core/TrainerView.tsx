@@ -57,7 +57,7 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
     const key = fromKeyboard(answer, e);
     if (!key) return;
     // На інших кнопках і посиланнях Enter, пробіл і Tab працюють звичайно.
-    const control = e.target instanceof Element ? e.target.closest("a, button") : null;
+    const control = e.target instanceof Element ? e.target.closest("a, button, summary") : null;
     if (control && !control.closest(".ans, .pad, .letters") && ["Enter", " ", "Tab"].includes(e.key)) return;
     if (actions.pressKey(key)) e.preventDefault();
     else if (e.key === "Enter" || e.key === " " || e.key === "Backspace") e.preventDefault();
@@ -79,9 +79,13 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
   return (
     <main className="trainer">
       <h1>{trainer.title}</h1>
-      <p className="sub">Тренажер, {trainer.grade} клас, {trainer.subject}. {trainer.intro}</p>
+      <p className="sub">Тренажер, {trainer.grade} клас, {trainer.subject}.</p>
 
-      <section className="panel" aria-label="Налаштування">
+      <details className="panel settings">
+        <summary>
+          <span>{LEVEL_NAMES[progress.level]} рівень. {trainer.modes.find((m) => m.id === progress.mode)?.label}</span>
+          <b>Змінити</b>
+        </summary>
         <div className="row" role="group" aria-label="Рівень">
           <span className="lab">Рівень</span>
           {LEVELS.map((level) => (
@@ -104,13 +108,12 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
           </div>
         )}
         <p className="lvex">Приклади рівня: <Formula>{typeof trainer.examples === "function" ? trainer.examples(progress.level, progress.mode) : trainer.examples[progress.level]}</Formula></p>
-      </section>
+      </details>
 
       <section className="panel" aria-label="Завдання">
         <div className="pills">
           <span className="pill">Серія: <b>{session.streak}</b></span>
           {solving?.step && <span className="pill">Крок {solving.number} з {task.steps!.total}</span>}
-          <span className="pill">{LEVEL_NAMES[progress.level]} рівень</span>
         </div>
         <div className="prompt"><Formula>{task.prompt}</Formula></div>
         <div className={solving?.board.length ? "stage" : undefined}>
@@ -146,6 +149,8 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
           <button className="btn ghost sm" type="button" onClick={click(actions.skip)}>Наступне</button>
         </div>
       </section>
+
+      <p className="sub">{trainer.intro}</p>
 
       <section className="panel" aria-label="Правила">
         <h2 className="part">{topic?.title ?? "Правила"}</h2>

@@ -8,7 +8,7 @@ main a:not(.btn):not(.card){color:var(--ink)}
 .stack p,.stack .part{margin:0}
 .fields.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:640px){.fields.two{grid-template-columns:1fr}}
-.btn.sm{padding:8px 14px; font-size:.95rem; box-shadow:none}
+.btn.sm{min-height:44px; padding:8px 14px; font-size:.95rem; box-shadow:none}
 .link-btn{display:inline-block; text-decoration:none}
 .hint{color:var(--muted); font-size:.92rem; margin:0}
 .warn{border-left:4px solid var(--red); padding:4px 0 4px 14px}
@@ -17,7 +17,7 @@ main a:not(.btn):not(.card){color:var(--ink)}
 .inline input{flex:1 1 200px; width:auto}
 .grow{flex:1 1 200px}
 main .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
-main .chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer}
+main .chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; min-height:44px; padding:7px 17px; cursor:pointer}
 main .chip:hover{border-color:var(--ink)}
 main .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
 main .link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0}
@@ -55,8 +55,14 @@ td.n{font-variant-numeric:tabular-nums; white-space:nowrap}
 .err:empty{min-height:0; margin:0}
 main>h1+.groups,main>h1+section,main>h1+.totals{margin-top:24px}
 td:has(>a){min-width:230px}
+@media (min-width:561px){.narrow-only{display:none}}
 @media (max-width:560px){
-  .account{gap:8px 10px}
+  .wide-only{display:none}
+  .top .logo{font-size:.95rem}
+  .account a.back::first-letter{text-transform:uppercase}
+  .account a.back{display:inline-block}
+  .account .theme{min-width:44px}
+  .account{gap:8px}
   .account .back,.account .theme{font-size:.85rem}
-  .account .theme{padding:6px 11px}
+  .account .theme{padding:6px 12px}
 }

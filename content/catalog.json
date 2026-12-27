@@ -6,6 +6,7 @@
     "order": 12,
     "trainer": true,
     "id": "5/zvychaini-droby",
+    "tests": ["5/fraction"],
     "legacyPaths": [
       "trenazer_5/zv_droby.html"
     ]
@@ -17,6 +18,7 @@
     "order": 13,
     "trainer": true,
     "id": "5/dodavannia-vidnimannia-drobiv",
+    "tests": ["5/dodavannia-vidnimannia-drobiv"],
     "legacyPaths": [
       "trenazer_5/dod_vidn_zv_droby.html"
     ]
@@ -28,6 +30,7 @@
     "order": 14,
     "trainer": true,
     "id": "5/desiatkovi-droby",
+    "tests": ["5/dodavannia-desiatkovykh"],
     "legacyPaths": [
       "trenazer_5/dod_vidn_des_droby.html"
     ]
@@ -39,6 +42,7 @@
     "order": 15,
     "trainer": true,
     "id": "5/mnozhennia-desiatkovykh",
+    "tests": ["5/mnozhennia-desiatkovykh"],
     "legacyPaths": [
       "trenazer_5/mn_des_droby.html"
     ]
@@ -50,6 +54,7 @@
     "order": 16,
     "trainer": true,
     "id": "5/dilennia-desiatkovykh",
+    "tests": ["5/dilennia-desiatkovykh"],
     "legacyPaths": [
       "trenazer_5/dil_des_droby.html"
     ]
@@ -61,6 +66,7 @@
     "order": 17,
     "trainer": true,
     "id": "5/vidsotky",
+    "tests": ["5/vidsotky-serednie"],
     "legacyPaths": [
       "trenazer_5/vids_vid_ch.html"
     ]
@@ -83,6 +89,7 @@
     "order": 28,
     "trainer": true,
     "id": "6/podilnist-nsd-nsk",
+    "tests": ["6/divisibility"],
     "legacyPaths": [
       "trenazer_6/nsd_nsk_pod.html"
     ]
@@ -94,6 +101,7 @@
     "order": 29,
     "trainer": true,
     "id": "6/dodavannia-vidnimannia-drobiv",
+    "tests": ["6/fractions"],
     "legacyPaths": [
       "trenazer_6/sk_dr_dod_vid_dr.html"
     ]
@@ -105,6 +113,7 @@
     "order": 30,
     "trainer": true,
     "id": "6/mnozhennia-dilennia-drobiv",
+    "tests": ["6/multiplication-fractions", "6/division-fractions"],
     "legacyPaths": [
       "trenazer_6/mn_dil_zv_dr.html"
     ]
@@ -116,6 +125,7 @@
     "order": 31,
     "trainer": true,
     "id": "6/vidnoshennia-i-proportsii",
+    "tests": ["6/ratios-proportions"],
     "legacyPaths": [
       "trenazer_6/vid_prop.html"
     ]
@@ -127,6 +137,7 @@
     "order": 32,
     "trainer": true,
     "id": "6/koordynatna-priama",
+    "tests": ["6/rational-numbers"],
     "legacyPaths": [
       "trenazer_6/koord_pr_mod_ch.html"
     ]
@@ -138,6 +149,7 @@
     "order": 33,
     "trainer": true,
     "id": "6/dodavannia-vidnimannia-ratsionalnykh",
+    "tests": ["6/rational-add-sub-2"],
     "legacyPaths": [
       "trenazer_6/dod_vid_rats_ch.html"
     ]
@@ -149,6 +161,7 @@
     "order": 34,
     "trainer": true,
     "id": "6/mnozhennia-dilennia-ratsionalnykh",
+    "tests": ["6/rational-mul-div"],
     "legacyPaths": [
       "trenazer_6/mn_dil_rats_ch.html"
     ]
@@ -160,6 +173,7 @@
     "order": 35,
     "trainer": true,
     "id": "6/rivniannia",
+    "tests": ["6/equations"],
     "legacyPaths": [
       "trenazer_6/rivn.html"
     ]
@@ -171,6 +185,7 @@
     "order": 48,
     "trainer": true,
     "id": "7/mnozhennia-mnohochleniv",
+    "tests": ["7/mnozhennia-mnogochleniv"],
     "legacyPaths": [
       "trenazer_7/mn_mnog.html"
     ]
@@ -182,6 +197,7 @@
     "order": 49,
     "trainer": true,
     "id": "7/kvadrat-sumy-i-riznytsi",
+    "tests": ["7/kvadrat-dvochlena"],
     "legacyPaths": [
       "trenazer_7/tren_rvadrat_sumy_rizn.html"
     ]
@@ -193,6 +209,7 @@
     "order": 50,
     "trainer": true,
     "id": "7/riznytsia-kvadrativ",
+    "tests": ["7/riznytsia-kvadrativ"],
     "legacyPaths": [
       "trenazer_7/rizn_kv.html"
     ]
@@ -211,6 +228,7 @@
     "order": 52,
     "trainer": true,
     "id": "7/liniina-funktsiia",
+    "tests": ["7/liniina-funktsiia"],
     "legacyPaths": [
       "trenazer_7/func_lin_func.html"
     ]
@@ -222,6 +240,7 @@
     "order": 53,
     "trainer": true,
     "id": "7/systemy-liniinykh-rivnian",
+    "tests": ["7/systemy-pidstanovka", "7/systemy-dodavannia"],
     "legacyPaths": [
       "trenazer_7/systemy-rivnyan.html"
     ]
@@ -247,6 +266,7 @@
     "order": 63,
     "trainer": true,
     "id": "8/stepin-z-tsilym-pokaznykom",
+    "tests": ["8/ratsionalni-rivniannia-stepin"],
     "legacyPaths": [
       "trenazer_8/stepin_tsil_pok.html"
     ]
@@ -258,6 +278,7 @@
     "order": 64,
     "trainer": true,
     "id": "8/kvadratni-koreni",
+    "tests": ["8/kvadratni-koreni"],
     "legacyPaths": [
       "trenazer_8/kvadratni-koreni.html"
     ]
@@ -269,6 +290,7 @@
     "order": 65,
     "trainer": true,
     "id": "8/nepovni-kvadratni-rivniannia",
+    "tests": ["8/nepovni-kvadratni-rivnyannya"],
     "legacyPaths": [
       "trenazer_8/nep_kv_rivn.html"
     ]
@@ -280,6 +302,7 @@
     "order": 66,
     "trainer": true,
     "id": "8/povni-kvadratni-rivniannia",
+    "tests": ["8/povni-kvadratni-rivnyannya"],
     "legacyPaths": [
       "trenazer_8/pov_kv_rivn.html"
     ]
@@ -291,6 +314,7 @@
     "order": 67,
     "trainer": true,
     "id": "8/kvadratnyi-trychlen",
+    "tests": ["8/kvadratnyi-trychlen"],
     "legacyPaths": [
       "trenazer_8/kv_trychlen.html"
     ]
@@ -302,6 +326,7 @@
     "order": 84,
     "trainer": true,
     "id": "9/nerivnosti",
+    "tests": ["9/nerivnosti-z-odniieiu-zminnoiu", "9/systemy-nerivnostei"],
     "legacyPaths": [
       "trenazer_9/nerivnosti.html"
     ]
@@ -313,6 +338,7 @@
     "order": 85,
     "trainer": true,
     "id": "9/funktsii",
+    "tests": ["9/funktsii-vlastyvosti", "9/peretvorennya-hrafikiv"],
     "legacyPaths": [
       "trenazer_9/funkciyi.html"
     ]
@@ -324,6 +350,7 @@
     "order": 86,
     "trainer": true,
     "id": "9/kvadratychna",
+    "tests": ["9/kvadratychna-funktsiia", "9/kvadratni-nerivnosti"],
     "legacyPaths": [
       "trenazer_9/kvadratychna.html"
     ]
@@ -335,6 +362,7 @@
     "order": 87,
     "trainer": true,
     "id": "9/systemy-rivnian",
+    "tests": ["9/systemy-rivnian"],
     "legacyPaths": [
       "trenazer_9/systemy-9.html"
     ]
@@ -346,6 +374,7 @@
     "order": 88,
     "trainer": true,
     "id": "9/prohresii",
+    "tests": ["9/aryfmetychna-prohresiia", "9/suma-aryfmetychnoi-prohresii", "9/heometrychna-prohresiia", "9/suma-heometrychnoi-prohresii"],
     "legacyPaths": [
       "trenazer_9/progresiyi.html"
     ]

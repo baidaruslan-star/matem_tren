@@ -9,10 +9,22 @@
 .btn.sm:hover:not(:disabled){transform:none; box-shadow:none; background:var(--paper)}
 
 /* рівень і тип завдань */
+.sub{margin-bottom:16px}
+.settings{padding:0 20px}
+.settings summary{display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:48px; padding:8px 0; color:var(--text); font-weight:500; list-style:none}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary b{color:var(--ink); font-weight:600; border-bottom:2px solid var(--red)}
+.settings[open]{padding-bottom:20px}
+.settings[open] summary{margin-bottom:8px}
+@media (max-width:640px){
+  h1{font-size:1.45rem; margin-top:0}
+  .panel{padding-inline:16px}
+  .settings summary{font-size:.95rem}
+}
 .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 .row+.row{margin-top:12px}
 .row .lab{color:var(--muted); font-size:.95rem; margin-right:6px; min-width:4.6rem}
-.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer; transition:background .15s,border-color .15s}
+.chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; min-height:44px; padding:7px 17px; cursor:pointer; transition:background .15s,border-color .15s}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
 .lvex{margin:12px 0 0; color:var(--muted); font-size:.95rem}

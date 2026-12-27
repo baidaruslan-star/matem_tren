@@ -1,6 +1,5 @@
 import { lazy, Suspense, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Header } from "./components/Header";
-import { NO_FILTERS } from "./lib/catalog";
 import { parseRoute, type Route } from "./lib/route";
 import { HomePage } from "./pages/HomePage";
 import { JoinPage } from "./pages/JoinPage";
@@ -9,6 +8,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { TestPage } from "./pages/TestPage";
 import { TrainerPage } from "./pages/TrainerPage";
 import { WelcomePage } from "./pages/WelcomePage";
+import { readFilters, saveFilters } from "./services/recent";
 
 // Кабінети потрібні лише вчителям, тож учні їхнього коду не завантажують.
 const TeacherPage = lazy(() => import("./pages/TeacherPage"));
@@ -46,9 +46,19 @@ const WIDE: Route["page"][] = ["teacher", "group", "owner", "owner-teacher", "me
 export function App() {
   const route = parseRoute(useHash());
   // Живуть тут, щоб не скидатися після повернення з тесту.
-  const [filters, setFilters] = useState(NO_FILTERS);
+  const [filters, setFilters] = useState(readFilters);
 
-  if (route.page === "home") return <HomePage filters={filters} onFilters={setFilters} />;
+  if (route.page === "home") {
+    return (
+      <HomePage
+        filters={filters}
+        onFilters={(next) => {
+          setFilters(next);
+          saveFilters(next);
+        }}
+      />
+    );
+  }
   return (
     <div className={`wrap${WIDE.includes(route.page) ? " wide" : ""}`}>
       <Header />

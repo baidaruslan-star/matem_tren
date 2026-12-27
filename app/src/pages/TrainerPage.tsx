@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { rememberRecent } from "../services/recent";
 import { loadTrainer } from "../services/trainers";
 import { TrainerView } from "../trainers/core/TrainerView";
 import { useLoaded } from "./useLoaded";
@@ -10,6 +11,11 @@ export function TrainerPage({ id }: { id: string }) {
   useEffect(() => {
     document.title = title;
   }, [title]);
+
+  const isLoaded = typeof trainer === "object";
+  useEffect(() => {
+    if (isLoaded) rememberRecent(`#/trainer/${id}`);
+  }, [isLoaded, id]);
 
   if (trainer === "loading") return <p role="status">Завантажую тренажер…</p>;
   if (trainer === "missing") return <p role="alert">Такого тренажера немає.</p>;

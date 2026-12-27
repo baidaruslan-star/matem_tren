@@ -1,14 +1,17 @@
 import { useEffect, type PointerEvent, type ReactNode } from "react";
 import catalog from "virtual:catalog";
 import { Header } from "../components/Header";
-import { filterCatalog, NO_FILTERS, type CatalogItem, type Filters } from "../lib/catalog";
+import { filterCatalog, gradeOfClass, type CatalogItem, type Filters } from "../lib/catalog";
 import { plural } from "../lib/scoring";
+import { useAuth } from "../services/auth";
+import { readDraft } from "../services/drafts";
+import { readRecent } from "../services/recent";
 import "../styles/home.css";
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11];
-const TRAINER_GRADES = GRADES.filter((g) => catalog.some((item) => item.trainer && item.grade === g));
 const SUBJECTS = ["Математика", "Алгебра", "Геометрія"] as const;
 const HUES: Record<number, number> = { 5: 195, 6: 160, 7: 45, 8: 15, 9: 340, 10: 270, 11: 230 };
+const TEST = "#/test/";
 const STEPS = [
   "Увійди через Google за посиланням від вчителя",
   "Розв’язуй завдання, поки йде таймер",
@@ -70,9 +73,55 @@ interface Props {
   onFilters: (filters: Filters) => void;
 }
 
+const Grid = ({ items }: { items: CatalogItem[] }) => (
+  <ul className="grid">
+    {items.map((item) => (
+      <li key={`${item.grade}-${item.trainer}-${item.href ?? item.title}`}><Card item={item} /></li>
+    ))}
+  </ul>
+);
+
+/** Останні теми, щоб повернутися до них одним дотиком. */
+function Recent() {
+  const auth = useAuth();
+  const items = readRecent().flatMap((href) => catalog.find((item) => item.href === href) ?? []);
+  if (!items.length) return null;
+  const isUnfinished = (href: string) =>
+    auth.status === "ready" && href.startsWith(TEST) && readDraft(auth.profile.id, href.slice(TEST.length)) !== null;
+  return (
+    <section className="recent" aria-labelledby="r-title">
+      <h2 id="r-title">Продовжити</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.href}>
+            <a href={item.href}>
+              <b>{item.title}</b>
+              <span>
+                {item.trainer ? "Тренажер" : "Тест"}, {item.grade} клас{isUnfinished(item.href!) && ". Не завершено"}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function HomePage({ filters, onFilters }: Props) {
-  const items = filterCatalog(catalog, filters);
+  const auth = useAuth();
+  const group = auth.status === "ready" ? auth.profile.group : null;
+  // Поки учень не обрав клас сам, беремо клас його групи.
+  const grade = filters.grade ?? (group && gradeOfClass(group.class_name));
+  const { query, trainers, subject } = filters;
+  const isSearch = query.trim() !== "";
+  const items = filterCatalog(catalog, { ...filters, grade });
+  const ready = items.filter((item) => item.href);
+  const soon = items.filter((item) => !item.href);
+  const subjects = SUBJECTS.filter((s) =>
+    catalog.some((item) => item.grade === grade && item.trainer === trainers && item.subject === s));
   const set = (change: Partial<Filters>) => onFilters({ ...filters, ...change });
+  const forms: [string, string, string] = isSearch ? ["тема", "теми", "тем"]
+    : trainers ? ["тренажер", "тренажери", "тренажерів"] : ["тест", "тести", "тестів"];
 
   useEffect(() => {
     document.title = "Тести з математики, 5–11 класи";
@@ -83,82 +132,85 @@ export function HomePage({ filters, onFilters }: Props) {
       <div className="wrap">
         <Header home />
       </div>
-      <section className="hero">
-        <div className="wrap">
-          <h1>Тести з математики для 5–11 класів</h1>
-          <p className="lead">
-            <span>Обери тему, розв’яжи завдання до кінця таймера, і результат одразу надійде вчителю.</span>
-          </p>
-          <button
-            className="btn"
-            type="button"
-            onClick={() => document.getElementById("tests")?.scrollIntoView({ behavior: "smooth" })}
-          >
-            Обрати тест
-          </button>
-        </div>
-      </section>
       <main className="wrap">
-        <ol className="steps">
-          {STEPS.map((step, i) => <li className="step" key={step}><b>{i + 1}</b><p>{step}</p></li>)}
-        </ol>
-        <section id="tests" aria-labelledby="t-title">
-          <h2 id="t-title">Усі тести</h2>
+        <h1>Тести й тренажери з математики</h1>
+        <Recent />
+        <section aria-labelledby="t-title">
+          <h2 id="t-title">{grade === null ? "Обери свій клас" : "Твій клас"}</h2>
+          <div className="grades" role="group" aria-label="Клас">
+            {GRADES.map((g) => (
+              <button
+                key={g}
+                type="button"
+                style={{ "--hue": HUES[g] } as React.CSSProperties}
+                aria-label={`${g} клас`}
+                aria-pressed={!isSearch && grade === g}
+                onClick={() => set({ grade: g, subject: null, query: "" })}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
           <div className="tools">
             <input
               className="search"
               type="search"
-              placeholder="Знайти тему, наприклад «степінь»"
-              aria-label="Пошук тесту за темою"
+              placeholder="Або знайди тему: степінь"
+              aria-label="Пошук теми в усіх класах"
               autoComplete="off"
-              value={filters.query}
+              value={query}
               onChange={(e) => set({ query: e.target.value })}
             />
-            <div className="row" role="group" aria-label="Клас">
-              <span className="lab">Клас</span>
-              <Chip active={filters.grade === null} onClick={() => set({ grade: null, trainers: false })}>Усі</Chip>
-              {GRADES.map((g) => (
-                <Chip
-                  key={g}
-                  active={filters.grade === g && !filters.trainers}
-                  onClick={() => set({ grade: g, trainers: false })}
-                >
-                  {g} клас
-                </Chip>
-              ))}
-              {TRAINER_GRADES.map((g) => (
-                <Chip
-                  key={`trainer-${g}`}
-                  active={filters.grade === g && filters.trainers}
-                  onClick={() => set({ grade: g, trainers: true })}
-                >
-                  Тренажери {g} клас
-                </Chip>
-              ))}
-            </div>
-            <div className="row" role="group" aria-label="Предмет">
-              <span className="lab">Предмет</span>
-              <Chip active={filters.subject === null} onClick={() => set({ subject: null })}>Усі</Chip>
-              {SUBJECTS.map((s) => (
-                <Chip key={s} active={filters.subject === s} onClick={() => set({ subject: s })}>{s}</Chip>
-              ))}
-            </div>
+            {!isSearch && grade !== null && (
+              <div className="switch" role="group" aria-label="Що показати">
+                <button type="button" aria-pressed={!trainers} onClick={() => set({ trainers: false, subject: null })}>Тести</button>
+                <button type="button" aria-pressed={trainers} onClick={() => set({ trainers: true, subject: null })}>Тренажери</button>
+              </div>
+            )}
+            {!isSearch && subjects.length > 1 && (
+              <div className="row" role="group" aria-label="Предмет">
+                <Chip active={subject === null} onClick={() => set({ subject: null })}>Усі</Chip>
+                {subjects.map((s) => (
+                  <Chip key={s} active={subject === s} onClick={() => set({ subject: s })}>{s}</Chip>
+                ))}
+              </div>
+            )}
           </div>
+          {!isSearch && grade !== null && (
+            <p className="hint kind">
+              {trainers ? "Без таймера й оцінки: тренажер підкаже й пояснить помилку." : "На час, 12 балів. Результат отримає вчитель."}
+            </p>
+          )}
           <p className="count" aria-live="polite">
-            {items.length > 0 && `Знайдено: ${items.length} ${plural(items.length, ["тест", "тести", "тестів"])}`}
+            {ready.length > 0 && `${isSearch ? "Знайдено в усіх класах: " : ""}${ready.length} ${plural(ready.length, forms)}`}
           </p>
-          {items.length > 0 ? (
-            <ul className="grid">
-              {items.map((item) => (
-                <li key={`${item.grade}-${item.trainer}-${item.href ?? item.title}`}><Card item={item} /></li>
-              ))}
-            </ul>
-          ) : (
+          {ready.length > 0 && <Grid items={ready} />}
+          {isSearch && !items.length && (
             <div className="empty">
-              <p>За цим запитом тестів немає. Спробуй іншу тему чи клас.</p>
-              <button className="chip" type="button" onClick={() => onFilters(NO_FILTERS)}>Скинути фільтри</button>
+              <p>Такої теми немає. Спробуй інше слово.</p>
+              <button className="chip" type="button" onClick={() => set({ query: "" })}>Очистити пошук</button>
             </div>
           )}
+          {!isSearch && grade !== null && !ready.length && (
+            <div className="empty">
+              <p>{trainers ? "Тренажерів" : "Тестів"} тут ще немає.</p>
+              <button className="chip" type="button" onClick={() => set({ trainers: !trainers, subject: null })}>
+                {trainers ? "Показати тести" : "Показати тренажери"}
+              </button>
+            </div>
+          )}
+          {soon.length > 0 && (
+            <details key={`${grade}-${trainers}`}>
+              <summary>Скоро буде ({soon.length})</summary>
+              <Grid items={soon} />
+            </details>
+          )}
+        </section>
+        <section aria-labelledby="h-title">
+          <h2 id="h-title">Як пройти тест</h2>
+          <ol className="steps">
+            {STEPS.map((step, i) => <li className="step" key={step}><b>{i + 1}</b><p>{step}</p></li>)}
+          </ol>
         </section>
       </main>
       <footer className="footer">

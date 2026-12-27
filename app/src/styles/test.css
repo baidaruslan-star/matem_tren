@@ -8,6 +8,7 @@
   --card:#162244; --line:#2c3b66; --on-ink:#0e1630; --ok:#16452b; --ok-b:#4cc57a; --bad:#5a1f27; --bad-b:#ff7b83;
 }
 *{box-sizing:border-box}
+::placeholder{color:var(--muted); opacity:1}
 body{margin:0; font:400 1.0625rem/1.55 var(--body); color:var(--text); background-color:var(--paper);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:28px 28px}
@@ -17,7 +18,7 @@ body::before{content:""; position:fixed; inset:0 auto 0 56px; width:2px; backgro
 .wrap{max-width:820px; margin:0 auto; padding:0 20px}
 .top{display:flex; justify-content:space-between; align-items:center; padding:20px 0}
 .back{color:var(--ink); font-weight:600; text-decoration:none; border-bottom:2px solid var(--red)}
-.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
+.theme{border:1.5px solid var(--ink); background:var(--card); color:var(--ink); border-radius:999px; min-height:44px; padding:8px 16px; font:500 .9rem var(--body); cursor:pointer}
 h1{font:700 clamp(1.9rem,5vw,3rem)/1.1 var(--display); letter-spacing:-.03em; color:var(--ink); margin:12px 0 8px}
 .sub{color:var(--muted); margin:0 0 28px}
 .panel{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:24px}
@@ -35,12 +36,20 @@ input[type=text]:focus,select:focus{border-color:var(--ink)}
 .timer b{font:700 1.5rem var(--display); color:var(--ink); font-variant-numeric:tabular-nums}
 .timer.low b{color:var(--red)}
 .timer span{color:var(--muted); font-size:.95rem}
+.timer>span:first-child b{font-size:1.1rem}
+.timer.low>span:first-child b{color:var(--ink)}
+.timer .clock{display:flex; align-items:center; gap:8px}
+@media (max-width:420px){.timer .clock span{display:none}}
+.timer progress{position:absolute; inset:auto 0 -2px 0; width:100%; height:4px; appearance:none; border:0; background:var(--line)}
+.timer progress::-webkit-progress-bar{background:var(--line)}
+.timer progress::-webkit-progress-value{background:var(--ok-b); transition:width .25s}
+.timer progress::-moz-progress-bar{background:var(--ok-b)}
 .part{font:600 1.1rem var(--body); color:var(--ink); margin:30px 0 12px; padding-bottom:6px; border-bottom:1.5px dashed var(--line)}
 .q{background:var(--card); border:2px solid var(--line); border-radius:6px 16px 6px 16px; padding:18px; margin-bottom:14px; display:flex; gap:16px; align-items:flex-start; transition:background .25s,border-color .25s}
 .num{flex:none; width:44px; height:44px; display:grid; place-items:center; font:700 1.2rem var(--display); color:var(--ink); border:2px solid var(--ink); border-radius:4px}
 .body{flex:1; min-width:0}
 .body p{margin:0 0 10px; font-weight:500}
-.opt{display:flex; gap:10px; align-items:center; padding:8px 12px; border:1.5px solid var(--line); border-radius:8px; margin-bottom:6px; cursor:pointer; background:var(--paper)}
+.opt{display:flex; gap:10px; align-items:center; min-height:44px; padding:8px 12px; border:1.5px solid var(--line); border-radius:8px; margin-bottom:6px; cursor:pointer; background:var(--paper)}
 .opt:hover{border-color:var(--ink)}
 .opt input{accent-color:var(--ink); width:18px; height:18px}
 .mrow{display:flex; gap:12px; align-items:center; padding:10px 12px; border:2px solid transparent; border-radius:8px; margin-bottom:6px; flex-wrap:wrap}
@@ -75,3 +84,17 @@ sup{vertical-align:super}
 .sys>svg{position:absolute; left:0; top:0; width:11px; height:100%; overflow:visible; fill:none; stroke:currentColor}
 .sys>span{display:block; padding:2px 0}
 .btn.ghost{border:2px solid var(--ink); box-shadow:none; text-decoration:none}
+
+/* правильні відповіді після перевірки */
+.opt.right{border:2px solid var(--ok-b)}
+.opt.right{flex-wrap:wrap}
+.opt.right>span{flex:1 1 0; min-width:0}
+.opt small{flex:1 0 100%; padding-left:28px; font-weight:600}
+.body .correct{margin:10px 0 0; font-weight:400}
+.links{display:inline-flex; flex-wrap:wrap; gap:8px}
+.links button{min-width:44px; min-height:44px; font:700 1.05rem var(--display); color:var(--ink); background:var(--card); border:2px solid var(--ink); border-radius:4px; cursor:pointer}
+.links button:hover{background:var(--paper)}
+.confirm{margin:22px 0 60px; border-color:var(--red)}
+.review{margin:16px 0}
+.review p{margin-bottom:10px}
+.opt:has(:checked:disabled):not(.right){border:2px solid var(--bad-b)}

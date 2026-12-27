@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useState, type MouseEvent, type ReactNode } from "react";
 import { Formula } from "../../components/Formula";
+import { DAILY_GOAL, solvedXp } from "../../lib/game";
+import { useGame } from "../../services/game";
 import { AnswerBox, Keypad } from "./AnswerBox";
 import { fromKeyboard } from "./input";
 import { SolutionLines } from "./solution";
@@ -47,8 +49,14 @@ function ResetButton({ onReset }: { onReset: () => void }) {
   );
 }
 
-export function TrainerView({ trainer }: { trainer: Trainer }) {
-  const { progress, round, session, answer, isWaiting, ...actions } = useTrainer(trainer);
+export function TrainerView({ id, trainer }: { id: string; trainer: Trainer }) {
+  const { summary, solved } = useGame();
+  const [gain, setGain] = useState({ n: 0, xp: 0 });
+  const { progress, round, session, answer, isWaiting, ...actions } = useTrainer(trainer, (task) => {
+    const event = { trainer: id, ...task };
+    solved(event);
+    setGain({ n: gain.n + 1, xp: solvedXp(event) });
+  });
   const { task, solving } = round;
   const topic = task.topic ? trainer.topics?.[task.topic] : undefined;
 
@@ -113,6 +121,8 @@ export function TrainerView({ trainer }: { trainer: Trainer }) {
       <section className="panel" aria-label="Завдання">
         <div className="pills">
           <span className="pill">Серія: <b>{session.streak}</b></span>
+          {summary && gain.n > 0 && <span className="gain" key={gain.n}>+{gain.xp} досвіду</span>}
+          {summary && <span className="pill">Сьогодні: <b>{summary.today}</b> з {DAILY_GOAL}</span>}
           {solving?.step && <span className="pill">Крок {solving.number} з {task.steps!.total}</span>}
         </div>
         <div className="prompt"><Formula>{task.prompt}</Formula></div>

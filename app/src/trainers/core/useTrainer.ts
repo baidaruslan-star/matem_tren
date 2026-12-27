@@ -65,7 +65,15 @@ function read(trainer: Trainer): Progress {
   return parseProgress(json, trainer.modes.map((m) => m.id), trainer.defaultMode);
 }
 
-export function useTrainer(trainer: Trainer) {
+export interface SolvedTask {
+  level: Level;
+  /** З першого разу й без підказок */
+  clean: boolean;
+  /** Поточна серія разом із цим завданням */
+  series: number;
+}
+
+export function useTrainer(trainer: Trainer, onSolved: (task: SolvedTask) => void) {
   const [progress, setProgress] = useState(() => read(trainer));
   const [round, setRound] = useState(() => newRound(trainer.generate(progress.level, progress.mode), progress.way !== "ans"));
   const [session, setSession] = useState({ ok: 0, bad: 0, streak: 0 });
@@ -96,6 +104,11 @@ export function useTrainer(trainer: Trainer) {
     if (!helped) setSession({ ok: session.ok + (right ? 1 : 0), bad: session.bad + (right ? 0 : 1), streak });
     save(recordAnswer(progress, right, helped, streak, round.task.record));
   }
+  /** Завдання доведено до правильної відповіді, хай і не з першого разу. */
+  function solved() {
+    const clean = !round.mistakes && !round.helped;
+    onSolved({ level: progress.level, clean, series: clean ? session.streak + 1 : 0 });
+  }
   function praise(): string {
     if (round.mistakes) return "Правильно! Наступне спробуй без помилок і підказок";
     if (round.helped) return "Правильно! Наступне — вже без підказки";
@@ -111,6 +124,7 @@ export function useTrainer(trainer: Trainer) {
       return;
     }
     record(true);
+    solved();
     setRound({
       ...round,
       solving: done,
@@ -147,6 +161,7 @@ export function useTrainer(trainer: Trainer) {
     }
     const right = verdict.result === "right";
     record(right);
+    if (right) solved();
     const mistakes = round.mistakes + (right ? 0 : 1);
     const { attempts = 1 } = trainer;
     if (!right && mistakes < attempts && round.task.answer.type !== "choice") {

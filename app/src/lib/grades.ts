@@ -46,3 +46,10 @@ export function buildMatrix(students: Student[], attempts: AttemptRow[]): Matrix
     })),
   };
 }
+
+/** Найкращий бал за кожен тест */
+export function bestScores(attempts: Pick<AttemptRow, "test_id" | "score">[]): Map<string, number> {
+  const best = new Map<string, number>();
+  for (const a of attempts) best.set(a.test_id, Math.max(best.get(a.test_id) ?? 0, a.score));
+  return best;
+}

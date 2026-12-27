@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { AttemptsTable } from "../components/AttemptsTable";
+import { GamePanel } from "../components/GamePanel";
 import { Gate, JoinByCode, useAction } from "../components/Gate";
 import { fullName } from "../lib/people";
 import { useAuth, type Profile } from "../services/auth";
+import { removeGame } from "../services/game";
 import { myAttempts } from "../services/groups";
 import { call } from "../services/supabase";
 import { useLoaded } from "./useLoaded";
 
 function DeleteAccount() {
-  const { signOut } = useAuth();
+  const auth = useAuth();
   const [asked, setAsked] = useState(false);
   const { busy, error, run } = useAction();
   if (!asked) return <button className="link" type="button" onClick={() => setAsked(true)}>Видалити акаунт</button>;
@@ -22,7 +24,8 @@ function DeleteAccount() {
           disabled={busy}
           onClick={() => void run(async () => {
             await call("delete_my_account");
-            await signOut();
+            if (auth.status === "ready") removeGame(auth.profile.id);
+            await auth.signOut();
           })}
         >
           Видалити назавжди
@@ -59,6 +62,8 @@ export function MePage() {
   return (
     <main>
       <h1>Мої результати</h1>
+      <GamePanel />
+      <h2 className="part">Тести</h2>
       <Gate reason="Увійди, щоб побачити свої результати.">{(profile) => <Results key={profile.id} profile={profile} />}</Gate>
     </main>
   );

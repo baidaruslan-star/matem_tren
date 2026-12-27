@@ -91,9 +91,7 @@ function Grid({ items }: { items: CatalogItem[] }) {
         <li key={`${item.grade}-${item.trainer}-${item.href ?? item.title}`}>
           <Card item={item} />
           {isTeacher && item.href && (
-            <CopyButton text={siteLink(item.href)} label={`Скопіювати посилання: ${item.trainer ? "тренажер" : "тест"} «${item.title}»`}>
-              Скопіювати посилання
-            </CopyButton>
+            <CopyButton text={siteLink(item.href)} label={`Скопіювати посилання: ${item.trainer ? "тренажер" : "тест"} «${item.title}»`} />
           )}
         </li>
       ))}

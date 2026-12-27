@@ -1,7 +1,7 @@
 import qrcode from "qrcode-generator";
 
-/** Посилання на банку monobank: https://send.monobank.ua/jar/… Поки порожнє, блоку підтримки на сайті немає. */
-export const SUPPORT_URL: string = "";
+/** Посилання на банку monobank: https://send.monobank.ua/jar/… Якщо порожнє, блоку підтримки на сайті немає. */
+export const SUPPORT_URL: string = "https://send.monobank.ua/jar/2WH7ZAsECp";
 
 /** Розмір QR-коду в клітинках і контур темних клітинок для <path>. */
 export function qrPath(text: string): { size: number; path: string } {

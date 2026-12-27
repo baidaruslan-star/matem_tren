@@ -2,7 +2,8 @@ import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
 import { formatClock } from "../lib/format";
 import { checkTest, pluralPoints, type Answer } from "../lib/scoring";
 import type { MathTest, Task } from "../lib/testSchema";
-import { submitResult, type Student, type SubmitStatus } from "../services/results";
+import type { Profile } from "../services/auth";
+import { submitResult, type Attempt, type SubmitStatus } from "../services/results";
 import { TaskCard } from "./TaskCard";
 
 const PARTS: Record<Task["type"], string> = {
@@ -11,29 +12,30 @@ const PARTS: Record<Task["type"], string> = {
   open: "Впиши відповідь",
 };
 
-const STATUS: Record<SubmitStatus | "sending", string> = {
+const STATUS: Record<SubmitStatus | "sending" | "preview", string> = {
   sending: "Надсилаю результат…",
-  sent: "Результат надіслано вчителю.",
-  failed: "Не вдалося надіслати результат. Перевір інтернет і зроби знімок екрана для вчителя.",
-  "no-endpoint": "Результат не надіслано: для цього класу не вказано адресу скрипта.",
-  dev: "Режим розробки: результат не надсилається.",
+  sent: "Вчитель отримав результат.",
+  failed: "Не вдалося надіслати результат. Він збережений у цьому браузері: перевір інтернет і надішли ще раз.",
+  rejected: "Сервер не прийняв результат. Зроби знімок екрана й покажи вчителю.",
+  preview: "Ти вчитель, тому результат не збережено.",
 };
 
 interface Props {
+  id: string;
   test: MathTest;
-  student: Student;
-  attempt: number;
+  profile: Profile;
   onRestart: () => void;
 }
 
 /** Одна спроба. Для нової спроби компонент створюється заново (key={attempt}). */
-export function Quiz({ test, student, attempt, onRestart }: Props) {
+export function Quiz({ id: testId, test, profile, onRestart }: Props) {
   const maxSeconds = test.minutes * 60;
   const [start] = useState(() => new Date());
   const [left, setLeft] = useState(maxSeconds);
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const [result, setResult] = useState<{ points: number[][]; auto: boolean } | null>(null);
-  const [status, setStatus] = useState<SubmitStatus | "sending">("sending");
+  const [result, setResult] = useState<{ points: number[][]; auto: boolean; attempt: Attempt } | null>(null);
+  const [status, setStatus] = useState<SubmitStatus | "sending" | "preview">("sending")
+  const [attemptId] = useState(() => crypto.randomUUID());
   const resultRef = useRef<HTMLDivElement>(null);
   const finishedRef = useRef(false);
   const finished = result !== null;
@@ -42,10 +44,24 @@ export function Quiz({ test, student, attempt, onRestart }: Props) {
     if (finishedRef.current) return;
     finishedRef.current = true;
     const points = checkTest(test, answers);
-    setResult({ points, auto });
-    void submitResult(test.grade, {
-      student, topic: test.topic ?? test.title, attempt, start, end: new Date(), maxSeconds, points: points.flat(),
-    }).then(setStatus);
+    const end = new Date();
+    const attempt: Attempt = {
+      id: attemptId,
+      testId,
+      topic: test.topic ?? test.title,
+      grade: test.grade,
+      points: points.flat(),
+      seconds: Math.min(maxSeconds, Math.max(0, Math.round((end.getTime() - start.getTime()) / 1000))),
+      finishedAt: end.toISOString(),
+    };
+    setResult({ points, auto, attempt });
+    send(attempt);
+  }
+
+  function send(attempt: Attempt) {
+    if (profile.role === "teacher") return setStatus("preview");
+    setStatus("sending");
+    void submitResult(profile.id, attempt).then(setStatus);
   }
 
   const tick = useEffectEvent(() => {
@@ -110,6 +126,9 @@ export function Quiz({ test, student, attempt, onRestart }: Props) {
           </p>
           <p role="status">{STATUS[status]}</p>
           <div className="actions">
+            {status === "failed" && (
+              <button className="btn" type="button" onClick={() => send(result.attempt)}>Надіслати ще раз</button>
+            )}
             <button className="btn ghost" type="button" onClick={onRestart}>Пройти ще раз</button>
             <a className="btn ghost" href="#/">На головну</a>
           </div>

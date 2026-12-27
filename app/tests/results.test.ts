@@ -1,38 +1,57 @@
-import { afterEach, expect, it, vi } from "vitest";
-import { buildPayload, submitResult } from "../src/services/results";
+import { beforeEach, expect, it, vi } from "vitest";
+
+const { rpc, session } = vi.hoisted(() => ({ rpc: vi.fn(), session: { userId: "u1" } }));
+vi.mock("@supabase/supabase-js", () => ({
+  createClient: () => ({
+    rpc,
+    auth: { getSession: async () => ({ data: { session: { user: { id: session.userId } } } }) },
+  }),
+}));
+vi.stubEnv("VITE_SUPABASE_URL", "https://x.test");
+vi.stubEnv("VITE_SUPABASE_KEY", "key");
+const { flushPending, readPending, submitResult } = await import("../src/services/results");
 
 const attempt = {
-  student: { surname: " Тестовий ", name: "Учень", cls: "8-А" },
-  topic: "Тема",
-  attempt: 2,
-  start: new Date(2026, 0, 5, 9, 3, 7),
-  end: new Date(2026, 0, 5, 9, 13, 12),
-  maxSeconds: 2100,
-  points: [1, 0, 1],
+  id: "a1", testId: "8/tema", topic: "Тема", grade: 8, points: [1, 0], seconds: 60, finishedAt: "2026-01-05T09:00:00Z",
 };
+const ok = { data: null, error: null };
+const offline = { data: null, error: { message: "TypeError: Failed to fetch" } };
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.unstubAllGlobals();
-});
-
-it("формат для скрипта вчителя", () => {
-  expect(buildPayload(attempt)).toEqual({
-    start: "05.01.2026 09:03:07", end: "05.01.2026 09:13:12", duration: "10:05",
-    surname: "Тестовий", name: "Учень", cls: "8-А", topic: "Тема",
-    attempt: 2, score: 2, grade: 2, tasks: [1, 0, 1],
+beforeEach(() => {
+  const store = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => store.set(k, v),
+    removeItem: (k: string) => store.delete(k),
   });
+  rpc.mockReset();
+  session.userId = "u1";
 });
-it("тривалість не перевищує ліміт", () => {
-  expect(buildPayload({ ...attempt, maxSeconds: 60 }).duration).toBe("01:00");
+
+it("надіслана спроба не лишається в браузері", async () => {
+  rpc.mockResolvedValue(ok);
+  expect(await submitResult("u1", attempt)).toBe("sent");
+  expect(rpc).toHaveBeenCalledWith("submit_attempt", expect.objectContaining({ p_id: "a1", p_points: [1, 0], p_duration_s: 60 }));
+  expect(readPending("u1")).toEqual([]);
 });
-it("надсилання: розробка, помилка мережі, невідомий клас", async () => {
-  const fetchMock = vi.fn().mockRejectedValue(new TypeError("offline"));
-  vi.stubGlobal("fetch", fetchMock);
-  vi.stubEnv("DEV", true);
-  expect(await submitResult(8, attempt)).toBe("dev");
-  expect(fetchMock).not.toHaveBeenCalled();
-  vi.stubEnv("DEV", false);
-  expect(await submitResult(8, attempt)).toBe("failed");
-  expect(await submitResult(10, attempt)).toBe("no-endpoint");
+it("без інтернету спроба чекає й надсилається пізніше", async () => {
+  rpc.mockResolvedValue(offline);
+  expect(await submitResult("u1", attempt)).toBe("failed");
+  expect(await submitResult("u1", attempt)).toBe("failed");
+  expect(readPending("u1")).toEqual([attempt]);
+  rpc.mockResolvedValue(ok);
+  await flushPending("u1");
+  expect(readPending("u1")).toEqual([]);
+});
+it("відхилену сервером спробу більше не надсилаємо", async () => {
+  rpc.mockResolvedValue({ data: null, error: { message: "no_group" } });
+  expect(await submitResult("u1", attempt)).toBe("rejected");
+  expect(readPending("u1")).toEqual([]);
+});
+it("спроба не надсилається під акаунтом іншого учня", async () => {
+  session.userId = "u2";
+  expect(await submitResult("u1", attempt)).toBe("failed");
+  expect(rpc).not.toHaveBeenCalled();
+  expect(readPending("u1")).toEqual([attempt]);
+  expect(readPending("u2")).toEqual([]);
 });

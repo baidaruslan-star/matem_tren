@@ -1,0 +1,62 @@
+/* Вхід, кабінети вчителя та власника. */
+.top{flex-wrap:wrap; gap:12px}
+.account{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-left:auto}
+.wrap.wide{max-width:1120px}
+.wide main{padding-bottom:60px}
+main a:not(.btn):not(.card){color:var(--ink)}
+.stack{display:grid; gap:14px}
+.stack p,.stack .part{margin:0}
+.fields.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.fields.two{grid-template-columns:1fr}}
+.btn.sm{padding:8px 14px; font-size:.95rem; box-shadow:none}
+.link-btn{display:inline-block; text-decoration:none}
+.hint{color:var(--muted); font-size:.92rem; margin:0}
+.warn{border-left:4px solid var(--red); padding:4px 0 4px 14px}
+.warn p,p.warn{margin:0 0 10px}
+.inline{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.inline input{flex:1 1 200px; width:auto}
+.grow{flex:1 1 200px}
+main .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+main .chip{font:500 .95rem var(--body); color:var(--text); background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:7px 15px; cursor:pointer}
+main .chip:hover{border-color:var(--ink)}
+main .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
+main .link{background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font:400 .9rem var(--body); padding:10px 0}
+.tabs{margin:24px 0 16px}
+.groups{list-style:none; margin:0 0 20px; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:16px}
+.group{display:flex; flex-direction:column; justify-content:space-between; gap:14px}
+.group h3{font:700 1.4rem var(--display); margin:0}
+.group p{margin:4px 0 0}
+details summary{cursor:pointer; color:var(--muted); padding:16px 0}
+.join-link{overflow-wrap:anywhere; background:var(--paper); border:1.5px solid var(--line); border-radius:8px; padding:7px 12px; font-size:.92rem}
+.bar-row{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin:0 0 14px}
+.bar-row input{max-width:360px; background:var(--card)}
+.people{list-style:none; margin:0 0 16px; padding:0 20px; background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px}
+.people li{padding:12px 0}
+.people li+li{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto; background:var(--card); border:1.5px solid var(--line); border-radius:6px; margin-bottom:16px}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{padding:10px 14px; text-align:left; vertical-align:top}
+thead th{color:var(--muted); font-weight:500; font-size:.88rem; border-bottom:1.5px solid var(--line); vertical-align:bottom}
+tbody tr+tr>*{border-top:1px solid var(--line)}
+tbody th{font-weight:600; min-width:150px}
+tbody th small{display:block; font-weight:400; color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums; white-space:nowrap}
+.matrix th:first-child{position:sticky; left:0; background:var(--card); border-right:1.5px solid var(--line)}
+.matrix thead th:not(:first-child){min-width:120px; max-width:180px}
+.dots{display:inline-flex; gap:3px; padding-top:6px}
+.dots i{width:9px; height:9px; border-radius:50%; border:1.5px solid var(--bad-b)}
+.dots i.y{background:var(--ok-b); border-color:var(--ok-b)}
+.totals{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px; margin:0 0 26px}
+.totals div{background:var(--card); border:1.5px solid var(--line); border-radius:6px 16px 6px 16px; padding:14px 18px}
+.totals dt{color:var(--muted); font-size:.92rem}
+.totals dd{margin:0; font:700 1.8rem var(--display); color:var(--ink)}
+.text .panel{margin-bottom:60px}
+.panel>.part:first-child{margin-top:0}
+.err:empty{min-height:0; margin:0}
+main>h1+.groups,main>h1+section,main>h1+.totals{margin-top:24px}
+td:has(>a){min-width:230px}
+@media (max-width:560px){
+  .account{gap:8px 10px}
+  .account .back,.account .theme{font-size:.85rem}
+  .account .theme{padding:6px 11px}
+}

@@ -1,6 +1,6 @@
 import { useEffect, type PointerEvent, type ReactNode } from "react";
 import catalog from "virtual:catalog";
-import { ThemeButton } from "../components/ThemeButton";
+import { Header } from "../components/Header";
 import { filterCatalog, NO_FILTERS, type CatalogItem, type Filters } from "../lib/catalog";
 import { plural } from "../lib/scoring";
 import "../styles/home.css";
@@ -10,7 +10,7 @@ const TRAINER_GRADES = GRADES.filter((g) => catalog.some((item) => item.trainer 
 const SUBJECTS = ["Математика", "Алгебра", "Геометрія"] as const;
 const HUES: Record<number, number> = { 5: 195, 6: 160, 7: 45, 8: 15, 9: 340, 10: 270, 11: 230 };
 const STEPS = [
-  "Введи прізвище, ім’я та клас",
+  "Увійди через Google за посиланням від вчителя",
   "Розв’язуй завдання, поки йде таймер",
   "Натисни «Завершити», щоб надіслати результат",
 ];
@@ -81,10 +81,7 @@ export function HomePage({ filters, onFilters }: Props) {
   return (
     <div className="home">
       <div className="wrap">
-        <header className="top">
-          <a className="logo" href="#/">Мате<i>ма</i>тика</a>
-          <ThemeButton />
-        </header>
+        <Header home />
       </div>
       <section className="hero">
         <div className="wrap">
@@ -165,7 +162,10 @@ export function HomePage({ filters, onFilters }: Props) {
         </section>
       </main>
       <footer className="footer">
-        <div className="wrap">Сайт вчителя математики Байди Руслана Петровича</div>
+        <div className="wrap">
+          Сайт вчителя математики Байди Руслана Петровича. <a href="#/welcome">Вчителям: створити групу</a>{" "}
+          <a href="#/privacy">Які дані ми зберігаємо</a>
+        </div>
       </footer>
     </div>
   );

@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import { FiguresContext, Formula } from "../components/Formula";
+import { Gate, JoinByCode } from "../components/Gate";
 import { Quiz } from "../components/Quiz";
 import { StartForm } from "../components/StartForm";
+import { fullName } from "../lib/people";
+import type { Profile } from "../services/auth";
 import { loadTest } from "../services/tests";
 import { useLoaded } from "./useLoaded";
 
 export function TestPage({ id }: { id: string }) {
   const state = useLoaded(() => loadTest(id));
-  const [student, setStudent] = useState({ surname: "", name: "", cls: "" });
   const [attempt, setAttempt] = useState(0);
-  const [running, setRunning] = useState(false);
+  // Хто почав тест. Поки тест триває, вихід в іншій вкладці його не перериває.
+  const [running, setRunning] = useState<Profile | null>(null);
 
   const title = typeof state === "object" ? `${state.test.title}, ${state.test.grade} клас` : "Тести з математики";
   useEffect(() => {
@@ -32,21 +35,32 @@ export function TestPage({ id }: { id: string }) {
         {running ? (
           <Quiz
             key={attempt}
+            id={id}
             test={test}
-            student={student}
-            attempt={attempt}
-            onRestart={() => setRunning(false)}
+            profile={running}
+            onRestart={() => setRunning(null)}
           />
         ) : (
-          <StartForm
-            test={test}
-            student={student}
-            onStudent={setStudent}
-            onStart={() => {
-              setAttempt((n) => n + 1);
-              setRunning(true);
-            }}
-          />
+          <Gate reason="Увійди, щоб пройти тест: результат побачиш ти і твій вчитель.">
+            {(profile) =>
+              profile.role === "student" && !profile.group ? (
+                <div className="panel"><JoinByCode /></div>
+              ) : (
+                <StartForm
+                  test={test}
+                  note={
+                    profile.group
+                      ? `${fullName(profile)}, ${profile.group.class_name}. Результат отримає ${profile.group.teacher}.`
+                      : "Ти проходиш тест як вчитель: результат не збережеться."
+                  }
+                  onStart={() => {
+                    setAttempt((n) => n + 1);
+                    setRunning(profile);
+                  }}
+                />
+              )
+            }
+          </Gate>
         )}
       </FiguresContext>
     </main>

@@ -21,8 +21,12 @@ export function useAction() {
   return { busy, error, run };
 }
 
-/** label — назва для читача екрана, коли на сторінці багато однакових кнопок */
-export function CopyButton({ text, label, children }: { text: string; label?: string; children: ReactNode }) {
+const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const LINK = "M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7";
+const CHECK = "M5 12.5l4.5 4.5L19 7";
+
+/** Без children — кнопка-значок; тоді label пояснює, що вона копіює */
+export function CopyButton({ text, label, children }: { text: string; label?: string; children?: ReactNode }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   async function copy() {
     try {
@@ -35,8 +39,14 @@ export function CopyButton({ text, label, children }: { text: string; label?: st
   }
   return (
     <>
-      <button className="btn ghost sm" type="button" aria-label={state === "copied" ? undefined : label} onClick={() => void copy()}>
-        {state === "copied" ? "Скопійовано" : children}
+      <button
+        className={children ? "btn ghost sm" : `copy-icon${state === "copied" ? " done" : ""}`}
+        type="button"
+        aria-label={state === "copied" ? "Скопійовано" : label}
+        title={children ? undefined : "Скопіювати посилання"}
+        onClick={() => void copy()}
+      >
+        {children ? (state === "copied" ? "Скопійовано" : children) : <Icon d={state === "copied" ? CHECK : LINK} />}
       </button>
       {state === "failed" && <span className="hint">Скопіюй сам: {text}</span>}
     </>

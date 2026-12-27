@@ -1,12 +1,14 @@
 import { useEffect, type PointerEvent, type ReactNode } from "react";
 import catalog from "virtual:catalog";
 import { GameStrip } from "../components/GamePanel";
+import { CopyButton } from "../components/Gate";
 import { Header } from "../components/Header";
 import { Stars } from "../components/Stars";
 import { filterCatalog, gradeOfClass, type CatalogItem, type Filters } from "../lib/catalog";
 import { plural } from "../lib/scoring";
-import { useAuth } from "../services/auth";
+import { useAuth, type Auth } from "../services/auth";
 import { readDraft } from "../services/drafts";
+import { siteLink } from "../services/groups";
 import { useGame } from "../services/game";
 import { readRecent } from "../services/recent";
 import "../styles/home.css";
@@ -78,13 +80,26 @@ interface Props {
   onFilters: (filters: Filters) => void;
 }
 
-const Grid = ({ items }: { items: CatalogItem[] }) => (
-  <ul className="grid">
-    {items.map((item) => (
-      <li key={`${item.grade}-${item.trainer}-${item.href ?? item.title}`}><Card item={item} /></li>
-    ))}
-  </ul>
-);
+const isTeacherAccount = (auth: Auth) => auth.status === "ready" && auth.profile.role === "teacher";
+
+function Grid({ items }: { items: CatalogItem[] }) {
+  const auth = useAuth();
+  const isTeacher = isTeacherAccount(auth);
+  return (
+    <ul className="grid">
+      {items.map((item) => (
+        <li key={`${item.grade}-${item.trainer}-${item.href ?? item.title}`}>
+          <Card item={item} />
+          {isTeacher && item.href && (
+            <CopyButton text={siteLink(item.href)} label={`Скопіювати посилання: ${item.trainer ? "тренажер" : "тест"} «${item.title}»`}>
+              Скопіювати посилання
+            </CopyButton>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** Останні теми, щоб повернутися до них одним дотиком. */
 function Recent() {
@@ -115,6 +130,7 @@ function Recent() {
 export function HomePage({ filters, onFilters }: Props) {
   const auth = useAuth();
   const { summary } = useGame();
+  const isTeacher = isTeacherAccount(auth);
   const group = auth.status === "ready" ? auth.profile.group : null;
   // Поки учень не обрав клас сам, беремо клас його групи.
   const grade = filters.grade ?? (group && gradeOfClass(group.class_name));
@@ -148,7 +164,7 @@ export function HomePage({ filters, onFilters }: Props) {
         )}
         <Recent />
         <section aria-labelledby="t-title">
-          <h2 id="t-title">{grade === null ? "Обери свій клас" : "Твій клас"}</h2>
+          <h2 id="t-title">{isTeacher ? "Клас" : grade === null ? "Обери свій клас" : "Твій клас"}</h2>
           <div className="grades" role="group" aria-label="Клас">
             {GRADES.map((g) => (
               <button

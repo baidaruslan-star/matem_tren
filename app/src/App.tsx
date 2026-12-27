@@ -35,7 +35,7 @@ function page(route: Exclude<Route, { page: "home" }>): ReactNode {
     case "me": return <MePage />;
     case "privacy": return <PrivacyPage />;
     case "teacher": return <TeacherPage />;
-    case "group": return <GroupPage key={route.id} id={route.id} />;
+    case "group": return <GroupPage key={route.id} id={route.id} student={route.student} />;
     case "owner": return <OwnerPage />;
     case "owner-teacher": return <OwnerPage teacherId={route.id} />;
   }

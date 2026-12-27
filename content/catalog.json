@@ -358,13 +358,6 @@
     "trainer": false
   },
   {
-    "grade": 10,
-    "subject": "Алгебра",
-    "title": "Формули зведення",
-    "order": 90,
-    "trainer": false
-  },
-  {
     "grade": 11,
     "subject": "Алгебра",
     "title": "Логарифмічна функція",

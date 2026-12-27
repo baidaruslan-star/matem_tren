@@ -4,8 +4,10 @@ import { GameStrip } from "../components/GamePanel";
 import { CopyButton } from "../components/Gate";
 import { Header } from "../components/Header";
 import { Stars } from "../components/Stars";
+import { Support } from "../components/Support";
 import { filterCatalog, gradeOfClass, type CatalogItem, type Filters } from "../lib/catalog";
 import { plural } from "../lib/scoring";
+import { SUPPORT_URL } from "../lib/support";
 import { useAuth, type Auth } from "../services/auth";
 import { readDraft } from "../services/drafts";
 import { siteLink } from "../services/groups";
@@ -241,8 +243,11 @@ export function HomePage({ filters, onFilters }: Props) {
       </main>
       <footer className="footer">
         <div className="wrap">
-          Сайт вчителя математики Байди Руслана Петровича. <a href="#/welcome">Вчителям: створити групу</a>{" "}
-          <a href="#/privacy">Які дані ми зберігаємо</a>
+          <nav aria-label="Про сайт">
+            <a href="#/welcome">Вчителям: створити групу</a>
+            <a href="#/privacy">Які дані ми зберігаємо</a>
+          </nav>
+          <Support url={SUPPORT_URL} />
         </div>
       </footer>
     </div>

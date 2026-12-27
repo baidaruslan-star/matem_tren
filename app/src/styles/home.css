@@ -99,4 +99,8 @@ h2{font:700 clamp(1.15rem,2.4vw,1.5rem)/1.2 var(--display); letter-spacing:-.02e
 .home{
 .steps{list-style:none; padding:0}
 .footer{text-align:center}
+.footer nav{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 24px}
+.support{margin-top:20px}
+.support p{margin:12px 0}
+.support svg{display:block; width:200px; margin:0 auto; border-radius:8px}
 }

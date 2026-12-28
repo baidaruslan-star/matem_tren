@@ -8,7 +8,6 @@ import { parseDraft, type Draft } from "../lib/draft";
 import { fullName } from "../lib/people";
 import type { Profile } from "../services/auth";
 import { readDraft } from "../services/drafts";
-import { rememberRecent } from "../services/recent";
 import { loadTest } from "../services/tests";
 import { useLoaded } from "./useLoaded";
 
@@ -27,10 +26,7 @@ export function TestPage({ id }: { id: string }) {
   if (state === "failed") return <p role="alert">Не вдалося завантажити тест. Перевір інтернет і онови сторінку.</p>;
 
   const { test, figures } = state;
-  function start(profile: Profile, draft: Draft) {
-    rememberRecent(`#/test/${id}`);
-    setRunning({ profile, draft });
-  }
+  const start = (profile: Profile, draft: Draft) => setRunning({ profile, draft });
   return (
     <main>
       <h1>{test.title}</h1>

@@ -6,13 +6,13 @@ import { Header } from "../components/Header";
 import { Stars } from "../components/Stars";
 import { Support } from "../components/Support";
 import { filterCatalog, gradeOfClass, type CatalogItem, type Filters } from "../lib/catalog";
+import type { Draft } from "../lib/draft";
 import { plural } from "../lib/scoring";
 import { SUPPORT_URL } from "../lib/support";
 import { useAuth, type Auth } from "../services/auth";
 import { readDraft } from "../services/drafts";
 import { siteLink } from "../services/groups";
 import { useGame } from "../services/game";
-import { readRecent } from "../services/recent";
 import "../styles/home.css";
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11];
@@ -101,24 +101,27 @@ function Grid({ items }: { items: CatalogItem[] }) {
   );
 }
 
-/** Останні теми, щоб повернутися до них одним дотиком. */
-function Recent() {
+/** Розпочаті, але не здані тести учня, від найновішого. */
+function Unfinished() {
   const auth = useAuth();
-  const items = readRecent().flatMap((href) => catalog.find((item) => item.href === href) ?? []);
+  if (auth.status !== "ready") return null;
+  const items = catalog
+    .flatMap((item) => {
+      if (!item.href?.startsWith(TEST)) return [];
+      const draft = readDraft(auth.profile.id, item.href.slice(TEST.length)) as Partial<Draft> | null;
+      return typeof draft?.startedAt === "number" ? [{ item, startedAt: draft.startedAt }] : [];
+    })
+    .sort((a, b) => b.startedAt - a.startedAt);
   if (!items.length) return null;
-  const isUnfinished = (href: string) =>
-    auth.status === "ready" && href.startsWith(TEST) && readDraft(auth.profile.id, href.slice(TEST.length)) !== null;
   return (
-    <section className="recent" aria-labelledby="r-title">
-      <h2 id="r-title">Продовжити</h2>
+    <section className="unfinished" aria-labelledby="u-title">
+      <h2 id="u-title">Продовжити</h2>
       <ul>
-        {items.map((item) => (
+        {items.map(({ item }) => (
           <li key={item.href}>
             <a href={item.href}>
               <b>{item.title}</b>
-              <span>
-                {item.trainer ? "Тренажер" : "Тест"}, {item.grade} клас{isUnfinished(item.href!) && ". Не завершено"}
-              </span>
+              <span>Тест, {item.grade} клас. Не завершено</span>
             </a>
           </li>
         ))}
@@ -162,7 +165,7 @@ export function HomePage({ filters, onFilters }: Props) {
             <a href="#/me">Мої відзнаки: {summary.badges.filter((b) => b.earned).length} з {summary.badges.length}</a>
           </section>
         )}
-        <Recent />
+        <Unfinished />
         <section aria-labelledby="t-title">
           <h2 id="t-title">{isTeacher ? "Клас" : grade === null ? "Обери свій клас" : "Твій клас"}</h2>
           <div className="grades" role="group" aria-label="Клас">

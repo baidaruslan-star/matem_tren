@@ -8,7 +8,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { TestPage } from "./pages/TestPage";
 import { TrainerPage } from "./pages/TrainerPage";
 import { WelcomePage } from "./pages/WelcomePage";
-import { readFilters, saveFilters } from "./services/recent";
+import { readFilters, saveFilters } from "./services/filters";
 
 // Кабінети потрібні лише вчителям, тож учні їхнього коду не завантажують.
 const TeacherPage = lazy(() => import("./pages/TeacherPage"));

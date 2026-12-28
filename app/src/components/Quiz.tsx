@@ -4,7 +4,7 @@ import { unanswered, type Draft } from "../lib/draft";
 import { checkTest, pluralPoints } from "../lib/scoring";
 import type { MathTest, Task } from "../lib/testSchema";
 import type { Profile } from "../services/auth";
-import { removeDraft, saveDraft } from "../services/drafts";
+import { removeDraft, saveDraft, saveTaken } from "../services/drafts";
 import { submitResult, type Attempt, type SubmitStatus } from "../services/results";
 import { testStars } from "../lib/game";
 import { useGame } from "../services/game";
@@ -43,17 +43,20 @@ function TaskLinks({ numbers }: { numbers: number[] }) {
 
 interface Props {
   id: string;
+  /** Тест із числами варіанта draft.variant */
   test: MathTest;
   profile: Profile;
   /** Новий або раніше розпочатий тест */
   draft: Draft;
+  /** Скільки разів тест уже здано */
+  taken: number;
   /** Адреса тренажера з цієї теми */
   practice?: string;
   onRestart: () => void;
 }
 
 /** Одна спроба. Для нової спроби компонент створюється заново (key={attempt}). */
-export function Quiz({ id: testId, test, profile, draft, practice, onRestart }: Props) {
+export function Quiz({ id: testId, test, profile, draft, taken, practice, onRestart }: Props) {
   const maxSeconds = test.minutes * 60;
   const [start] = useState(() => new Date(draft.startedAt));
   const [left, setLeft] = useState(maxSeconds);
@@ -82,6 +85,8 @@ export function Quiz({ id: testId, test, profile, draft, practice, onRestart }: 
       finishedAt: end.toISOString(),
     };
     removeDraft(profile.id, testId);
+    // Відповіді зараз відкриються, тож наступна спроба буде з іншими числами.
+    saveTaken(profile.id, testId, taken + 1);
     setResult({ points, auto, attempt });
     if (profile.role === "student") setGained(game.finished(attempt));
     send(attempt);

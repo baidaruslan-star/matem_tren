@@ -1,5 +1,6 @@
 import { figureIds } from "../lib/formula";
 import type { MathTest, Task } from "../lib/testSchema";
+import { allVariants } from "../lib/variants";
 
 // Єдине місце, яке знає, звідки беруться завдання. Якщо з'явиться бекенд, зміниться лише цей файл.
 const TESTS = "../../../content/tests/";
@@ -29,7 +30,7 @@ export async function loadTest(id: string): Promise<LoadedTest | null> {
   const key = `${TESTS}${id}.json`;
   if (!Object.hasOwn(tests, key)) return null;
   const test = await tests[key]!();
-  const ids = test.tasks.flatMap(taskTexts).flatMap(figureIds);
+  const ids = [...new Set(allVariants(test).flatMap((v) => v.tasks).flatMap(taskTexts).flatMap(figureIds))];
   const loaded = await Promise.all(
     ids.map(async (figure) => [figure, (await figures[`${FIGURES}${figure}.svg`]?.()) ?? ""] as const),
   );

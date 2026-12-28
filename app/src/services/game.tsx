@@ -29,6 +29,8 @@ interface GameContextValue {
   /** null: вчитель, або результати тестів ще не завантажено */
   summary: Summary | null;
   solved: (task: Solved) => void;
+  /** Скільки разів учень здав тест; 0, поки результати не завантажено */
+  taken: (testId: string) => number;
   /** Повертає досвід, здобутий за тест */
   finished: (attempt: Attempt) => number;
   effects: boolean;
@@ -114,6 +116,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         writeJson(gameKey(live.owner), game);
         update({ ...live, game });
       },
+      taken: (testId) => live?.attempts?.filter((a) => a.test_id === testId).length ?? 0,
       finished: (attempt) =>
         live?.attempts ? update({ ...live, attempts: unique([...live.attempts, toGameAttempt(attempt)]) }) : 0,
       effects,

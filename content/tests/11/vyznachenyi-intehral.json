@@ -19,7 +19,19 @@
         "{~3~/2}",
         "1"
       ],
-      "answer": 0
+      "answer": 0,
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{0}^{π/3}cos x dx.",
+          "options": [
+            "{~3~/2}",
+            "−{~3~/2}",
+            "{1/2}",
+            "1"
+          ],
+          "answer": 0
+        }
+      ]
     },
     {
       "type": "choice",
@@ -30,7 +42,19 @@
         "~3~",
         "{~3~/3} − 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{0}^{π/3}{dx/cos²x}.",
+          "options": [
+            "~3~",
+            "−~3~",
+            "{~3~/3}",
+            "1"
+          ],
+          "answer": 0
+        }
+      ]
     },
     {
       "type": "choice",
@@ -41,7 +65,19 @@
         "e³ − e²",
         "5"
       ],
-      "answer": 0
+      "answer": 0,
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{e}^{e⁴}{dx/x}.",
+          "options": [
+            "3",
+            "e³",
+            "e⁴ − e",
+            "5"
+          ],
+          "answer": 0
+        }
+      ]
     },
     {
       "type": "choice",
@@ -52,7 +88,19 @@
         "{242 ln 3/9}",
         "27 ln 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{−1}^{2}2^{x}dx.",
+          "options": [
+            "{7/2 ln 2}",
+            "{7/2}",
+            "{7 ln 2/2}",
+            "4 ln 2"
+          ],
+          "answer": 0
+        }
+      ]
     },
     {
       "type": "choice",
@@ -63,7 +111,19 @@
         "1 − {e²/2}",
         "{e²/2} − 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{1}^{e}(x − {1/x})dx.",
+          "options": [
+            "{e² − 3/2}",
+            "{3 − e²/2}",
+            "{e²/2} − 1",
+            "1 − {e²/2}"
+          ],
+          "answer": 0
+        }
+      ]
     },
     {
       "type": "choice",
@@ -74,7 +134,19 @@
         "(0; 3)",
         "(3; +∞)"
       ],
-      "answer": 0
+      "answer": 0,
+      "variants": [
+        {
+          "question": "При яких значеннях a виконується нерівність ∫_{0}^{a}(6 − 2x)dx < 5, де a > 0?",
+          "options": [
+            "(0; 1) ∪ (5; +∞)",
+            "(1; 5)",
+            "(0; 5)",
+            "(5; +∞)"
+          ],
+          "answer": 0
+        }
+      ]
     },
     {
       "type": "matching",
@@ -99,25 +171,68 @@
         "24",
         "5",
         "−9"
+      ],
+      "variants": [
+        {
+          "rows": [
+            {
+              "expression": "∫_{2}^{6}x dx",
+              "answer": 2
+            },
+            {
+              "expression": "∫_{4}^{11}dx",
+              "answer": 0
+            },
+            {
+              "expression": "∫_{−2}^{1}x² dx",
+              "answer": 4
+            }
+          ],
+          "options": [
+            "7",
+            "−3",
+            "16",
+            "32",
+            "3"
+          ]
+        }
       ]
     },
     {
       "type": "open",
       "question": "Обчисліть ∫_{1}^{3}(4x³ − 4x + 3)dx.",
       "answer": "70",
-      "placeholder": "Наприклад: -2"
+      "placeholder": "Наприклад: -2",
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{1}^{2}(8x³ − 2x + 5)dx.",
+          "answer": "32"
+        }
+      ]
     },
     {
       "type": "open",
       "question": "Обчисліть ∫_{−2}^{1}(x − 3)² dx.",
       "answer": "39",
-      "placeholder": "Наприклад: -2"
+      "placeholder": "Наприклад: -2",
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{−1}^{2}(x − 2)² dx.",
+          "answer": "9"
+        }
+      ]
     },
     {
       "type": "open",
       "question": "Обчисліть ∫_{0}^{π/2}(4sin x + 2cos x)dx.",
       "answer": "6",
-      "placeholder": "Наприклад: -2"
+      "placeholder": "Наприклад: -2",
+      "variants": [
+        {
+          "question": "Обчисліть ∫_{0}^{π/2}(5sin x − 2cos x)dx.",
+          "answer": "3"
+        }
+      ]
     }
   ]
 }

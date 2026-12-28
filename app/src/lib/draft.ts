@@ -1,11 +1,14 @@
 import type { Answer } from "./scoring";
 import type { MathTest, Task } from "./testSchema";
+import { pickVariant, variantCount } from "./variants";
 
 /** Розпочатий, але не зданий тест. */
 export interface Draft {
   /** Майбутній id спроби: та сама чернетка у двох вкладках дасть один результат */
   id: string;
   startedAt: number;
+  /** Номер варіанта чисел, від 0 */
+  variant: number;
   answers: Answer[];
 }
 
@@ -24,11 +27,16 @@ function parseAnswer(task: Task, value: unknown): Answer {
   }
 }
 
-export function parseDraft(saved: unknown, test: MathTest): Draft | null {
-  const draft = saved as Partial<Record<keyof Draft, unknown>> | null;
+export function parseDraft(stored: unknown, test: MathTest): Draft | null {
+  const draft = stored as Partial<Record<keyof Draft, unknown>> | null;
   if (typeof draft?.id !== "string" || typeof draft.startedAt !== "number" || !Array.isArray(draft.answers)) return null;
   const answers = draft.answers as unknown[];
-  return { id: draft.id, startedAt: draft.startedAt, answers: test.tasks.map((task, i) => parseAnswer(task, answers[i])) };
+  // Чернетки, збережені до появи варіантів, належать до основного.
+  const saved = draft.variant ?? 0;
+  if (!Number.isInteger(saved) || (saved as number) < 0 || (saved as number) >= variantCount(test)) return null;
+  const variant = saved as number;
+  const { tasks } = pickVariant(test, variant);
+  return { id: draft.id, startedAt: draft.startedAt, variant, answers: tasks.map((task, i) => parseAnswer(task, answers[i])) };
 }
 
 /** Чи дано відповідь повністю: у відповідностях треба обрати кожну пару. */

@@ -6,6 +6,7 @@ import { testSchema } from "../src/lib/testSchema";
 import { checkTest } from "../src/lib/scoring";
 import { trainerIds } from "../src/services/trainers";
 import { taskTexts } from "../src/services/tests";
+import { allVariants } from "../src/lib/variants";
 
 const tests = readTests();
 
@@ -28,11 +29,27 @@ function plainText(nodes: FormulaNode[]): string {
 it("знайдено файли завдань", () => expect(tests.length).toBeGreaterThan(0));
 
 describe.each(tests)("$id", ({ id, test }) => {
-  const texts = [test.description ?? "", ...test.tasks.flatMap(taskTexts)];
+  const variants = allVariants(test);
+  const texts = [test.description ?? "", ...variants.flatMap((v) => v.tasks).flatMap(taskTexts)];
 
   it("відповідає схемі, а папка класу збігається", () => {
     expect(testSchema.safeParse(test).error?.issues ?? []).toEqual([]);
     expect(id.split("/")[0]).toBe(String(test.grade));
+  });
+
+  it("кожен варіант є повним тестом і відрізняється від основного", () => {
+    for (const variant of variants) expect(testSchema.safeParse(variant).error?.issues ?? []).toEqual([]);
+    for (const { type, variants: own = [], ...base } of test.tasks) {
+      const seen = [base, ...own.map((v) => ({ ...base, ...v }))].map((t) => JSON.stringify(t));
+      expect(new Set(seen).size, `${type}: ${base.question}`).toBe(seen.length);
+      for (const v of own) if ("rows" in base && "rows" in v) expect(v.rows).toHaveLength(base.rows.length);
+    }
+  });
+
+  it("вимогу до запису в умові підкріплено полем form", () => {
+    for (const task of variants.flatMap((v) => v.tasks)) {
+      if (task.type === "open") expect(Boolean(task.form), task.question).toBe(/запишіть [а-яіїє ]*дробом|у вигляді [а-яіїє ]*дробу/.test(task.question));
+    }
   });
 
   it("уся розмітка розпізнається", () => {
@@ -47,12 +64,12 @@ describe.each(tests)("$id", ({ id, test }) => {
     }
   });
 
-  it("правильні відповіді дають 12 балів", () => {
-    const answers = test.tasks.map((t) => {
+  it.each(variants.map((v, n) => [n + 1, v] as const))("варіант %i: правильні відповіді дають 12 балів", (_, variant) => {
+    const answers = variant.tasks.map((t) => {
       if (t.type === "matching") return t.rows.map((r) => r.answer);
       return Array.isArray(t.answer) ? t.answer.join("; ").replaceAll(".", ",") : t.answer;
     });
-    expect(checkTest(test, answers).flat()).toEqual(Array(12).fill(1));
+    expect(checkTest(variant, answers).flat()).toEqual(Array(12).fill(1));
   });
 });
 

@@ -25,6 +25,7 @@ import { createRoot } from "react-dom/client";
 import { FiguresContext, Formula } from "/src/components/Formula.tsx";
 import { TaskCard } from "/src/components/TaskCard.tsx";
 import { taskPoints } from "/src/lib/scoring.ts";
+import { allVariants } from "/src/lib/variants.ts";
 import { loadTest } from "/src/services/tests.ts";
 import "/src/styles/test.css";
 import "/src/styles/account.css";
@@ -37,8 +38,8 @@ const answerOf = (t) => t.type === "matching" ? t.rows.map((r) => r.answer)
 createRoot(document.getElementById("root")).render(h(FiguresContext, { value: figures }, h("main", null,
   h("h1", null, test.title),
   h("p", { className: "sub" }, test.grade + " клас. ", h(Formula, null, test.description ?? ""), " Час: " + test.minutes + " хв."),
-  test.tasks.map((task, i) => h(TaskCard, { key: i, task, number: i + 1, textKeyboard: true, answer: answerOf(task),
-    result: Array(taskPoints(task)).fill(1), onAnswer() {} })))));
+  allVariants(test).map((variant, n) => h("section", { key: n }, h("h2", { className: "part" }, "Варіант " + (n + 1)), variant.tasks.map((task, i) => h(TaskCard, { key: i, task, number: i + 1, textKeyboard: true, answer: answerOf(task),
+    result: Array(taskPoints(task)).fill(1), onAnswer() {} })))))));
 `;
 const preview = {
   name: "preview",

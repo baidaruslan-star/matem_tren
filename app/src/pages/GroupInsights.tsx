@@ -7,6 +7,7 @@ import type { AttemptRow, Student } from "../lib/grades";
 import { formatAverage, overview, studentStats, taskStats, testStats, type TestStats } from "../lib/insights";
 import { fullName } from "../lib/people";
 import { plural } from "../lib/scoring";
+import { variantCount } from "../lib/variants";
 import type { GroupData } from "../services/groups";
 import { loadTest } from "../services/tests";
 import { useLoaded } from "./useLoaded";
@@ -103,7 +104,8 @@ function TestDetails({ stats, attempts, groupId }: { stats: TestStats; attempts:
           : !view?.count ? <p>Тест змінено після здачі, тому за завданнями результатів немає.</p>
           : (
             <FiguresContext value={loaded.figures}>
-              <p className="hint">Частка здобутих балів у перших спробах, {view.count} {plural(view.count, ["учень", "учні", "учнів"])}.</p>
+              <p className="hint">Частка здобутих балів у перших спробах, {view.count} {plural(view.count, ["учень", "учні", "учнів"])}.
+                {variantCount(loaded.test) > 1 && " Перша спроба завжди з варіантом 1, його й показано."}</p>
               <ol className="tasks">
                 {view.tasks.map((t) => (
                   <li key={t.number}>

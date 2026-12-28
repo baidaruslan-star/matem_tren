@@ -6,7 +6,7 @@ import type { MathTest, Task } from "../lib/testSchema";
 const RULES: Record<Task["type"], string> = {
   choice: "одна правильна відповідь (по 1 балу).",
   matching: "у кожній парі обери відповідь із запропонованих варіантів (по 1 балу за пару).",
-  open: "впиши відповідь (по 1 балу). Від’ємне число записуй зі знаком «−», десятковий дріб через кому.",
+  open: "впиши відповідь (по 1 балу). Від’ємне число записуй зі знаком «−», десятковий дріб через кому, мішане число через пробіл: 2 1/3. Рівні числа зараховуються однаково (0,5 і 1/2), якщо в умові не сказано, як записати відповідь.",
 };
 
 function describeRules(test: MathTest) {
@@ -25,13 +25,17 @@ interface Props {
   test: MathTest;
   /** Хто проходить і куди піде результат */
   note: string;
+  /** Варіант наступної спроби, від 0 */
+  variant: number;
+  /** Скільки всього варіантів */
+  variants: number;
   /** Розпочатий раніше тест */
   draft: Draft | null;
   onContinue: (draft: Draft) => void;
   onStart: () => void;
 }
 
-export function StartForm({ test, note, draft, onContinue, onStart }: Props) {
+export function StartForm({ test, note, variant, variants, draft, onContinue, onStart }: Props) {
   const total = test.tasks.reduce((n, t) => n + taskPoints(t), 0);
   // Час читаємо один раз: сторінка не мусить оновлюватися щосекунди.
   const [openedAt] = useState(() => Date.now());
@@ -57,6 +61,7 @@ export function StartForm({ test, note, draft, onContinue, onStart }: Props) {
       <ul className="rules">
         {describeRules(test).map((rule) => <li key={rule}>{rule}</li>)}
         <li>Разом {total} балів. Тест можна проходити скільки завгодно разів.</li>
+        {variants > 1 && <li>Зараз буде варіант {variant + 1}. Після кожної зданої спроби варіант змінюється.</li>}
       </ul>
       <p>{note}</p>
       <div><button className="btn" type="button" onClick={onStart}>Почати тест</button></div>

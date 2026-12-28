@@ -16,22 +16,90 @@ export function normalizeNumber(input: string): string {
   return number ? String(parseFloat(number[1]!)) : s;
 }
 
-/** "x1 = -2; x2 = 5", "-2 5" або "±5" → впорядкований список чисел без повторів. */
-function parseRoots(input: string): string[] {
-  const parts = input
-    .replace(/[−–—]/g, "-")
-    .replace(/[xXхХ]\d?\s*=/g, " ")
-    .replace(/±\s*(\d+(?:[.,]\d+)?)/g, " $1;-$1 ")
-    .replace(/-\s+(?=\d)/g, "-")
-    .split(/[;\s]+/)
-    .filter(Boolean);
-  return [...new Set(parts.map(normalizeNumber))].sort();
+/** Точний дріб у скороченому вигляді разом із тим, як його записано. */
+interface Value {
+  num: bigint;
+  den: bigint;
+  written: "decimal" | "fraction" | "mixed";
+  reduced: boolean;
 }
 
-function checkOpen(expected: OpenTask["answer"], input: string): boolean {
-  if (!Array.isArray(expected)) return normalizeNumber(input) === expected;
-  const roots = parseRoots(input);
-  return roots.length === expected.length && [...expected].sort().every((r, i) => r === roots[i]);
+function toValue(num: bigint, den: bigint, written: Value["written"]): Value | null {
+  if (den === 0n) return null;
+  let [a, b] = [num < 0n ? -num : num, den];
+  while (b) [a, b] = [b, a % b];
+  return { num: num / a, den: den / a, written, reduced: a === 1n };
+}
+
+/** Читає "0,5", "14/6", "-2 1/3" або "2½". Одиниці виміру після числа й "x =" перед ним не заважають. */
+function parseValue(input: string): Value | null {
+  const s = input
+    .replace(/[¼-¾⅐-⅞]/g, (c) => ` ${c.normalize("NFKC")}`)
+    .replace(/⁄/g, "/")
+    .replace(/[−–—]/g, "-")
+    .trim()
+    .replace(/^[xXхХ]\d?\s*=\s*/, "")
+    .replace(/^\+\s*/, "")
+    .replace(/(\d)\s*(?:[а-яіїєґ]+[²³]?\.?|%|°)$/i, "$1");
+  // Мішане число шукаємо до того, як прибрати пробіли: інакше "2 1/3" стане "21/3".
+  const mixed = /^(-?)\s*(\d+)\s+([1-9]\d*)\s*\/\s*(\d+)$/.exec(s);
+  if (mixed) {
+    const [whole, top, den] = [BigInt(mixed[2]!), BigInt(mixed[3]!), BigInt(mixed[4]!)];
+    if (top >= den) return null;
+    const num = whole * den + top;
+    return toValue(mixed[1] ? -num : num, den, "mixed");
+  }
+  const fraction = /^(-?)\s*(\d+)\s*\/\s*(\d+)$/.exec(s);
+  if (fraction) return toValue(BigInt(fraction[1]! + fraction[2]!), BigInt(fraction[3]!), "fraction");
+  const decimal = /^(-?\d+)(?:\.(\d+))?$/.exec(normalizeNumber(s));
+  if (!decimal) return null;
+  const digits = decimal[2] ?? "";
+  return toValue(BigInt(decimal[1]! + digits), 10n ** BigInt(digits.length), "decimal");
+}
+
+/** Однаковий для рівних чисел. Дріб, що дорівнює цілому, не приймаємо: "84/12" замість 7 є невиконаним діленням. */
+function valueKey(input: string): string | null {
+  const value = parseValue(input);
+  if (!value || (value.written !== "decimal" && value.den === 1n)) return null;
+  return `${value.num}/${value.den}`;
+}
+
+const isWrittenAs = (input: string, form: NonNullable<OpenTask["form"]>): boolean => {
+  const value = parseValue(input);
+  if (!value) return false;
+  switch (form) {
+    case "decimal": return value.written === "decimal";
+    case "fraction": return value.written !== "decimal";
+    case "improper": return value.written === "fraction";
+    case "irreducible": return value.written === "fraction" && value.reduced;
+  }
+};
+
+/** "x1 = -2; x2 = 5", "-2 5" або "±5" → частини з окремими коренями. */
+function splitRoots(input: string): string[] {
+  return input
+    .replace(/[−–—]/g, "-")
+    .replace(/[xXхХ]\d?\s*=/g, ";")
+    .replace(/\s*\/\s*/g, "/")
+    .replace(/±\s*(\d+\s+\d+\/\d+|\d+(?:[.,]\d+|\/\d+)?)/g, ";$1;-$1;")
+    .replace(/-\s+(?=\d)/g, "-")
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function sameRoots(expected: string[], parts: string[]): boolean {
+  const roots = new Set(parts.map(valueKey));
+  return roots.size === expected.length && expected.every((r) => roots.has(valueKey(r)));
+}
+
+function checkOpen({ answer, form }: OpenTask, input: string): boolean {
+  if (Array.isArray(answer)) {
+    const parts = splitRoots(input);
+    // Пробіл може розділяти корені ("-1 1/2") або бути частиною мішаного числа.
+    return sameRoots(answer, parts.flatMap((part) => part.split(/\s+/))) || sameRoots(answer, parts);
+  }
+  return valueKey(input) === valueKey(answer) && (!form || isWrittenAs(input, form));
 }
 
 export const taskPoints = (task: Task): number => (task.type === "matching" ? task.rows.length : 1);
@@ -44,7 +112,7 @@ export function checkTask(task: Task, answer: Answer): number[] {
     case "matching":
       return task.rows.map((row, i) => (Array.isArray(answer) && answer[i] === row.answer ? 1 : 0));
     case "open":
-      return [typeof answer === "string" && checkOpen(task.answer, answer) ? 1 : 0];
+      return [typeof answer === "string" && checkOpen(task, answer) ? 1 : 0];
   }
 }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import raw from "../../content/tests/8/kvadratni-koreni.json";
 import { checkTask, checkTest, normalizeNumber, pluralPoints, type Answer } from "../src/lib/scoring";
-import { testSchema } from "../src/lib/testSchema";
+import { testSchema, type OpenTask } from "../src/lib/testSchema";
 
 const test = testSchema.parse(raw);
 const correct: Answer[] = test.tasks.map((t) =>
@@ -41,6 +41,38 @@ describe("кілька коренів", () => {
     "%j правильно", (s) => expect(checkTask(task, s)).toEqual([1]));
   it.each(["4,5", "-4,5; 4,5; 1", "", "-4,5; 4", "abc"])(
     "%j неправильно", (s) => expect(checkTask(task, s)).toEqual([0]));
+});
+
+describe("рівні числа", () => {
+  const score = (answer: string | string[], input: string, form?: OpenTask["form"]) =>
+    checkTask({ type: "open", question: "?", answer, form }, input)[0];
+  it.each([
+    ["0.5", "1/2"], ["0.5", "5 / 10"], ["0.5", "½"], ["-0.5", "−1/2"], ["2.5", "2 1/2"], ["2.5", "x = 2½ см"],
+    ["7/3", "7/3"], ["7/3", "14/6"], ["7/3", "2 1/3"], ["7/3", "2  2 / 6"], ["-7/3", "-2 1/3"], ["-7/3", "− 14/6"], ["5/4", "1,25"],
+    ["7", "7,0"], ["1000", "1 000"], ["0", "-0"],
+  ])("%j: %j правильно", (answer, input) => expect(score(answer, input)).toBe(1));
+  it.each([
+    ["7/3", "21/3"], ["7/3", "2,33"], ["7/3", "1 4/3"], ["7/3", "-2 1/3"], ["0.5", "1/0"], ["0.5", "1/2/1"], ["0.5", ""], ["0.5", "1/"],
+    ["7", "84/12"], ["7", "6 2/2"], ["7/3", "7 3"], ["0", "0/5"], ["0", ""],
+  ])("%j: %j неправильно", (answer, input) => expect(score(answer, input)).toBe(0));
+
+  it("корені", () => {
+    for (const s of ["-1/2; 3", "3 -0,5", "x1 = -1/2; x2 = 3", "3; -2/4"]) expect(score(["-0.5", "3"], s), s).toBe(1);
+    for (const s of ["±2 1/2", "±5/2", "-2 1/2; 2 1/2", "2,5; -5/2"]) expect(score(["-2.5", "2.5"], s), s).toBe(1);
+    expect(score(["-1", "0.5"], "-1 1/2")).toBe(1);
+    expect(score(["-1.5", "2"], "-1 1/2; 2")).toBe(1);
+    for (const s of ["-1/2", "-1/2; 6/2", "-1/2; 3; 1/0", "-0,5; -1/2"]) expect(score(["-0.5", "3"], s), s).toBe(0);
+  });
+
+  it.each([
+    ["decimal", "0.5", ["0,5", "0,50"], ["1/2", "½"]],
+    ["fraction", "3/2", ["3/2", "6/4", "1 1/2"], ["1,5"]],
+    ["improper", "3/2", ["3/2", "6/4"], ["1 1/2", "1,5"]],
+    ["irreducible", "3/2", ["3/2"], ["6/4", "1 1/2", "1,5"]],
+  ] as const)("умова вимагає запис %s", (form, answer, right, wrong) => {
+    for (const s of right) expect(score(answer, s, form), s).toBe(1);
+    for (const s of wrong) expect(score(answer, s, form), s).toBe(0);
+  });
 });
 
 it("відмінювання балів", () => {

@@ -6,15 +6,18 @@ import { Quiz } from "../components/Quiz";
 import { StartForm } from "../components/StartForm";
 import { parseDraft, type Draft } from "../lib/draft";
 import { fullName } from "../lib/people";
+import { pickVariant, variantCount } from "../lib/variants";
 import type { Profile } from "../services/auth";
-import { readDraft } from "../services/drafts";
+import { readDraft, readTaken } from "../services/drafts";
+import { useGame } from "../services/game";
 import { loadTest } from "../services/tests";
 import { useLoaded } from "./useLoaded";
 
 export function TestPage({ id }: { id: string }) {
   const state = useLoaded(() => loadTest(id));
+  const game = useGame();
   // Хто почав тест. Поки тест триває, вихід в іншій вкладці його не перериває.
-  const [running, setRunning] = useState<{ profile: Profile; draft: Draft } | null>(null);
+  const [running, setRunning] = useState<{ profile: Profile; draft: Draft; taken: number } | null>(null);
 
   const title = typeof state === "object" ? `${state.test.title}, ${state.test.grade} клас` : "Тести з математики";
   useEffect(() => {
@@ -26,20 +29,25 @@ export function TestPage({ id }: { id: string }) {
   if (state === "failed") return <p role="alert">Не вдалося завантажити тест. Перевір інтернет і онови сторінку.</p>;
 
   const { test, figures } = state;
-  const start = (profile: Profile, draft: Draft) => setRunning({ profile, draft });
+  const count = variantCount(test);
+  // Базу питаємо про спроби з інших пристроїв, браузер пам'ятає і проби вчителя, і здане без інтернету.
+  const takenBy = (profile: Profile) => Math.max(game.taken(id), readTaken(profile.id, id));
+  const start = (profile: Profile, draft: Draft) => setRunning({ profile, draft, taken: takenBy(profile) });
   return (
     <main>
       <h1>{test.title}</h1>
       <p className="sub">
         {test.grade} клас, {test.subject.toLowerCase()}. {test.description && <Formula>{test.description}</Formula>}{" "}
         Завдань: {test.tasks.length}, час: {test.minutes} хв.
+        {running && count > 1 && ` Варіант ${running.draft.variant + 1}.`}
       </p>
       <FiguresContext value={figures}>
         {running ? (
           <Quiz
             key={running.draft.id}
             id={id}
-            test={test}
+            test={pickVariant(test, running.draft.variant)}
+            taken={running.taken}
             profile={running.profile}
             draft={running.draft}
             practice={catalog.find((item) => item.href === `#/test/${id}`)?.practice}
@@ -60,7 +68,11 @@ export function TestPage({ id }: { id: string }) {
                   }
                   draft={parseDraft(readDraft(profile.id, id), test)}
                   onContinue={(draft) => start(profile, draft)}
-                  onStart={() => start(profile, { id: crypto.randomUUID(), startedAt: Date.now(), answers: [] })}
+                  variant={takenBy(profile) % count}
+                  variants={count}
+                  onStart={() => start(profile, {
+                    id: crypto.randomUUID(), startedAt: Date.now(), variant: takenBy(profile) % count, answers: [],
+                  })}
                 />
               )
             }

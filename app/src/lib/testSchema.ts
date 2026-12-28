@@ -10,17 +10,21 @@ const options = z
   .max(5)
   .refine((o) => new Set(o).size === o.length, "варіанти відповідей повторюються");
 
+/** Інші числа для повторної спроби: лише ті поля, що змінюються. Схему складених завдань перевіряє tests/content.test.ts. */
+const variants = <T extends z.ZodRawShape>(fields: T) => z.array(z.strictObject(fields).partial()).min(1).max(3).optional();
+
+const choiceFields = { question: text, options, answer: optionIndex };
 const choice = z
-  .strictObject({ type: z.literal("choice"), question: text, options, answer: optionIndex })
+  .strictObject({ type: z.literal("choice"), ...choiceFields, variants: variants(choiceFields) })
   .refine((t) => t.answer < t.options.length, "answer вказує на неіснуючий варіант");
 
+const matchingFields = {
+  question: text,
+  rows: z.array(z.strictObject({ expression: text, answer: optionIndex })).min(1),
+  options,
+};
 const matching = z
-  .strictObject({
-    type: z.literal("matching"),
-    question: text,
-    rows: z.array(z.strictObject({ expression: text, answer: optionIndex })).min(1),
-    options,
-  })
+  .strictObject({ type: z.literal("matching"), ...matchingFields, variants: variants(matchingFields) })
   .refine((t) => t.rows.every((r) => r.answer < t.options.length), "answer вказує на неіснуючий варіант");
 
 const number = z
@@ -28,8 +32,7 @@ const number = z
   .regex(/^-?\d+(\.\d+)?$/)
   .refine((a) => String(parseFloat(a)) === a, "запишіть число без зайвих нулів");
 
-const open = z.strictObject({
-  type: z.literal("open"),
+const openFields = {
   question: text,
   /** Число з крапкою "-0.5", дріб "7/3" або список коренів ["-2", "5"] */
   answer: z.union([
@@ -39,6 +42,17 @@ const open = z.strictObject({
   ]),
   /** Підказка в полі, наприклад "Наприклад: -2; 5" */
   placeholder: text.optional(),
+};
+const open = z.strictObject({
+  type: z.literal("open"),
+  ...openFields,
+  /**
+   * Запис, якого прямо вимагає умова. Без нього зараховується будь-яке рівне число.
+   * decimal: десятковий дріб; fraction: звичайний дріб або мішане число;
+   * improper: дріб без цілої частини, можна нескорочений; irreducible: те саме, але нескоротний.
+   */
+  form: z.enum(["decimal", "fraction", "improper", "irreducible"]).optional(),
+  variants: variants(openFields),
 });
 
 export const testSchema = z

@@ -14,9 +14,9 @@ const GUEST = "guest";
 const gameKey = (owner: string) => `game:${owner}`;
 const EFFECTS_KEY = "effects";
 
-const tests = catalog.filter((item) => !item.trainer && item.href);
+const tests = catalog.filter((item) => !item.trainer);
 const GRADES = [...new Set(tests.map((item) => item.grade))]
-  .map((grade) => tests.filter((item) => item.grade === grade).map((item) => item.href!.slice("#/test/".length)));
+  .map((grade) => tests.filter((item) => item.grade === grade).map((item) => item.href.slice("#/test/".length)));
 
 const toGameAttempt = (a: Attempt): GameAttempt =>
   ({ id: a.id, test_id: a.testId, score: a.points.reduce((x, y) => x + y, 0), finished_at: a.finishedAt });

@@ -6,8 +6,8 @@ export interface CatalogItem {
   title: string;
   description?: string;
   trainer: boolean;
-  /** Куди веде картка; без адреси показуємо «Скоро буде» */
-  href?: string;
+  /** Куди веде картка */
+  href: string;
   /** Тренажер із цієї теми; лише в тестів */
   practice?: string;
 }

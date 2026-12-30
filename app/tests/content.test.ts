@@ -80,6 +80,7 @@ it("старі адреси не повторюються", () => {
 
 it("тренажери з каталогу існують", () => {
   const catalog = readCatalog();
+  expect(catalog.filter((t) => !t.id && !t.path).map((t) => t.title), "картки без сторінки").toEqual([]);
   expect(catalog.flatMap((t) => t.path ?? []).filter((path) => !existsSync(root + path))).toEqual([]);
   expect(catalog.flatMap((t) => t.id ?? []).sort()).toEqual([...trainerIds].sort());
 });

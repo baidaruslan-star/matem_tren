@@ -5,7 +5,7 @@ import { plural } from "../src/lib/scoring";
 const items: CatalogItem[] = [
   { grade: 7, subject: "Алгебра", title: "Одночлен", description: "Стандартний вигляд", trainer: false, href: "a" },
   { grade: 7, subject: "Алгебра", title: "Різниця квадратів", trainer: true, href: "b" },
-  { grade: 8, subject: "Геометрія", title: "Площі фігур", trainer: false },
+  { grade: 8, subject: "Геометрія", title: "Площі фігур", trainer: false, href: "c" },
 ];
 const titles = (change: object) => filterCatalog(items, { ...NO_FILTERS, ...change }).map((i) => i.title);
 

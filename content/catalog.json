@@ -217,13 +217,6 @@
   {
     "grade": 7,
     "subject": "Алгебра",
-    "title": "Сума та різниця кубів",
-    "order": 51,
-    "trainer": true
-  },
-  {
-    "grade": 7,
-    "subject": "Алгебра",
     "title": "Функція. Лінійна функція",
     "order": 52,
     "trainer": true,
@@ -244,20 +237,6 @@
     "legacyPaths": [
       "trenazer_7/systemy-rivnyan.html"
     ]
-  },
-  {
-    "grade": 8,
-    "subject": "Алгебра",
-    "title": "Раціональні дроби. Додавання та віднімання раціональних дробів",
-    "order": 61,
-    "trainer": true
-  },
-  {
-    "grade": 8,
-    "subject": "Алгебра",
-    "title": "Раціональні дроби. Множення та ділення раціональних дробів",
-    "order": 62,
-    "trainer": true
   },
   {
     "grade": 8,
@@ -378,89 +357,5 @@
     "legacyPaths": [
       "trenazer_9/progresiyi.html"
     ]
-  },
-  {
-    "grade": 10,
-    "subject": "Алгебра",
-    "title": "Тригонометричні функції числового аргументу",
-    "order": 89,
-    "trainer": false
-  },
-  {
-    "grade": 11,
-    "subject": "Алгебра",
-    "title": "Логарифмічна функція",
-    "order": 94,
-    "trainer": false
-  },
-  {
-    "grade": 11,
-    "subject": "Геометрія",
-    "title": "Куля та сфера",
-    "order": 101,
-    "trainer": false
-  },
-  {
-    "grade": 9,
-    "subject": "Геометрія",
-    "title": "Тренажер 9-3 (назву буде додано)",
-    "order": 102,
-    "trainer": true
-  },
-  {
-    "grade": 7,
-    "subject": "Геометрія",
-    "title": "Паралельні прямі. Ознаки паралельності",
-    "order": 103,
-    "trainer": false
-  },
-  {
-    "grade": 7,
-    "subject": "Геометрія",
-    "title": "Тренажер 7-3 (назву буде додано)",
-    "order": 104,
-    "trainer": true
-  },
-  {
-    "grade": 8,
-    "subject": "Геометрія",
-    "title": "Подібність трикутників",
-    "order": 105,
-    "trainer": false
-  },
-  {
-    "grade": 8,
-    "subject": "Геометрія",
-    "title": "Застосування подібності",
-    "order": 106,
-    "trainer": false
-  },
-  {
-    "grade": 8,
-    "subject": "Геометрія",
-    "title": "Площі фігур",
-    "order": 107,
-    "trainer": false
-  },
-  {
-    "grade": 8,
-    "subject": "Геометрія",
-    "title": "Розв’язування прямокутних трикутників",
-    "order": 108,
-    "trainer": false
-  },
-  {
-    "grade": 9,
-    "subject": "Геометрія",
-    "title": "Правильні многокутники. Довжина кола. Площа круга",
-    "order": 109,
-    "trainer": false
-  },
-  {
-    "grade": 10,
-    "subject": "Геометрія",
-    "title": "Перпендикулярність прямої та площини",
-    "order": 110,
-    "trainer": false
   }
 ]

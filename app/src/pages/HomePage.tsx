@@ -55,14 +55,14 @@ function Card({ item }: { item: CatalogItem }) {
           {!item.trainer && <span>12 балів</span>}
         </div>
         <span className="go">
-          {!item.href ? "Скоро буде" : item.trainer ? "Розпочати тренажер" : "Розпочати тест"}
+          {item.trainer ? "Розпочати тренажер" : "Розпочати тест"}
         </span>
-        {summary && item.href && <Stars count={summary.stars[item.href] ?? 0} />}
+        {summary && <Stars count={summary.stars[item.href] ?? 0} />}
       </div>
     </>
   );
   const style = { "--hue": HUES[item.grade] ?? 220 } as React.CSSProperties;
-  return item.href ? (
+  return (
     <a
       className="card"
       style={style}
@@ -72,8 +72,6 @@ function Card({ item }: { item: CatalogItem }) {
     >
       {content}
     </a>
-  ) : (
-    <div className="card soon" style={style}>{content}</div>
   );
 }
 
@@ -90,9 +88,9 @@ function Grid({ items }: { items: CatalogItem[] }) {
   return (
     <ul className="grid">
       {items.map((item) => (
-        <li key={`${item.grade}-${item.trainer}-${item.href ?? item.title}`}>
+        <li key={`${item.grade}-${item.trainer}-${item.href}`}>
           <Card item={item} />
-          {isTeacher && item.href && (
+          {isTeacher && (
             <CopyButton text={siteLink(item.href)} label={`Скопіювати посилання: ${item.trainer ? "тренажер" : "тест"} «${item.title}»`} />
           )}
         </li>
@@ -107,7 +105,7 @@ function Unfinished() {
   if (auth.status !== "ready") return null;
   const items = catalog
     .flatMap((item) => {
-      if (!item.href?.startsWith(TEST)) return [];
+      if (!item.href.startsWith(TEST)) return [];
       const draft = readDraft(auth.profile.id, item.href.slice(TEST.length)) as Partial<Draft> | null;
       return typeof draft?.startedAt === "number" ? [{ item, startedAt: draft.startedAt }] : [];
     })
@@ -140,8 +138,6 @@ export function HomePage({ filters, onFilters }: Props) {
   const { query, trainers, subject } = filters;
   const isSearch = query.trim() !== "";
   const items = filterCatalog(catalog, { ...filters, grade });
-  const ready = items.filter((item) => item.href);
-  const soon = items.filter((item) => !item.href);
   const subjects = SUBJECTS.filter((s) =>
     catalog.some((item) => item.grade === grade && item.trainer === trainers && item.subject === s));
   const set = (change: Partial<Filters>) => onFilters({ ...filters, ...change });
@@ -213,28 +209,22 @@ export function HomePage({ filters, onFilters }: Props) {
             </p>
           )}
           <p className="count" aria-live="polite">
-            {ready.length > 0 && `${isSearch ? "Знайдено в усіх класах: " : ""}${ready.length} ${plural(ready.length, forms)}`}
+            {items.length > 0 && `${isSearch ? "Знайдено в усіх класах: " : ""}${items.length} ${plural(items.length, forms)}`}
           </p>
-          {ready.length > 0 && <Grid items={ready} />}
+          {items.length > 0 && <Grid items={items} />}
           {isSearch && !items.length && (
             <div className="empty">
               <p>Такої теми немає. Спробуй інше слово.</p>
               <button className="chip" type="button" onClick={() => set({ query: "" })}>Очистити пошук</button>
             </div>
           )}
-          {!isSearch && grade !== null && !ready.length && (
+          {!isSearch && grade !== null && !items.length && (
             <div className="empty">
               <p>{trainers ? "Тренажерів" : "Тестів"} тут ще немає.</p>
               <button className="chip" type="button" onClick={() => set({ trainers: !trainers, subject: null })}>
                 {trainers ? "Показати тести" : "Показати тренажери"}
               </button>
             </div>
-          )}
-          {soon.length > 0 && (
-            <details key={`${grade}-${trainers}`}>
-              <summary>Скоро буде ({soon.length})</summary>
-              <Grid items={soon} />
-            </details>
           )}
         </section>
         <section aria-labelledby="h-title">

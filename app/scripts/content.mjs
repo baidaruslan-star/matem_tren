@@ -29,7 +29,7 @@ export function buildCatalog() {
     href: `#/test/${id}`,
     practice: practice.get(id),
   }));
-  // id — перенесений тренажер, path — стара сторінка, без обох — «Скоро буде».
+  // id — перенесений тренажер, path — стара сторінка.
   const others = catalog.map(({ id, path, legacyPaths: _, tests: __, ...item }) => ({
     ...item,
     href: id ? `#/trainer/${id}` : path,

@@ -44,6 +44,16 @@ function Node({ node }: { node: FormulaNode }) {
           <span><Nodes nodes={node.body} /></span>
         </span>
       );
+    case "vector":
+      return (
+        <span className="vec">
+          <svg role="img" aria-label="вектор">
+            <line x1="0" y1="3" x2="100%" y2="3" />
+            <svg x="100%" y="3"><path d="M-4 -2.5L0 0L-4 2.5" /></svg>
+          </svg>
+          <Nodes nodes={node.body} />
+        </span>
+      );
     case "system":
       return (
         <span className="sys">

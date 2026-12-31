@@ -37,6 +37,9 @@ it("система, інтеграл, виділення, малюнок", () =>
   expect(parseFormula("Рис.![9/a-1]")).toEqual([text("Рис."), { type: "figure", id: "9/a-1" }]);
   expect(figureIds("![9/a-1] ![9/a-2]")).toEqual(["9/a-1", "9/a-2"]);
 });
+it("вектори", () => {
+  expect(parseFormula("|→{AB}| → {a}")).toEqual([text("|"), { type: "vector", body: [text("AB")] }, text("| → {a}")]);
+});
 it("незакрита розмітка лишається текстом", () => {
   for (const s of ["~5", "{1/2", "{a}", "{1; 2} і 5/6}", "a^b", "км/год", "|x|", "3 * 4", "f(x)!", "∫ dx", "⟦a|b", "x^{2"])
     expect(parseFormula(s)).toEqual([text(s)]);

@@ -6,6 +6,7 @@
  *   ~a~, √{a}      корінь
  *   [[ … ]]        великі круглі дужки
  *   ⟦р1|р2⟧        система з фігурною дужкою
+ *   →{AB}, →{a}    вектор (стрілка над буквами)
  *   ∫_{0}^{2}      інтеграл із межами
  *   `…`            не переносити на новий рядок
  *   **…**          виділення
@@ -21,7 +22,7 @@ export type FormulaNode =
   | { type: "fraction"; top: FormulaNode[]; bottom: FormulaNode[] }
   | { type: "system"; rows: [FormulaNode[], FormulaNode[]] }
   | { type: "integral"; from: FormulaNode[]; to: FormulaNode[] }
-  | { type: "root" | "power" | "index" | "variable" | "nowrap" | "emphasis" | "cancelled"; body: FormulaNode[] }
+  | { type: "root" | "vector" | "power" | "index" | "variable" | "nowrap" | "emphasis" | "cancelled"; body: FormulaNode[] }
   | { type: "bracket"; value: "(" | ")" }
   | { type: "blank" | "star" | "caret" | "hole" }
   | { type: "figure"; id: string };
@@ -93,6 +94,10 @@ export function parseFormula(source: string): FormulaNode[] {
       case "√": {
         const body = group("√{", "}");
         return body && { type: "root", body };
+      }
+      case "→": {
+        const body = group("→{", "}");
+        return body && { type: "vector", body };
       }
       case "‸":
         pos++;

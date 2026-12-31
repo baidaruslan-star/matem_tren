@@ -79,6 +79,9 @@ sup{vertical-align:super}
 .bp+sup{vertical-align:1.7em}
 .rt{display:inline-block; position:relative; padding-left:.68em; margin:1px 1px 0 2px; white-space:nowrap; line-height:1.2}
 .rt>svg{position:absolute; left:0; top:.75px; width:.7em; height:calc(100% - 1.5px); overflow:visible; fill:none; stroke:currentColor; stroke-linejoin:round}
+.vec{display:inline-block; position:relative; padding:4px 1px 0; margin:0 1px; line-height:1.15; white-space:nowrap}
+.vec svg{overflow:visible; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round}
+.vec>svg{position:absolute; left:0; top:0; width:100%; height:6px}
 .rt>span{display:inline-block; border-top:1.5px solid currentColor; padding:1px 2px 0 1px}
 .sys{display:inline-block; position:relative; padding-left:16px; margin:4px 2px; vertical-align:middle; white-space:nowrap; line-height:1.35}
 .sys>svg{position:absolute; left:0; top:0; width:11px; height:100%; overflow:visible; fill:none; stroke:currentColor}

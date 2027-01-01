@@ -5,6 +5,7 @@ import { downloadCsv } from "../lib/csv";
 import { formatClock, formatDateTime } from "../lib/format";
 import { buildMatrix, byName, type Student } from "../lib/grades";
 import { average, formatAverage, scoreLevel } from "../lib/insights";
+import { sumPoints } from "../lib/scoring";
 import { fullName } from "../lib/people";
 import { joinLink, loadGroup, updateGroup, type GroupData } from "../services/groups";
 import { call } from "../services/supabase";
@@ -150,7 +151,7 @@ function Attempts({ data, name }: { data: GroupData; name: string }) {
           onClick={() => downloadCsv(`Спроби ${name}`, [
             ["Учень", "Тест", "Клас", "Бал", "Максимум", "Час", "Здано", "Бали за завдання"],
             ...attempts.map((a) => [
-              studentName(a.student_id), a.topic, a.grade, a.score, a.points.length,
+              studentName(a.student_id), a.topic, a.grade, sumPoints(a.points), a.points.length,
               formatClock(a.duration_s), formatDateTime(new Date(a.finished_at)), a.points.join(" "),
             ]),
           ])}

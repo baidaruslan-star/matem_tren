@@ -5,6 +5,7 @@ import { Gate, JoinByCode } from "../components/Gate";
 import { Quiz } from "../components/Quiz";
 import { StartForm } from "../components/StartForm";
 import { parseDraft, type Draft } from "../lib/draft";
+import { formatMinutes } from "../lib/format";
 import { fullName } from "../lib/people";
 import { pickVariant, variantCount } from "../lib/variants";
 import type { Profile } from "../services/auth";
@@ -19,7 +20,7 @@ export function TestPage({ id }: { id: string }) {
   // Хто почав тест. Поки тест триває, вихід в іншій вкладці його не перериває.
   const [running, setRunning] = useState<{ profile: Profile; draft: Draft; taken: number } | null>(null);
 
-  const title = typeof state === "object" ? `${state.test.title}, ${state.test.grade} клас` : "Тести з математики";
+  const title = typeof state === "object" ? state.test.exam ? state.test.title : `${state.test.title}, ${state.test.grade} клас` : "Тести з математики";
   useEffect(() => {
     document.title = title;
   }, [title]);
@@ -37,8 +38,8 @@ export function TestPage({ id }: { id: string }) {
     <main>
       <h1>{test.title}</h1>
       <p className="sub">
-        {test.grade} клас, {test.subject.toLowerCase()}. {test.description && <Formula>{test.description}</Formula>}{" "}
-        Завдань: {test.tasks.length}, час: {test.minutes} хв.
+        {test.exam ?? `${test.grade} клас`}, {test.subject.toLowerCase()}. {test.description && <Formula>{test.description}</Formula>}{" "}
+        Завдань: {test.tasks.length}, час: {formatMinutes(test.minutes)}.
         {running && count > 1 && ` Варіант ${running.draft.variant + 1}.`}
       </p>
       <FiguresContext value={figures}>

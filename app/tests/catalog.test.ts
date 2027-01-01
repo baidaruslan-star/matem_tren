@@ -20,6 +20,14 @@ it("фільтри", () => {
 it("пошук охоплює всі класи й тренажери", () => {
   expect(titles({ grade: 8, query: "алгебра" })).toEqual(["Одночлен", "Різниця квадратів"]);
 });
+it("тест іспиту стоїть у своїй вкладці, а не в класі", () => {
+  const exam: CatalogItem = { grade: 11, subject: "Математика", title: "НМТ", trainer: false, href: "x", exam: "НМТ-2026" };
+  const own: CatalogItem = { grade: 11, subject: "Алгебра", title: "Логарифми", trainer: false, href: "y" };
+  const find = (grade: 11 | "НМТ-2026") => filterCatalog([exam, own], { ...NO_FILTERS, grade }).map((i) => i.title);
+  expect(find(11)).toEqual(["Логарифми"]);
+  expect(find("НМТ-2026")).toEqual(["НМТ"]);
+});
+
 it("клас із назви групи", () => {
   expect(["8-А", "11 клас", " 5б", "Гурток", "12-А", "2026"].map(gradeOfClass)).toEqual([8, 11, 5, null, null, null]);
 });

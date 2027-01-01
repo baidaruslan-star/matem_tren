@@ -22,6 +22,8 @@ export function buildCatalog() {
   const tests = readTests().map(({ id, test }) => ({
     order: test.order ?? Infinity,
     grade: test.grade,
+    exam: test.exam,
+    points: test.tasks.reduce((n, t) => n + (t.rows?.length ?? t.points ?? 1), 0),
     subject: test.subject,
     title: test.cardTitle ?? test.title,
     description: test.description,

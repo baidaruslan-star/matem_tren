@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
 import { formatClock } from "../lib/format";
 import { unanswered, type Draft } from "../lib/draft";
-import { checkTest, pluralPoints } from "../lib/scoring";
+import { checkTest, gradeOf, pluralPoints, sumPoints } from "../lib/scoring";
 import type { MathTest, Task } from "../lib/testSchema";
 import type { Profile } from "../services/auth";
 import { removeDraft, saveDraft, saveTaken } from "../services/drafts";
@@ -125,8 +125,8 @@ export function Quiz({ id: testId, test, profile, draft, taken, practice, onRest
     if (finished) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [finished]);
 
-  const score = result?.points.flat().reduce((a, b) => a + b, 0) ?? 0;
-  const total = result?.points.flat().length ?? 0;
+  const points = result?.points.flat() ?? [];
+  const grade = gradeOf(points);
   const textKeyboard = test.tasks.some((t) => t.type === "open" && !/^[\d.]+$/.test(String(t.answer)));
   const missing = unanswered(test, answers);
   const done = test.tasks.length - missing.length;
@@ -176,15 +176,15 @@ export function Quiz({ id: testId, test, profile, draft, taken, practice, onRest
         )
       ) : (
         <div className="panel result" ref={resultRef}>
-          <p className="score">{score} з {total}</p>
+          <p className="score">{sumPoints(points)} з {points.length}</p>
           {profile.role === "student" && (
             <p className="won">
-              <Stars count={testStars(score)} />
+              <Stars count={testStars(grade)} />
               {gained > 0 && <span className="gain">+{gained} досвіду</span>}
             </p>
           )}
           <p>
-            Оцінка: {score} {pluralPoints(score)} за 12-бальною шкалою.
+            Оцінка: {grade} {pluralPoints(grade)} за 12-бальною шкалою.
             {result.auto && " Час вичерпано, тест завершено автоматично."}
           </p>
           <p role="status">{STATUS[status]}</p>

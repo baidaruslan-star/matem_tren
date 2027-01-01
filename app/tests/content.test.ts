@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readCatalog, readTests, root } from "../scripts/content.mjs";
 import { figureIds, parseFormula, type FormulaNode } from "../src/lib/formula";
-import { testSchema } from "../src/lib/testSchema";
+import { EXAM_POINTS, testSchema } from "../src/lib/testSchema";
 import { checkTest } from "../src/lib/scoring";
 import { trainerIds } from "../src/services/trainers";
 import { taskTexts } from "../src/services/tests";
@@ -64,12 +64,12 @@ describe.each(tests)("$id", ({ id, test }) => {
     }
   });
 
-  it.each(variants.map((v, n) => [n + 1, v] as const))("варіант %i: правильні відповіді дають 12 балів", (_, variant) => {
+  it.each(variants.map((v, n) => [n + 1, v] as const))("варіант %i: правильні відповіді дають найбільший бал", (_, variant) => {
     const answers = variant.tasks.map((t) => {
       if (t.type === "matching") return t.rows.map((r) => r.answer);
       return Array.isArray(t.answer) ? t.answer.join("; ").replaceAll(".", ",") : t.answer;
     });
-    expect(checkTest(variant, answers).flat()).toEqual(Array(12).fill(1));
+    expect(checkTest(variant, answers).flat()).toEqual(Array(variant.exam ? EXAM_POINTS[variant.exam] : 12).fill(1));
   });
 });
 

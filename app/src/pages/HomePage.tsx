@@ -5,9 +5,9 @@ import { CopyButton } from "../components/Gate";
 import { Header } from "../components/Header";
 import { Stars } from "../components/Stars";
 import { Support } from "../components/Support";
-import { filterCatalog, gradeOfClass, type CatalogItem, type Filters } from "../lib/catalog";
+import { filterCatalog, gradeOfClass, sectionName, sectionOf, type CatalogItem, type Filters } from "../lib/catalog";
 import type { Draft } from "../lib/draft";
-import { plural } from "../lib/scoring";
+import { plural, pluralPoints } from "../lib/scoring";
 import { SUPPORT_URL } from "../lib/support";
 import { useAuth, type Auth } from "../services/auth";
 import { readDraft } from "../services/drafts";
@@ -16,6 +16,8 @@ import { useGame } from "../services/game";
 import "../styles/home.css";
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11];
+const EXAMS = ["НМТ-2026"] as const;
+const EXAM_HUE = 100;
 const SUBJECTS = ["Математика", "Алгебра", "Геометрія"] as const;
 const HUES: Record<number, number> = { 5: 195, 6: 160, 7: 45, 8: 15, 9: 340, 10: 270, 11: 230 };
 const TEST = "#/test/";
@@ -46,13 +48,13 @@ function Card({ item }: { item: CatalogItem }) {
   const { summary } = useGame();
   const content = (
     <>
-      <span className="cell" aria-hidden="true">{item.grade}</span>
+      <span className="cell" aria-hidden="true" data-exam={item.exam ? "" : undefined}>{item.exam ? item.exam.split("-")[0] : item.grade}</span>
       <div>
         <h3>{item.title}</h3>
         <div className="meta">
-          <span>{item.trainer && "Тренажер, "}{item.grade} клас</span>
+          <span>{item.trainer && "Тренажер, "}{sectionName(sectionOf(item))}</span>
           <span>{item.subject}</span>
-          {!item.trainer && <span>12 балів</span>}
+          {item.points && <span>{item.points} {pluralPoints(item.points)}</span>}
         </div>
         <span className="go">
           {item.trainer ? "Розпочати тренажер" : "Розпочати тест"}
@@ -61,7 +63,7 @@ function Card({ item }: { item: CatalogItem }) {
       </div>
     </>
   );
-  const style = { "--hue": HUES[item.grade] ?? 220 } as React.CSSProperties;
+  const style = { "--hue": item.exam ? EXAM_HUE : HUES[item.grade] ?? 220 } as React.CSSProperties;
   return (
     <a
       className="card"
@@ -119,7 +121,7 @@ function Unfinished() {
           <li key={item.href}>
             <a href={item.href}>
               <b>{item.title}</b>
-              <span>Тест, {item.grade} клас. Не завершено</span>
+              <span>Тест, {sectionName(sectionOf(item))}. Не завершено</span>
             </a>
           </li>
         ))}
@@ -136,10 +138,11 @@ export function HomePage({ filters, onFilters }: Props) {
   // Поки учень не обрав клас сам, беремо клас його групи.
   const grade = filters.grade ?? (group && gradeOfClass(group.class_name));
   const { query, trainers, subject } = filters;
+  const isExam = typeof grade === "string";
   const isSearch = query.trim() !== "";
   const items = filterCatalog(catalog, { ...filters, grade });
   const subjects = SUBJECTS.filter((s) =>
-    catalog.some((item) => item.grade === grade && item.trainer === trainers && item.subject === s));
+    catalog.some((item) => sectionOf(item) === grade && item.trainer === trainers && item.subject === s));
   const set = (change: Partial<Filters>) => onFilters({ ...filters, ...change });
   const forms: [string, string, string] = isSearch ? ["тема", "теми", "тем"]
     : trainers ? ["тренажер", "тренажери", "тренажерів"] : ["тест", "тести", "тестів"];
@@ -164,7 +167,7 @@ export function HomePage({ filters, onFilters }: Props) {
         <Unfinished />
         <section aria-labelledby="t-title">
           <h2 id="t-title">{isTeacher ? "Клас" : grade === null ? "Обери свій клас" : "Твій клас"}</h2>
-          <div className="grades" role="group" aria-label="Клас">
+          <div className="grades" role="group" aria-label="Клас або іспит">
             {GRADES.map((g) => (
               <button
                 key={g}
@@ -175,6 +178,18 @@ export function HomePage({ filters, onFilters }: Props) {
                 onClick={() => set({ grade: g, subject: null, query: "" })}
               >
                 {g}
+              </button>
+            ))}
+            {EXAMS.map((exam) => (
+              <button
+                key={exam}
+                className="exam"
+                type="button"
+                style={{ "--hue": EXAM_HUE } as React.CSSProperties}
+                aria-pressed={!isSearch && grade === exam}
+                onClick={() => set({ grade: exam, trainers: false, subject: null, query: "" })}
+              >
+                {exam.split("-")[0]}-<wbr />{exam.split("-")[1]}
               </button>
             ))}
           </div>
@@ -188,7 +203,7 @@ export function HomePage({ filters, onFilters }: Props) {
               value={query}
               onChange={(e) => set({ query: e.target.value })}
             />
-            {!isSearch && grade !== null && (
+            {!isSearch && grade !== null && !isExam && (
               <div className="switch" role="group" aria-label="Що показати">
                 <button type="button" aria-pressed={!trainers} onClick={() => set({ trainers: false, subject: null })}>Тести</button>
                 <button type="button" aria-pressed={trainers} onClick={() => set({ trainers: true, subject: null })}>Тренажери</button>
@@ -205,7 +220,7 @@ export function HomePage({ filters, onFilters }: Props) {
           </div>
           {!isSearch && grade !== null && (
             <p className="hint kind">
-              {trainers ? "Без таймера й оцінки: тренажер підкаже й пояснить помилку." : "На час, 12 балів. Результат отримає вчитель."}
+              {isExam ? "Як на іспиті: 1 год 15 хв на 22 завдання. Результат отримає вчитель." : trainers ? "Без таймера й оцінки: тренажер підкаже й пояснить помилку." : "На час, 12 балів. Результат отримає вчитель."}
             </p>
           )}
           <p className="count" aria-live="polite">

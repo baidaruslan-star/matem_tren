@@ -46,6 +46,8 @@ const openFields = {
 const open = z.strictObject({
   type: z.literal("open"),
   ...openFields,
+  /** Бали за завдання, якщо не 1: на НМТ відкриті завдання дають по 2 */
+  points: z.literal(2).optional(),
   /**
    * Запис, якого прямо вимагає умова. Без нього зараховується будь-яке рівне число.
    * decimal: десятковий дріб; fraction: звичайний дріб або мішане число;
@@ -55,12 +57,18 @@ const open = z.strictObject({
   variants: variants(openFields),
 });
 
+/** Іспити з окремою вкладкою на головній і сума тестових балів за них */
+export const EXAM_POINTS = { "НМТ-2026": 32 } as const;
+export type Exam = keyof typeof EXAM_POINTS;
+
 export const testSchema = z
   .strictObject({
     /** Адреси старих сторінок: з них робиться перенаправлення */
     legacyPaths: z.array(text).optional(),
     grade: z.number().int().min(5).max(11),
     subject: z.enum(["Математика", "Алгебра", "Геометрія"]),
+    /** Тест іспиту: стоїть у вкладці іспиту, а не класу */
+    exam: z.enum(Object.keys(EXAM_POINTS) as [Exam, ...Exam[]]).optional(),
     /** Порядок у каталозі в межах класу; без нього тест стоїть у кінці */
     order: z.number().optional(),
     title: text,
@@ -73,8 +81,9 @@ export const testSchema = z
     tasks: z.array(z.discriminatedUnion("type", [choice, matching, open])).min(1),
   })
   .refine(
-    (t) => t.tasks.reduce((n, task) => n + (task.type === "matching" ? task.rows.length : 1), 0) === 12,
-    "сума балів має дорівнювати 12",
+    (t) => t.tasks.reduce((n, task) => n + (task.type === "matching" ? task.rows.length : task.type === "open" ? task.points ?? 1 : 1), 0)
+      === (t.exam ? EXAM_POINTS[t.exam] : 12),
+    "сума балів має дорівнювати 12, а в тесті іспиту — балам за іспит",
   );
 
 export type MathTest = z.infer<typeof testSchema>;

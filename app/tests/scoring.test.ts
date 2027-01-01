@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import raw from "../../content/tests/8/kvadratni-koreni.json";
-import { checkTask, checkTest, normalizeNumber, pluralPoints, type Answer } from "../src/lib/scoring";
+import { checkTask, checkTest, gradeOf, normalizeNumber, pluralPoints, type Answer } from "../src/lib/scoring";
 import { testSchema, type OpenTask } from "../src/lib/testSchema";
 
 const test = testSchema.parse(raw);
@@ -25,6 +25,15 @@ describe("підрахунок балів", () => {
     expect(checkTest(test, [0])[0]).toEqual([1]);
     expect(checkTest(test, [undefined])[0]).toEqual([0]);
   });
+});
+
+it("тест НМТ: відкрите завдання дає 2 бали, 32 бали переводяться в 12-бальну оцінку", () => {
+  const open: OpenTask = { type: "open", points: 2, question: "?", answer: "0.25" };
+  expect(checkTask(open, "1/4")).toEqual([1, 1]);
+  expect(checkTask(open, "4")).toEqual([0, 0]);
+  const points = (right: number, total: number) => Array.from({ length: total }, (_, i) => (i < right ? 1 : 0));
+  expect([32, 16, 0].map((n) => gradeOf(points(n, 32)))).toEqual([12, 6, 0]);
+  expect(Array.from({ length: 13 }, (_, n) => gradeOf(points(n, 12)))).toEqual(Array.from({ length: 13 }, (_, n) => n));
 });
 
 describe("запис числа", () => {

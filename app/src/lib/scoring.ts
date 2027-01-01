@@ -102,7 +102,14 @@ function checkOpen({ answer, form }: OpenTask, input: string): boolean {
   return valueKey(input) === valueKey(answer) && (!form || isWrittenAs(input, form));
 }
 
-export const taskPoints = (task: Task): number => (task.type === "matching" ? task.rows.length : 1);
+export const taskPoints = (task: Task): number =>
+  task.type === "matching" ? task.rows.length : task.type === "open" ? task.points ?? 1 : 1;
+
+export const sumPoints = (points: number[]): number => points.reduce((a, b) => a + b, 0);
+
+/** Оцінка за 12-бальною шкалою. У звичайному тесті дорівнює сумі балів, у тесті НМТ (32 бали) перераховується. */
+export const gradeOf = (points: number[]): number =>
+  points.length ? Math.round((sumPoints(points) * 12) / points.length) : 0;
 
 /** Бали за завдання: по одному елементу 0/1 на кожен можливий бал. */
 export function checkTask(task: Task, answer: Answer): number[] {
@@ -112,7 +119,7 @@ export function checkTask(task: Task, answer: Answer): number[] {
     case "matching":
       return task.rows.map((row, i) => (Array.isArray(answer) && answer[i] === row.answer ? 1 : 0));
     case "open":
-      return [typeof answer === "string" && checkOpen(task, answer) ? 1 : 0];
+      return Array<number>(taskPoints(task)).fill(typeof answer === "string" && checkOpen(task, answer) ? 1 : 0);
   }
 }
 

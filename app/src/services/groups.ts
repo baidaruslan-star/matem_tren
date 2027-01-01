@@ -1,5 +1,6 @@
 import type { AttemptRow, Student } from "../lib/grades";
 import type { Named } from "../lib/people";
+import { gradeOf } from "../lib/scoring";
 import { call, client, unwrap } from "./supabase";
 
 export interface Group {
@@ -65,6 +66,9 @@ export interface GroupData {
   attempts: AttemptRow[];
 }
 
+/** База зберігає суму балів, а кабінет показує 12-бальну оцінку: у тесті НМТ вони різні. */
+const graded = (attempts: AttemptRow[]) => attempts.map((a) => ({ ...a, score: gradeOf(a.points) }));
+
 const newestFirst = (a: AttemptRow, b: AttemptRow) => b.finished_at.localeCompare(a.finished_at);
 
 export async function loadGroup(id: string): Promise<GroupData | null> {
@@ -81,11 +85,11 @@ export async function loadGroup(id: string): Promise<GroupData | null> {
   const others = await Promise.all(
     chunks.map((ids) => readAll<Student>(() => db.from("profiles").select(STUDENT).in("id", ids).order("id"))),
   );
-  return { group, students: [...members, ...others.flat()], attempts: attempts.sort(newestFirst) };
+  return { group, students: [...members, ...others.flat()], attempts: graded(attempts).sort(newestFirst) };
 }
 
 export const myAttempts = async (userId: string) =>
-  (await readAll<AttemptRow>(() => client().from("attempts").select(ATTEMPT).eq("student_id", userId).order("id")))
+  graded(await readAll<AttemptRow>(() => client().from("attempts").select(ATTEMPT).eq("student_id", userId).order("id")))
     .sort(newestFirst);
 
 export const listTeachers = () => call<Teacher[]>("owner_teachers");

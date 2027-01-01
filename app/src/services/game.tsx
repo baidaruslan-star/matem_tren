@@ -5,6 +5,7 @@ import {
   achievements, dayKey, mergeGames, parseGame, recordSolved, summarize,
   type Game, type GameAttempt, type Solved, type Summary,
 } from "../lib/game";
+import { gradeOf } from "../lib/scoring";
 import { useAuth } from "./auth";
 import { myAttempts } from "./groups";
 import { readPending, type Attempt } from "./results";
@@ -14,12 +15,13 @@ const GUEST = "guest";
 const gameKey = (owner: string) => `game:${owner}`;
 const EFFECTS_KEY = "effects";
 
-const tests = catalog.filter((item) => !item.trainer);
+// Тести іспитів не належать до тем класу, тож для відзнаки «Усі теми класу» не потрібні.
+const tests = catalog.filter((item) => !item.trainer && !item.exam);
 const GRADES = [...new Set(tests.map((item) => item.grade))]
   .map((grade) => tests.filter((item) => item.grade === grade).map((item) => item.href.slice("#/test/".length)));
 
 const toGameAttempt = (a: Attempt): GameAttempt =>
-  ({ id: a.id, test_id: a.testId, score: a.points.reduce((x, y) => x + y, 0), finished_at: a.finishedAt });
+  ({ id: a.id, test_id: a.testId, score: gradeOf(a.points), finished_at: a.finishedAt });
 
 const unique = (attempts: GameAttempt[]) => [...new Map(attempts.map((a) => [a.id, a])).values()];
 

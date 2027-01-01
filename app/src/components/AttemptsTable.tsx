@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { formatClock, formatDateTime } from "../lib/format";
 import type { AttemptRow } from "../lib/grades";
+import { sumPoints } from "../lib/scoring";
 
 const STEP = 100;
 
@@ -31,7 +32,7 @@ export function AttemptsTable({ attempts, studentName }: Props) {
               <tr key={a.id}>
                 {studentName && <th scope="row">{studentName(a.student_id)}</th>}
                 <td><a href={`#/test/${a.test_id}`}>{a.topic}</a>, {a.grade} клас</td>
-                <td className="n"><b>{a.score}</b> з {a.points.length}</td>
+                <td className="n"><b>{sumPoints(a.points)}</b> з {a.points.length}</td>
                 <td>
                   <span className="dots" role="img" aria-label={a.points.map((p, i) => `${i + 1}: ${p}`).join(", ")}>
                     {a.points.map((p, i) => <i key={i} className={p ? "y" : ""} title={`${i + 1}`} />)}

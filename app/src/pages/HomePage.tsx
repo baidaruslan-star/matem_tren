@@ -16,7 +16,7 @@ import { useGame } from "../services/game";
 import "../styles/home.css";
 
 const GRADES = [5, 6, 7, 8, 9, 10, 11];
-const EXAMS = ["НМТ-2026"] as const;
+const EXAMS = ["НМТ-2025", "НМТ-2026"] as const;
 const EXAM_HUE = 100;
 const SUBJECTS = ["Математика", "Алгебра", "Геометрія"] as const;
 const HUES: Record<number, number> = { 5: 195, 6: 160, 7: 45, 8: 15, 9: 340, 10: 270, 11: 230 };

@@ -23,9 +23,10 @@ it("пошук охоплює всі класи й тренажери", () => {
 it("тест іспиту стоїть у своїй вкладці, а не в класі", () => {
   const exam: CatalogItem = { grade: 11, subject: "Математика", title: "НМТ", trainer: false, href: "x", exam: "НМТ-2026" };
   const own: CatalogItem = { grade: 11, subject: "Алгебра", title: "Логарифми", trainer: false, href: "y" };
-  const find = (grade: 11 | "НМТ-2026") => filterCatalog([exam, own], { ...NO_FILTERS, grade }).map((i) => i.title);
+  const find = (grade: 11 | "НМТ-2025" | "НМТ-2026") => filterCatalog([exam, own], { ...NO_FILTERS, grade }).map((i) => i.title);
   expect(find(11)).toEqual(["Логарифми"]);
   expect(find("НМТ-2026")).toEqual(["НМТ"]);
+  expect(find("НМТ-2025")).toEqual([]);
 });
 
 it("клас із назви групи", () => {

@@ -58,7 +58,7 @@ const open = z.strictObject({
 });
 
 /** Іспити з окремою вкладкою на головній і сума тестових балів за них */
-export const EXAM_POINTS = { "НМТ-2026": 32 } as const;
+export const EXAM_POINTS = { "НМТ-2025": 32, "НМТ-2026": 32 } as const;
 export type Exam = keyof typeof EXAM_POINTS;
 
 export const testSchema = z
